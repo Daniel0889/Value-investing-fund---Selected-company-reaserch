@@ -1,0 +1,62 @@
+﻿# reading_list.csv: the US and Israeli reading lists of the repaired screen joined, with the ten-minute verdict and the triage verdict of each name; run 2026-11-28; prices of 2026-11-27; rows=60; screen estimates and triage verdicts are reasons to read, not buy signals
+market,list,order,identifier,symbol,name,screen_status,price,price_date,currency,screen_price_to_base,first_run,ten_minute_verdict,ten_minute_score,triage_verdict,triage_max_price_for_margin,triage_memo
+us,read_first,1,796343,ADBE,ADOBE INC.,lens:L1;L4,234.79,2026-11-27,USD,0.798,yes,go,80,WATCH,237.6,research/scan_20261128/triage/us_796343.md
+us,read_first,2,908315,WINA,WINMARK CORP,lens:L1-growth,262.07,2026-11-27,USD,1.253,yes,no,40,,,
+us,read_first,3,886136,SGA,SAGA COMMUNICATIONS INC,lens:L2;L2-cyc;L3c,5.46,2026-11-27,USD,0.366,yes,no,18,,,
+us,read_first,4,910329,MED,MEDIFAST INC,lens:L2-cyc;L6,11.665,2026-11-27,USD,0.21,yes,no,30,,,
+us,read_first,5,1145255,HNNA,HENNESSY ADVISORS INC,lens:L2;L4,9.89,2026-11-27,USD,1.092,yes,go,60,DROP,7.33,research/scan_20261128/triage/us_1145255.md
+us,read_first,6,1688568,DXC,DXC Technology Co,lens:L5,15.235,2026-11-27,USD,0.231,yes,no,42,,,
+us,read_first,7,849145,HGBL,Heritage Global Inc.,lens:L6,1.05,2026-11-27,USD,2.981,yes,no,15,,,
+us,read_first,8,1101215,BFH,"BREAD FINANCIAL HOLDINGS, INC.",route:F,94.15,2026-11-27,USD,0.69,yes,go,62,DROP,59.4,research/scan_20261128/triage/us_1101215.md
+us,read_first,9,890926,RDN,RADIAN GROUP INC,route:INS,37.12,2026-11-27,USD,0.802,yes,go,60,WATCH,24.3,research/scan_20261128/triage/us_890926.md
+us,read_first,10,1037540,BXP,"BXP, Inc.",route:ASSET,64.28,2026-11-27,USD,1.036,no,no,35,,,
+us,read_first,11,1397187,LULU,lululemon athletica inc.,lens:L1;L4,108.01,2026-11-27,USD,0.406,yes,go,82,WATCH,76.23,research/scan_20261128/triage/us_1397187.md
+us,read_first,12,1302215,HLI,"HOULIHAN LOKEY, INC.",lens:L1-growth;L4,136.99,2026-11-27,USD,1.516,yes,no,35,,,
+us,read_first,13,1119083,MNDO,MIND CTI LTD,lens:L2;L6,1.25,2026-11-27,USD,0.868,yes,no,3,,,
+us,read_first,14,1672909,CPHC,Canterbury Park Holding Corp,lens:L2-cyc,15.55,2026-11-27,USD,1.557,no,no,40,,,
+us,read_first,15,1739940,CI,Cigna Group,lens:L4,272.07,2026-11-27,USD,0.989,yes,go,68,DROP,109.39,research/scan_20261128/triage/us_1739940.md
+us,read_first,16,1365135,WU,Western Union CO,lens:L4;L5,6.435,2026-11-27,USD,0.559,no,no,45,,,
+us,read_first,17,1702744,SMPL,Simply Good Foods Co,lens:L6,12.58,2026-11-27,USD,1.099,no,go,62,,,
+us,read_first,18,1519401,RM,Regional Management Corp.,route:F,33.075,2026-11-27,USD,0.666,yes,no,42,,,
+us,read_first,19,1018979,AMSF,AMERISAFE INC,route:INS,18.23,2026-11-27,USD,0.753,yes,go,68,WATCH,9.05,research/scan_20261128/triage/us_1018979.md
+us,read_first,20,1611547,UE,Urban Edge Properties,route:ASSET,21.1,2026-11-27,USD,1.075,no,no,30,,,
+us,read_first,21,896878,INTU,INTUIT INC.,lens:L1;L4,271.94,2026-11-27,USD,1.376,yes,go,64,WATCH,201.93,research/scan_20261128/triage/us_896878.md
+us,read_first,22,50471,TRAK,"ReposiTrak, Inc.",lens:L1-growth;L4,6.1,2026-11-27,USD,1.243,yes,no,15,,,
+us,read_first,23,1742692,INMD,InMode Ltd.,lens:L2;L6,12.9,2026-11-27,USD,0.489,yes,go,72,DROP,7.78,research/scan_20261128/triage/us_1742692.md
+us,read_first,24,820027,AMP,AMERIPRISE FINANCIAL INC,lens:L4,507.27,2026-11-27,USD,0.699,yes,go,62,WATCH,252.87,research/scan_20261128/triage/us_820027.md
+us,reserve,25,1142750,AMN,AMN HEALTHCARE SERVICES INC,lens:L4;L5,35.45,2026-11-27,USD,0.997,yes,no,25,,,
+us,reserve,26,1057352,CSGP,"COSTAR GROUP, INC.",lens:L6,34.92,2026-11-27,USD,,yes,too_hard,30,,,
+us,reserve,27,1722010,OPBK,OP Bancorp,route:F,14.36,2026-11-27,USD,0.836,yes,no,35,,,
+us,reserve,28,1379041,EIG,"Employers Holdings, Inc.",route:INS,46.56,2026-11-27,USD,7.561,no,no,35,,,
+us,reserve,29,1467373,ACN,Accenture plc,lens:L1;L4,242.05,2026-11-27,USD,1.654,no,no,46,,,
+us,reserve,30,804328,QCOM,QUALCOMM INC/DE,lens:L1-growth,179.27,2026-11-27,USD,1.574,yes,no,15,,,
+us,reserve,31,1056288,FHI,"FEDERATED HERMES, INC.",lens:L4;L5,60.95,2026-11-27,USD,1.058,yes,no,30,,,
+us,reserve,32,1065696,LKQ,LKQ CORP,lens:L5,19.86,2026-11-27,USD,0.336,yes,go,64,DROP,11.59,research/scan_20261128/triage/us_1065696.md
+us,reserve,33,1179929,MOH,"MOLINA HEALTHCARE, INC.",lens:L6,202.76,2026-11-27,USD,0.637,no,go,61,,,
+us,reserve,34,1423869,PCB,PCB BANCORP,route:F,28.74,2026-11-27,USD,1.16,no,no,30,,,
+us,reserve,35,891166,UVE,"UNIVERSAL INSURANCE HOLDINGS, INC.",route:INS,47.63,2026-11-27,USD,0.72,no,no,32,,,
+us,reserve,36,1058290,CTSH,COGNIZANT TECHNOLOGY SOLUTIONS CORP,lens:L1;L4,63.42,2026-11-27,USD,1.198,no,no,50,,,
+il,read_first,1,1084482,,איביאי חיתום,EP+TEMP,7.358,2026-11-27,ILS,0.4513529954268842,yes,no,25,,,
+il,read_first,2,351015,,חד,PB,34.23,2026-11-27,ILS,2.3791195927429345,yes,go,60,DROP,13.84,research/scan_20261128/triage/il_351015.md
+il,read_first,3,1173228,,ווישור גלובלטק,INS,12.44,2026-11-27,ILS,,yes,too_hard,25,,,
+il,read_first,4,1170950,,מלרן,NBFC,9.57,2026-11-27,ILS,,yes,no,20,,,
+il,read_first,5,1095835,,ארפורט סיטי,ASSET,59.63,2026-11-27,ILS,2.8888148562928464,yes,go,60,WATCH,53.09,research/scan_20261128/triage/il_1095835.md
+il,read_first,6,587014,,ארית תעשיות,TEMP,11.0,2026-11-27,ILS,1.1722163372905867,yes,no,20,,,
+il,read_first,7,393017,,ראלקו,EP,39.93,2026-11-27,ILS,0.4968096151273518,yes,go,66,TOO_HARD,34.31,research/scan_20261128/triage/il_393017.md
+il,read_first,8,1175496,,פרימוטק,EP,12.11,2026-11-27,ILS,0.7022600524815149,yes,go,64,DROP,8.26,research/scan_20261128/triage/il_1175496.md
+il,read_first,9,1203181,,מיטב טרייד,EP+TEMP,16.9,2026-11-27,ILS,0.8159118655801777,yes,no,35,,,
+il,read_first,10,1092204,,עמיר שיווק,EP,36.39,2026-11-27,ILS,0.9411996986505943,yes,no,45,,,
+il,read_first,11,644013,,פלרם,EP+PB+TEMP,36.0,2026-11-27,ILS,1.041096136800139,yes,go,76,WATCH,23.85,research/scan_20261128/triage/il_644013.md
+il,read_first,12,1103571,,שנפ,EP,17.37,2026-11-27,ILS,1.0602400601592836,yes,no,40,,,
+il,reserve,13,1220755,,אורבניקה,EP+TEMP,6.559,2026-11-27,ILS,1.35832594192515,yes,no,25,,,
+il,reserve,14,1094283,,ברימאג,EP,18.7,2026-11-27,ILS,1.4636758460172603,yes,no,35,,,
+il,reserve,15,532010,,גן שמואל,PB+TEMP,17.8,2026-11-27,ILS,,yes,no,40,,,
+il,reserve,16,1183813,,אימאג'סט,PB+TEMP,7.366,2026-11-27,ILS,68.95598253354794,yes,no,15,,,
+il,reserve,17,1080753,,אילקס מדיקל,PB,47.19,2026-11-27,ILS,3.2959210427747396,yes,no,20,,,
+il,reserve,18,1177518,,סולרום החז,TEMP,4.475,2026-11-27,ILS,4.149136718633113,yes,no,10,,,
+il,reserve,19,1209477,,טיאסג'י,TEMP,240.6,2026-11-27,ILS,3.384308151855297,no,no,15,,,
+il,reserve,20,299016,,אראסאל,TEMP,6.591,2026-11-27,ILS,,no,no,20,,,
+il,reserve,21,1083955,,קווליטאו,TEMP,299.0,2026-11-27,ILS,1.9690287228530146,no,no,15,,,
+il,reserve,22,550012,,אסטיגי,TEMP,31.21,2026-11-27,ILS,1.991605208951764,no,no,38,,,
+il,reserve,23,312017,,עשות,TEMP,52.74,2026-11-27,ILS,2.554581192799154,no,no,20,,,
+il,reserve,24,1170513,,בלייד ריינג'ר,TEMP,0.344,2026-11-27,ILS,,no,no,5,,,

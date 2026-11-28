@@ -18,6 +18,11 @@ Valuations of individual companies under the fund's Revision 4 constitution
   its disposition and the fix), and under `work/` the analysts' notes, the red-team objections and the CIO gate
   (`gate.md`). Gilat Telecom's `thesis_numbers.py` computes the memo's few figures that `valuation.py` does not print. Memos cite those notes as `work/<company>/...`, which is `research/<company>/work/...`
   here. The company filings themselves are not in the repository.
+- `research/scan_20261128/` — a value scan of the United States and Israel at the prices of 27.11.2026, after the
+  mid-November fall: the mechanical screens with their tests, funnels and reading lists, the ten-minute test, the triage
+  reads with an independent challenge of each, a Hebrew summary (`scan_summary_he.md`) and an Excel workbook
+  (`value_scan_20261128.xlsx`). Start with the folder's `README.md`. Screen passes and triage verdicts are reasons to read,
+  never buy signals.
 - `research/tase_studies_20261103.xlsx` — the Excel workbook of the November 2026 studies: a summary of both
   companies, each company's filings data by period (every value carries its document and page as a cell
   comment), the valuation with the base-case chain as live formulas, and the 60-item checklists. A checks

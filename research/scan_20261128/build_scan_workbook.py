@@ -380,44 +380,55 @@ def build_ten(wb: Workbook, rows: list[dict]) -> Sheet:
     return S
 
 
-US_CAND_COLS = [("cik", "CIK"), ("symbol", "סימול"), ("name", "חברה"), ("status", "סטטוס בסינון"), ("route", "מסלול"),
-                ("suggested_tier", "מדרגה משוערת"), ("price", "מחיר"), ("price_date", "תאריך המחיר"),
+US_CAND_COLS = [("cik", "CIK"), ("symbol", "סימול"), ("name", "חברה"), ("status", "סטטוס בסינון"), ("lens_ranks", "דירוג במבחנים"),
+                ("route", "מסלול"), ("suggested_tier", "מדרגה משוערת"), ("price", "מחיר"), ("price_date", "תאריך המחיר"),
                 ("mcap_usd_m", "שווי שוק (מיליוני דולר)"), ("ev_ebit_norm", "EV / EBIT מנורמל"),
                 ("roic_tang_med", "תשואה על הון מוחשי (חציון)"), ("ptbv", "מחיר / הון מוחשי"),
                 ("base_value_ps", "שווי בסיס מכני למניה"), ("price_to_base", "מחיר / שווי מכני"),
                 ("method_spread", "פער בין השיטות"), ("flags", "דגלים")]
-IL_CAND_COLS = [("security_no", "מספר נייר"), ("name", "חברה"), ("bp_sector", "ענף"), ("final_status", "סטטוס בסינון"),
-                ("status", "סטטוס בסינון"), ("lenses", "מבחנים שעברה"), ("routes_passed", "מסלולים שעברה"),
-                ("price_ils", "מחיר (ש\"ח)"), ("price_date", "תאריך המחיר"), ("oi_ev", "רווח תפעולי / EV"),
-                ("pe", "מכפיל רווח"), ("pb", "מכפיל הון"), ("cfo_ni", "תזרים / רווח"),
-                ("price_to_rough_base", "מחיר / שווי מכני גס"), ("flags", "דגלים")]
-NUMERIC_HINT = ("price", "mcap", "ev_", "roic", "ptbv", "base", "pe", "pb", "oi_ev", "cfo_ni", "spread")
+IL_CAND_COLS = [("security_no", "מספר נייר"), ("name", "חברה"), ("bp_sector", "ענף"), ("route", "מסלול"), ("in_lists", "רשימות"),
+                ("final_status", "סטטוס בסינון"), ("price_ils", "מחיר (ש\"ח)"), ("price_date", "תאריך המחיר"),
+                ("mcap_today_k", "שווי שוק (אלפי ש\"ח)"), ("oi_to_ev", "רווח תפעולי / EV"), ("pe_ttm", "מכפיל רווח"),
+                ("pb", "מכפיל הון"), ("cfo_to_ni", "תזרים / רווח"), ("eq_to_assets", "הון / מאזן"),
+                ("px_vs_52w_high", "מחיר / שיא 52 שבועות"), ("price_to_rough_base", "מחיר / שווי מכני גס"),
+                ("suggested_tier", "מדרגה משוערת"), ("flags", "דגלים")]
+NUMERIC_COLS = {"price", "mcap_usd_m", "ev_ebit_norm", "roic_tang_med", "ptbv", "base_value_ps", "price_to_base", "method_spread",
+                "price_ils", "mcap_today_k", "oi_to_ev", "pe_ttm", "pb", "cfo_to_ni", "eq_to_assets", "px_vs_52w_high",
+                "price_to_rough_base"}
+# a ratio column written as a live formula when both of its inputs are on the sheet: key -> (numerator key, denominator key)
+RATIO_FORMULAS = {"price_to_base": ("price", "base_value_ps")}
 
 
-def build_candidates(wb: Workbook, title: str, head: str, rows: list[dict], cols: list[tuple[str, str]], status_key: str) -> Sheet:
-    present = [(k, lab) for k, lab in cols if rows and k in rows[0]]
-    seen, use = set(), []
-    for k, lab in present:          # two keys may share a label (old and new column names): keep the first present
-        if lab not in seen:
-            use.append((k, lab)); seen.add(lab)
+def build_candidates(wb: Workbook, title: str, head: str, rows: list[dict], cols: list[tuple[str, str]]) -> tuple[Sheet, list]:
+    use = [(k, lab) for k, lab in cols if rows and k in rows[0]]
     S = Sheet(wb, title, [max(10, min(34, len(lab) + 6)) for _, lab in use] or [20])
     S.title_rows(head, "מעבר מבחן סינון הוא סיבה לקרוא על החברה, לא איתות קנייה. הערכים מכניים ולא מחקר.", span=max(len(use), 4))
+    checks: list = []
     if not rows:
         S.text("אין שורות.")
-        return S
+        return S, checks
     h = S.header([lab for _, lab in use])
     S.ws.freeze_panes = f"A{h + 1}"
+    pos = {k: col(j) for j, (k, _) in enumerate(use, start=1)}
     for d in rows:
         r = S.row
-        for j, (k, _) in enumerate(use, start=1):
+        for k, _ in use:
             v = d.get(k, "")
-            n = num(v) if any(t in k for t in NUMERIC_HINT) and k not in ("price_date",) else None
+            n = num(v) if k in NUMERIC_COLS else None
+            if k in RATIO_FORMULAS and all(x in pos for x in RATIO_FORMULAS[k]):
+                a, b = RATIO_FORMULAS[k]
+                na, nb = num(d.get(a)), num(d.get(b))
+                if na is not None and nb is not None and nb > 0:
+                    S.put(f"{pos[k]}{r}", f"={pos[a]}{r}/{pos[b]}{r}", nf=NF_2)
+                    if n is not None and len(checks) < 12:
+                        checks.append((f"{d.get('symbol') or d.get('name')}: מחיר / שווי מכני (סינון)", S.ref(f"{pos[k]}{r}"), n))
+                    continue
             if n is not None:
-                S.put(f"{col(j)}{r}", n, nf=NF_2)
+                S.put(f"{pos[k]}{r}", n, nf=NF_2)
             else:
-                S.put(f"{col(j)}{r}", "" if str(v).lower() in ("nan", "inf") else v)
+                S.put(f"{pos[k]}{r}", "" if str(v).lower() in ("nan", "inf", "-inf") else v)
         S.row += 1
-    return S
+    return S, checks
 
 
 STATUS_HE = {
@@ -611,8 +622,9 @@ def main() -> None:
     build_studied(wb, inp)
     T, checks = build_triage(wb, tri)
     N = build_ten(wb, ten)
-    build_candidates(wb, 'מועמדות ארה"ב'.replace('"', ""), 'ארה"ב: החברות שעברו מבחן סינון או נמצאות ברשימת מעקב', us_c, US_CAND_COLS, "status")
-    build_candidates(wb, "מועמדות ישראל", "ישראל: החברות שעברו מבחן סינון או נמצאות ברשימת מעקב", il_c, IL_CAND_COLS, "final_status")
+    _, c_us = build_candidates(wb, 'מועמדות ארה"ב'.replace('"', ""), 'ארה"ב: החברות שעברו מבחן סינון או נמצאות ברשימת מעקב', us_c, US_CAND_COLS)
+    build_candidates(wb, "מועמדות ישראל", "ישראל: החברות שעברו מבחן סינון או נמצאות ברשימת מעקב", il_c, IL_CAND_COLS)
+    checks = checks + c_us
     F, fref = build_funnel(wb, us_f, il_f)
     build_checks(wb, checks)
     build_sources(wb, inp)
