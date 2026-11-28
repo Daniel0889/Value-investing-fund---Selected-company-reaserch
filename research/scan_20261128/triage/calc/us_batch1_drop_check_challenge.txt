@@ -1,0 +1,18 @@
+== SMPL, CIK 1702744, price 12.58 USD (Nasdaq last sale 27.11.2026) ==
+  FY2026 revenue 1,356.5 [XBRL 10-K 27.10.2026]; FY2025 1,450.9; shares 86.862m [dei 22.10.2026]; cash 138.4; SBC 17.3
+  first reader base: FY26 rev x 16.65%, tax 25%, cash not counted: value 14.42; max price at 60% margin 5.77; price/max 2.18
+  first reader base: FY26 rev x 16.65%, tax 25%, cash not counted: value 14.42; max price at 50% margin 7.21; price/max 1.74
+  generous: + all cash counted: value 16.02; max price at 60% margin 6.41; price/max 1.96
+  generous: + all cash counted: value 16.02; max price at 50% margin 8.01; price/max 1.57
+  more generous: FY25 rev x best margin 18.8%, tax 21%, all cash: value 21.32; max price at 60% margin 8.53; price/max 1.47
+  more generous: FY25 rev x best margin 18.8%, tax 21%, all cash: value 21.32; max price at 50% margin 10.66; price/max 1.18
+  stricter: base less SBC: value 12.43; max price at 60% margin 4.97; price/max 2.53
+  stricter: base less SBC: value 12.43; max price at 50% margin 6.22; price/max 2.02
+== MOH, CIK 1179929, price 202.76 USD (Nasdaq last sale 27.11.2026) ==
+  FY2025 revenue 45,426; 9M2026 32,752; shares 52.2m [dei 16.10.2026]; LT debt 3,771 [XBRL 10-Q 22.10.2026]
+  first reader base: TTM rev x 4.48%, tax 25.5%, parent cash only: value 213.71; max price at 55% margin 96.17; price/max 2.11
+  first reader base: TTM rev x 4.48%, tax 25.5%, parent cash only: value 213.71; max price at 45% margin 117.54; price/max 1.72
+  generous: margin 5.0%, tax 21%, + 2,000m of subsidiary capital treated as excess: value 303.80; max price at 55% margin 136.71; price/max 1.48
+  generous: margin 5.0%, tax 21%, + 2,000m of subsidiary capital treated as excess: value 303.80; max price at 45% margin 167.09; price/max 1.21
+  very generous: FY25 rev x 2018-20 best 6.31%, tax 21%, +2,000m: value 403.69; max price at 55% margin 181.66; price/max 1.12
+  very generous: FY25 rev x 2018-20 best 6.31%, tax 21%, +2,000m: value 403.69; max price at 45% margin 222.03; price/max 0.91

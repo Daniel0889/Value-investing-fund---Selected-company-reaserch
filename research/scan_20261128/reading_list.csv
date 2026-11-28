@@ -16,7 +16,7 @@ us,read_first,13,1119083,MNDO,MIND CTI LTD,lens:L2;L6,1.25,2026-11-27,USD,0.868,
 us,read_first,14,1672909,CPHC,Canterbury Park Holding Corp,lens:L2-cyc,15.55,2026-11-27,USD,1.557,no,no,40,,,
 us,read_first,15,1739940,CI,Cigna Group,lens:L4,272.07,2026-11-27,USD,0.989,yes,go,68,DROP,109.39,research/scan_20261128/triage/us_1739940.md
 us,read_first,16,1365135,WU,Western Union CO,lens:L4;L5,6.435,2026-11-27,USD,0.559,no,no,45,,,
-us,read_first,17,1702744,SMPL,Simply Good Foods Co,lens:L6,12.58,2026-11-27,USD,1.099,no,go,62,,,
+us,read_first,17,1702744,SMPL,Simply Good Foods Co,lens:L6,12.58,2026-11-27,USD,1.099,no,go,62,DROP,5.77,research/scan_20261128/triage/us_1702744.md
 us,read_first,18,1519401,RM,Regional Management Corp.,route:F,33.075,2026-11-27,USD,0.666,yes,no,42,,,
 us,read_first,19,1018979,AMSF,AMERISAFE INC,route:INS,18.23,2026-11-27,USD,0.753,yes,go,68,WATCH,9.05,research/scan_20261128/triage/us_1018979.md
 us,read_first,20,1611547,UE,Urban Edge Properties,route:ASSET,21.1,2026-11-27,USD,1.075,no,no,30,,,
@@ -32,7 +32,7 @@ us,reserve,29,1467373,ACN,Accenture plc,lens:L1;L4,242.05,2026-11-27,USD,1.654,n
 us,reserve,30,804328,QCOM,QUALCOMM INC/DE,lens:L1-growth,179.27,2026-11-27,USD,1.574,yes,no,15,,,
 us,reserve,31,1056288,FHI,"FEDERATED HERMES, INC.",lens:L4;L5,60.95,2026-11-27,USD,1.058,yes,no,30,,,
 us,reserve,32,1065696,LKQ,LKQ CORP,lens:L5,19.86,2026-11-27,USD,0.336,yes,go,64,DROP,11.59,research/scan_20261128/triage/us_1065696.md
-us,reserve,33,1179929,MOH,"MOLINA HEALTHCARE, INC.",lens:L6,202.76,2026-11-27,USD,0.637,no,go,61,,,
+us,reserve,33,1179929,MOH,"MOLINA HEALTHCARE, INC.",lens:L6,202.76,2026-11-27,USD,0.637,no,go,61,DROP,96.17,research/scan_20261128/triage/us_1179929.md
 us,reserve,34,1423869,PCB,PCB BANCORP,route:F,28.74,2026-11-27,USD,1.16,no,no,30,,,
 us,reserve,35,891166,UVE,"UNIVERSAL INSURANCE HOLDINGS, INC.",route:INS,47.63,2026-11-27,USD,0.72,no,no,32,,,
 us,reserve,36,1058290,CTSH,COGNIZANT TECHNOLOGY SOLUTIONS CORP,lens:L1;L4,63.42,2026-11-27,USD,1.198,no,no,50,,,

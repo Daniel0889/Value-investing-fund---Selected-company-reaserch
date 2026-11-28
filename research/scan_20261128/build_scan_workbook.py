@@ -156,7 +156,7 @@ class Sheet:
              bold: bool = False) -> str:
         """label in A, value in B, note in C; returns the value cell address."""
         r = self.row
-        self.put(f"A{r}", label, bold=bold)
+        self.put(f"A{r}", label, bold=bold, halign="right")     # mixed Hebrew and Latin labels stay on the right edge
         self.put(f"B{r}", value, nf=nf, comment=comment, bold=bold)
         if note:
             self.put(f"C{r}", note, italic=True)
@@ -340,6 +340,7 @@ def build_triage(wb: Workbook, rows: list[dict]) -> tuple[Sheet, list]:
         S.put(f"X{r}", d.get("strongest_objection", ""), wrap=True)
         S.put(f"Y{r}", d.get("final_reason") or d.get("verdict_reason", ""), wrap=True)
         S.put(f"Z{r}", d.get("memo", ""))
+        S.ws.row_dimensions[r].height = 78      # keeps the table scannable; the full text is in the cell
         S.row += 1
     last = S.row - 1
     S.blank()
@@ -375,6 +376,7 @@ def build_ten(wb: Workbook, rows: list[dict]) -> Sheet:
         S.put(f"J{r}", d.get("disqualifier", ""), wrap=True)
         S.put(f"K{r}", d.get("events_since_period_end", ""), wrap=True)
         S.put(f"L{r}", d.get("screen_data_doubt", ""), wrap=True)
+        S.ws.row_dimensions[r].height = 66
         S.row += 1
     S.rng = (first, S.row - 1)
     return S
