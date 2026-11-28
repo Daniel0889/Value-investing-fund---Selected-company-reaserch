@@ -1,0 +1,16 @@
+== 393017 Ralco price 39.93 ILS (27.11.2026, Bizportal); shares 4.082947m [BP]
+  stable EBIT_norm             EBIT  40.84 cash deducted=False EPV/share   67.53 line  37.14 price/line  1.08
+  reported TTM OI [SP]         EBIT  47.50 cash deducted=False EPV/share   80.09 line  44.05 price/line  0.91
+  best year FY2021 EBIT_adj    EBIT  53.97 cash deducted=False EPV/share   92.29 line  50.76 price/line  0.79
+  stable EBIT_norm             EBIT  40.84 cash deducted=True  EPV/share   68.03 line  37.42 price/line  1.07
+  reported TTM OI [SP]         EBIT  47.50 cash deducted=True  EPV/share   80.59 line  44.33 price/line  0.90
+  best year FY2021 EBIT_adj    EBIT  53.97 cash deducted=True  EPV/share   92.79 line  51.04 price/line  0.78
+  EBIT needed for price = line (EPV, cash deducted):  43.26m
+== 1175496 Primotec price 12.11 ILS (27.11.2026, Bizportal); shares 14.552336m [BP]
+  stable EBIT_norm             EBIT  32.80 cash deducted=False EPV/share   15.03 line   8.26 price/line  1.47
+  reported TTM OI [SP]         EBIT  36.82 cash deducted=False EPV/share   17.15 line   9.43 price/line  1.28
+  best year FY2024 OI [SP]     EBIT  51.56 cash deducted=False EPV/share   24.95 line  13.72 price/line  0.88
+  stable EBIT_norm             EBIT  32.80 cash deducted=True  EPV/share   15.29 line   8.41 price/line  1.44
+  reported TTM OI [SP]         EBIT  36.82 cash deducted=True  EPV/share   17.42 line   9.58 price/line  1.26
+  best year FY2024 OI [SP]     EBIT  51.56 cash deducted=True  EPV/share   25.21 line  13.87 price/line  0.87
+  EBIT needed for price = line (EPV, cash deducted):  45.52m

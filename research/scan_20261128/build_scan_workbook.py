@@ -272,13 +272,13 @@ def build_studied(wb: Workbook, inp: dict) -> Sheet:
 
 
 def build_triage(wb: Workbook, rows: list[dict]) -> tuple[Sheet, list]:
-    S = Sheet(wb, "קריאה ראשונית", [9, 11, 9, 30, 13, 12, 7, 7, 8, 11, 12, 11, 11, 11, 10, 11, 12, 12, 12, 12, 12, 46, 46, 46, 40])
+    S = Sheet(wb, "קריאה ראשונית", [9, 11, 9, 30, 18, 14, 7, 9, 8, 11, 12, 11, 11, 11, 10, 11, 12, 12, 12, 13, 13, 12, 46, 46, 46, 40])
     S.title_rows("קריאה ראשונית (שלב 3 בסולם החוקה): רשומה רב-שנתית, טווח שווי, בדיקה נגדית",
-                 "הערכות ראשוניות ולא מחקר מלא. 'למחקר מלא' אינו המלצת קנייה: החוקה מתירה רכישה רק אחרי מחקר מלא ושער.", span=25)
+                 "הערכות ראשוניות ולא מחקר מלא. 'למחקר מלא' אינו המלצת קנייה: החוקה מתירה רכישה רק אחרי מחקר מלא ושער.", span=26)
     hdr = ["שוק", "מזהה", "סימול", "חברה", "הכרעה סופית", "הכרעה ראשונה", "מסלול", "מדרגה", "מטבע", "מחיר", "תאריך המחיר",
-           "שווי נמוך", "שווי בסיס", "שווי גבוה", "מרווח נדרש", "מחיר / שווי בסיס", "מחיר מרבי לרכישה",
-           "מרחק המחיר מהמחיר המרבי", "שווי בסיס לפי הבודק", "מחיר / שווי הבודק", "מחיר מרבי לפי הבודק",
-           "למה זה זול", "ההתנגדות החזקה ביותר", "נימוק ההכרעה", "מזכר"]
+           "שווי נמוך", "שווי בסיס (קורא ראשון)", "שווי גבוה", "מרווח נדרש", "מחיר / שווי בסיס",
+           "מחיר מרבי לרכישה (קורא ראשון)", "שווי בסיס לפי הבודק", "מחיר מרבי לפי הבודק", "מחיר מרבי סופי",
+           "שינוי מחיר נדרש עד המחיר המרבי", "מחיר / שווי הבודק", "למה זה זול", "ההתנגדות החזקה ביותר", "נימוק ההכרעה", "מזכר"]
     h = S.header(hdr)
     S.ws.freeze_panes = f"E{h + 1}"
     checks = []
@@ -287,11 +287,12 @@ def build_triage(wb: Workbook, rows: list[dict]) -> tuple[Sheet, list]:
         r = S.row
         fv = d.get("final_verdict", "")
         fill = FILL_ADV if fv == "ADVANCE" else FILL_WATCH if fv == "WATCH" else None
+        label = d.get("symbol") or d.get("name")
         S.put(f"A{r}", MARKET_HE.get(d.get("market", ""), d.get("market", "")))
         S.put(f"B{r}", d.get("id", ""))
         S.put(f"C{r}", d.get("symbol", ""))
         S.put(f"D{r}", d.get("name", ""), comment=d.get("business") or None)
-        S.put(f"E{r}", fv, bold=True, fill=fill, comment=VERDICT_HE.get(fv))
+        S.put(f"E{r}", f"{fv} ({VERDICT_HE.get(fv, '')})", bold=True, fill=fill)
         S.put(f"F{r}", d.get("first_verdict", ""))
         S.put(f"G{r}", d.get("lane", ""))
         S.put(f"H{r}", d.get("tier", ""))
@@ -309,29 +310,41 @@ def build_triage(wb: Workbook, rows: list[dict]) -> tuple[Sheet, list]:
             S.put(f"N{r}", hi, nf=NF_2)
         if margin is not None:
             S.put(f"O{r}", margin / 100 if margin > 1 else margin, nf=NF_PCT)
+        has_first_line = False
         if price is not None and base is not None and base > 0:
             S.put(f"P{r}", f"=J{r}/M{r}", nf=NF_X)
-            checks.append((f"{d.get('symbol') or d.get('name')}: מחיר / שווי בסיס", S.ref(f"P{r}"), num(d.get("price_to_base"))))
+            checks.append((f"{label}: מחיר / שווי בסיס", S.ref(f"P{r}"), num(d.get("price_to_base"))))
             if margin is not None:
                 S.put(f"Q{r}", f"=M{r}*(1-O{r})", nf=NF_2)
-                S.put(f"R{r}", f"=J{r}/Q{r}-1", nf=NF_PCT)
-                checks.append((f"{d.get('symbol') or d.get('name')}: מחיר מרבי לרכישה", S.ref(f"Q{r}"), num(d.get("max_price_for_margin"))))
+                has_first_line = True
+                checks.append((f"{label}: מחיר מרבי לרכישה (קורא ראשון)", S.ref(f"Q{r}"), num(d.get("max_price_for_margin"))))
         cb, cm = num(d.get("challenge_value_base")), num(d.get("challenge_max_price_for_margin"))
         if cb is not None:
-            S.put(f"S{r}", cb, nf=NF_2)
+            S.put(f"R{r}", cb, nf=NF_2)
             if price is not None and cb > 0:
-                S.put(f"T{r}", f"=J{r}/S{r}", nf=NF_X)
-                checks.append((f"{d.get('symbol') or d.get('name')}: מחיר / שווי הבודק", S.ref(f"T{r}"), num(d.get("challenge_price_to_base"))))
+                S.put(f"V{r}", f"=J{r}/R{r}", nf=NF_X)
+                checks.append((f"{label}: מחיר / שווי הבודק", S.ref(f"V{r}"), num(d.get("challenge_price_to_base"))))
         if cm is not None:
-            S.put(f"U{r}", cm, nf=NF_2)
-        S.put(f"V{r}", d.get("why_cheap", ""), wrap=True)
-        S.put(f"W{r}", d.get("strongest_objection", ""), wrap=True)
-        S.put(f"X{r}", d.get("final_reason") or d.get("verdict_reason", ""), wrap=True)
-        S.put(f"Y{r}", d.get("memo", ""))
+            S.put(f"S{r}", cm, nf=NF_2)
+        if cm is not None and has_first_line:
+            S.put(f"T{r}", f'=IF(S{r}="",Q{r},S{r})', nf=NF_2)
+        elif cm is not None:
+            S.put(f"T{r}", f"=S{r}", nf=NF_2)
+        elif has_first_line:
+            S.put(f"T{r}", f"=Q{r}", nf=NF_2)
+        if price is not None and (cm is not None or has_first_line):
+            S.put(f"U{r}", f"=T{r}/J{r}-1", nf=NF_PCT)
+            pf = num(d.get("price_to_final_max"))
+            checks.append((f"{label}: שינוי מחיר נדרש עד המחיר המרבי", S.ref(f"U{r}"), (1 / pf - 1) if pf else None))
+        S.put(f"W{r}", d.get("why_cheap", ""), wrap=True)
+        S.put(f"X{r}", d.get("strongest_objection", ""), wrap=True)
+        S.put(f"Y{r}", d.get("final_reason") or d.get("verdict_reason", ""), wrap=True)
+        S.put(f"Z{r}", d.get("memo", ""))
         S.row += 1
     last = S.row - 1
     S.blank()
     S.text("מרווח נדרש: לפי מדרגת העסק בחוקה (d11), כולל תוספות איכות נתונים. מחיר מרבי לרכישה = שווי בסיס × (1 − מרווח).", italic=True)
+    S.text("מחיר מרבי סופי: של הבודק הנגדי כשנתן ערך מתוקן, אחרת של הקורא הראשון. שינוי נדרש שלילי פירושו שהמחיר צריך לרדת בשיעור הזה.", italic=True)
     S.text("ירוק = למחקר מלא (ADVANCE). צהוב = מעקב (WATCH): העסק ראוי, המחיר עדיין מעל המחיר המרבי.", italic=True)
     S.rng = (first, last)
     return S, checks
@@ -352,7 +365,7 @@ def build_ten(wb: Workbook, rows: list[dict]) -> Sheet:
         S.put(f"B{r}", d.get("id", ""))
         S.put(f"C{r}", d.get("symbol", "") if d.get("symbol") != d.get("id") else "")
         S.put(f"D{r}", d.get("name", ""))
-        S.put(f"E{r}", v, bold=(v == "go"), fill=FILL_ADV if v == "go" else None, comment=VERDICT_HE.get(v))
+        S.put(f"E{r}", f"{v} ({VERDICT_HE.get(v, '')})", bold=(v == "go"), fill=FILL_ADV if v == "go" else None)
         sc = num(d.get("score"))
         if sc is not None:
             S.put(f"F{r}", sc, nf="0")
@@ -522,12 +535,12 @@ def build_summary(wb: Workbook, inp: dict, mref: dict, fref: dict, T: Sheet, N: 
     n1, n2 = N.rng
     if n2 >= n1:
         S.line("נבדקו במבחן עשר הדקות", f"=COUNTA('{N.title}'!$E${n1}:$E${n2})", nf=NF_INT)
-        S.line("עברו את מבחן עשר הדקות", f"=COUNTIF('{N.title}'!$E${n1}:$E${n2},\"go\")", nf=NF_INT)
+        S.line("עברו את מבחן עשר הדקות", f"=COUNTIF('{N.title}'!$E${n1}:$E${n2},\"go*\")", nf=NF_INT)
     t1, t2 = T.rng
     if t2 >= t1:
         S.line("נקראו לעומק ונבדקו בבדיקה נגדית", f"=COUNTA('{T.title}'!$E${t1}:$E${t2})", nf=NF_INT)
         for code in ("ADVANCE", "WATCH", "DROP", "TOO_HARD"):
-            S.line(f"הכרעה סופית {code} ({VERDICT_HE[code]})", f"=COUNTIF('{T.title}'!$E${t1}:$E${t2},\"{code}\")", nf=NF_INT)
+            S.line(f"הכרעה סופית {code} ({VERDICT_HE[code]})", f"=COUNTIF('{T.title}'!$E${t1}:$E${t2},\"{code}*\")", nf=NF_INT)
     S.blank()
     S.text("אף שורה בקובץ אינה המלצת קנייה. החוקה מתירה רכישה רק אחרי מחקר מלא ושער CIO.", bold=True)
     return S

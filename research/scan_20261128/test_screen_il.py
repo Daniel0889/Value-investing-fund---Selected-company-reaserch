@@ -136,3 +136,117 @@ def test_old_rules_reproduce_the_3_11_lanes():
     # lane 2: P/B 0.7 with profit and cash flow, E/A 0.4
     assert s.old_rules(100_000, 1_000, 1_000, 1_000, 30.0, 0.7, 0.4, 1.0) == "2"
     assert s.old_rules(40_000, 12_000, 8_000, 8_000, 8.0, 0.7, 0.5, 1.5) == ""   # below ILS 50m
+
+
+# ----------------------------------------------------------------------------- final edit of 28.11.2026: one test per fixed defect
+
+def test_holdco_is_quarantined_not_passed():
+    # spec:IL-1: a holdco never passes on consolidated P/B; it is quarantined for the NAV build (manual queue)
+    x = s.holdco_exclusion("holdco", "Bizportal sector השקעה ואחזקות")
+    assert x and x[0][0] == "quarantined:holdco_nav_not_built"
+    assert s.holdco_exclusion("general", "") == []
+
+
+def test_public_columns_carry_no_vendor_values():
+    # spec:IL-2: the repository tables carry derived ratios and statuses, never vendor statement values or Ace fields
+    for cols in (s.FUNNEL_PUB_COLS, s.CAND_PUB_COLS):
+        assert not (set(cols) & s.PUBLIC_FORBIDDEN)
+        assert not [c for c in cols if c.startswith("ace_")]
+    assert "price_ils" not in s.FUNNEL_PUB_COLS and "mcap_today_k" not in s.FUNNEL_PUB_COLS
+    assert {"price_ils", "price_date", "mcap_today_k", "oi_to_ev", "pe_ttm", "pb", "cfo_to_ni", "eq_to_assets", "price_to_rough_base"} <= set(s.CAND_PUB_COLS)
+
+
+def test_blank_bank_credit_is_carried_not_zero():
+    # spec:IL-3: a blank latest bank-credit line carries the latest reported figure (flagged), not zero
+    W = five_q(oi=[10, 10, 10, 10, 10], ni_owners=[5, 5, 5, 5, 5], cfo=[5, 5, 5, 5, 5], equity=[100] * 5,
+               bank_credit=[float("nan"), 99.0, 80.0, 70.0, 60.0])
+    F = s.build_fundamentals(W, pages()).iloc[0]
+    assert F.bank_credit == 99.0 and F.bank_credit_carried_from == "Q2/2026"
+    r = {"mcap_today_k": 1000.0, "equity": 500.0, "cash": 0.0, "bank_credit": F.bank_credit, "ltl": 0.0, "cl": 100.0, "total_assets": 600.0}
+    assert s.derive(r)["ev"] == pytest.approx(1099.0)
+    W2 = five_q(oi=[10] * 5, ni_owners=[5] * 5, cfo=[5] * 5, equity=[100] * 5, bank_credit=[float("nan")] * 5)
+    F2 = s.build_fundamentals(W2, pages()).iloc[0]
+    assert F2.bank_credit_carried_from is None and not F2.bank_credit_reported_any
+
+
+def test_pb_lens_needs_the_52_week_low_leg():
+    # spec:IL-4: L3c.3, price within 15% of the 52-week low; missing fails
+    base = {"pb": 0.6, "liab_to_equity": 0.5, "ni_ttm_used": 10.0, "cfo_ttm_used": 10.0}
+    assert s.passes(s.pb_gates(dict(base, px_vs_52w_low=1.10)))
+    assert not s.passes(s.pb_gates(dict(base, px_vs_52w_low=2.99)))
+    assert s.pb_gates(base)["PB5_within_15pct_of_52w_low"] is None and not s.passes(s.pb_gates(base))
+    assert s.derive({"price_ils": 5.0, "price_52w_low_ils": 2.5})["px_vs_52w_low"] == pytest.approx(2.0)
+
+
+def test_table_header_line(tmp_path):
+    # spec:IL-5: each public CSV starts with a '#' line with what, date, sources and rows
+    p = tmp_path / "t.csv"
+    s.write_table(pd.DataFrame({"a": [1, 2, 3]}), str(p), "t.csv: test", "run 2026-11-28; sources x")
+    first = p.read_text(encoding="utf-8-sig").splitlines()[0]
+    assert first.startswith("# t.csv: test") and "2026-11-28" in first and first.endswith("rows=3")
+    assert len(s.read_commented_csv(str(p))) == 3
+
+
+def test_studied_name_needs_its_buy_line():
+    # spec:IL-6: a studied name takes no slot unless the price is at or below the study's buy line
+    st = {"111": {"study": "x", "buy_line": 0.5, "study_price": 0.8, "study_date": None},
+          "222": {"study": "y", "buy_line": None, "study_price": 3.0, "study_date": None}}
+    assert s.studied_reading_rule("111", 0.72, st)[0] is False
+    assert s.studied_reading_rule("111", 0.50, st)[0] is True
+    assert s.studied_reading_rule("222", 0.01, st)[0] is False        # no buy line: price never reopens it
+    assert s.studied_reading_rule("333", 1.0, st) == (True, "")        # not studied
+
+
+def test_semi_annual_half_year_dominance():
+    # data:IL-1: semi-annual filers run the dominance test on half-years
+    W = five_q(periods=("Q2/2026", "Q1/2026", "Q4/2025", "Q2/2025", "Q1/2025"),
+               oi=[25.0, 45.0, float("nan"), 46.0, 38.0], ni_owners=[5.0, 36.0, float("nan"), 64.0, 32.0],
+               cfo=[1.0, 1.0, float("nan"), 1.0, 1.0], equity=[50.0] * 5)
+    F = s.build_fundamentals(W, pages()).iloc[0]
+    assert F.ttm_basis == "semi_annual" and F.h1_oi_2026 == 70.0          # Q1 + Q2 shown apart
+    W2 = five_q(periods=("Q2/2026", "Q4/2025", "Q2/2025", "Q4/2024", "Q2/2024"), oi=[10, float("nan"), 8, float("nan"), 7],
+                ni_owners=[5, float("nan"), 4, float("nan"), 3], cfo=[1, float("nan"), 1, float("nan"), 1], equity=[50] * 5)
+    assert s.build_fundamentals(W2, pages()).iloc[0].h1_oi_2026 == 10.0   # the six-month column
+    base = {"oi_positive_all_periods": True, "oi_ttm_used": 300.0, "ni_ttm_used": 200.0, "cfo_ttm_used": 200.0,
+            "ev": 1000.0, "pe_ttm": 5.0, "cfo_to_ni": 1.0, "current_ratio": 2.0, "liab_to_equity": 0.5, "ttm_basis": "semi_annual"}
+    ok = dict(base, oi_h_share_max=0.55, ni_h_share_max=0.6)
+    assert s.passes(s.ep_gates(ok))
+    assert not s.passes(s.ep_gates(dict(ok, oi_h_share_max=0.77)))          # one half supplies 77%
+    assert s.ep_gates(base)["EP8_no_single_quarter_dominates"] is None     # missing half-year: fails closed
+    # the rough base uses the conservative minimum when passed in
+    v = s.rough_values({"oi_ttm_used": 300.0, "oi_base_for_value": 140.0}, 0.10)
+    assert v["epv_ops_k"] == pytest.approx(140 * 0.77 / 0.10)
+
+
+def test_operating_loss_with_profit_routes_to_holdco():
+    # data:IL-2: OI <= 0 with NI > 0 is the equity-method holdco proxy (then quarantined)
+    assert s.route_of("אנרגיה", "general", 0.0, -4.0, 300.0)[0] == "holdco"
+    assert s.route_of("אנרגיה", "general", 0.0, 10.0, 300.0)[0] == "general"
+    assert s.route_of("אנרגיה", "general", 0.0, -4.0, -1.0)[0] == "general"
+
+
+def test_oi_above_gross_profit_is_flagged_and_capped():
+    # data:IL-2: X7 for IFRS, OI above GP includes other operating income
+    r = {"oi_ttm_used": 195.0, "gp_ttm_used": 22.0}
+    fl = s.x7_adjust(r, "general")
+    assert "ebit_includes_other_income" in fl and r["oi_ttm_used"] == 22.0 and r["oi_ttm_reported"] == 195.0
+    r2 = {"oi_ttm_used": 195.0, "gp_ttm_used": 22.0}
+    assert s.x7_adjust(r2, "income_property") == ["ebit_includes_other_income"] and r2["oi_ttm_used"] == 195.0
+    r3 = {"oi_ttm_used": 10.0, "gp_ttm_used": None}
+    assert s.x7_adjust(r3, "general") == [] and r3["oi_ttm_used"] == 10.0   # no gross profit reported: no test
+
+
+def test_dual_listed_share_is_quarantined():
+    # data:IL-3: screened once, on the US filing
+    x = s.dual_exclusion({"dual": True, "dual_arbitrage_link": True, "foreign_ticker": "GILT"}, {"GILT": "no_lens"})
+    assert x[0][0] == "quarantined:dual_listed_screen_on_us_filing" and "GILT: no_lens" in x[0][1]
+    y = s.dual_exclusion({"dual": True, "dual_arbitrage_link": False, "foreign_ticker": None}, {})
+    assert y[0][0] == "quarantined:dual_listed_foreign_filing_unidentified"
+    assert s.dual_exclusion({"dual": False}, {}) == []
+
+
+def test_route_precedence_sector_over_holdco():
+    # data:IL-4: a sector route (insurer) wins over the NCI holdco test; owners-only equity to assets is shown
+    assert s.route_of("ביטוח", "general", 0.33)[0] == "insurer"
+    d = s.derive({"mcap_today_k": 100.0, "equity": 146.0, "minority_eq": 71.0, "total_assets": 2488.0})
+    assert d["eq_owners_to_assets"] == pytest.approx(146 / 2488) and d["eq_to_assets"] == pytest.approx(217 / 2488)

@@ -1,0 +1,73 @@
+Airport City Ltd (ארפורט סיטי)  TASE 1095835   price ILS 59.63 (2026-11-27)   r = 10%
+Red-team recomputation, scan of 28.11.2026
+
+1. Share count
+  shares ex dormant 31.12.2025 [AR25]                            114,622,813
+  bought back 9M 2026 [Q3 note 5C]                               9,532,166
+  shares 30.09.2026 (derived)                                    105,090,647
+  bought after the period [Q3 note 5C]                           1,098,021
+  shares now (derived)                                           103,992,626
+  shares implied by Bizportal market value / price               104,022,640
+  difference, derived vs Bizportal-implied (%)                   -0.03
+  vendor [SA] TTM count, millions (weighted or stale)            104.66
+  market value at derived count, ILS m                           6,201.08
+
+2. Net debt (no IFRS 16 lease line on the balance sheet read; leases not separately disclosed in text read)
+  gross financial debt, ILS m                                    6,652.96
+  cash + securities + short-term investments, ILS m              2,128.08
+  net debt after post-period buybacks, ILS m                     4,583.89
+
+3. Normalised operating profit (d2), ex fair-value changes
+  FY2021: margin 78.73%  other opex -69.43  revaluation +1314.00
+  FY2022: margin 69.89%  other opex -1.16  revaluation +493.06
+  FY2023: margin 70.34%  other opex +13.70  revaluation -148.57
+  FY2024: margin 70.06%  other opex +1.78  revaluation -40.50
+  FY2025: margin 70.95%  other opex -38.03  revaluation +293.36
+  median margin FY21-25                                          70.34
+  EBIT_norm = median margin x TTM revenue, ILS m                 799.09
+  median margin with other operating items removed               70.22
+  EBIT_norm, other items removed, ILS m                          797.68
+  EBIT_norm used (lowest of the three, TTM 776.04 included), ILS m 776.04
+  revaluation gains as share of TTM pre-tax income (%)           44.07
+
+4. Owner earnings
+  FFO (ISA) to owners TTM, ILS m                                 509.60
+  FFO/share, ILS                                                 4.90
+  FFO yield on market value (%)                                  8.22
+  maintenance capex at the D&A floor, ILS m (IAS 40: almost no D&A) 2.46
+  owner earnings, capex = all TTM real-estate spend (stress), ILS m 435.48
+    its yield on market value (%)                                7.02
+
+5. Base value (d7 income property: book + deferred tax, EPRA NTA style, flagged)
+  owners' equity after post-period buybacks, ILS m               10,321.26
+  owners' share of deferred tax, ILS m                           1,947.90
+  book per share, ILS                                            99.25
+  NTA per share (base), ILS                                      117.98
+  NTA/share with land+rights cut 20% (after tax)                 111.02
+  NTA/share with land+rights cut 30% (after tax)                 107.54
+  NTA/share with land+rights cut 50% (after tax)                 100.58
+  Israeli income property implied by the yield table, ILS m      9,421.03
+  NTA/share if Israeli income property were valued at an 8% yield 109.52
+
+6. EPV floor (d3), r = 10%
+  EPV of operations, ILS m                                       5,975.51
+  EPV equity/share, land and rights at zero                      10.99
+  EPV equity/share, land and rights at book                      56.18
+  EPV equity/share, land and rights at book less 23%             45.79
+  note: residential inventory at cost (ILS m) not added (its profit sits in EBIT) 1,620.01
+
+7. Tier, margin, line (d11)
+  required margin, Tier C on NTA (%)                             55.00
+  line on NTA, ILS                                               53.09
+  price / line                                                   1.12
+  price / NTA                                                    0.51
+  price / book                                                   0.60
+  line on book alone (50%), ILS                                  49.62
+  WATCH test: price <= 1.25 x line (near-line)                   True
+
+8. Leverage and lane checks
+  net debt / NOI TTM (covenant at most 15)                       5.47
+  net debt / EBIT_norm                                           5.91
+  pre-tax return on equity+net debt, EBIT_norm (%)               5.12
+  land+rights share of investment property (%)                   31.57
+  buybacks 9M26 + after, ILS m, as % of market value             9.32

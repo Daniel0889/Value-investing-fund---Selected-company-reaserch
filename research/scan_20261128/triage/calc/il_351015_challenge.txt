@@ -1,0 +1,6 @@
+Hod-Assaf 351015, price 34.23 on 2026-11-27, r 10%
+margins ['8.48%', '3.50%', '3.35%', '5.72%', '3.15%'] cyclical: True
+d2 candidates: mean 90.2, median 68.4, mean rev x median margin 65.5; EBIT_norm 65.5 (first reader 65.5)
+  EBIT_norm                      EBIT   65.5 -> equity  283.6 = ILS 23.07/share; price/value 1.48; Tier B line (40%) 13.84
+  median EBIT                    EBIT   68.4 -> equity  306.0 = ILS 24.89/share; price/value 1.37; Tier B line (40%) 14.94
+  mean EBIT incl. 2021 windfall  EBIT   90.2 -> equity  474.5 = ILS 38.61/share; price/value 0.89; Tier B line (40%) 23.16

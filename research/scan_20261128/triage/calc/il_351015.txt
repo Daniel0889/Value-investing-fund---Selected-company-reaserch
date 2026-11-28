@@ -1,0 +1,96 @@
+== חד (TASE 351015), price ILS 34.23 on 2026-11-27; r = 10% (ILS)
+
+-- 1. Consistency checks
+  market value from price x shares (ILS m)                               420.70
+  market value on Bizportal (ILS m)                                      420.70
+  difference                                                             -0.000%
+  vendor shares outstanding (m) vs Bizportal                             12.29 vs 12.2905
+  FY 2023: revenue filing vs vendor                                      1,754.2 vs 1,754.0
+  FY 2023: operating profit filing vs vendor                             58.6 vs 58.75  (+0.3%)
+  FY 2024: revenue filing vs vendor                                      2,059.7 vs 2,060.0
+  FY 2024: operating profit filing vs vendor                             113.6 vs 117.82  (+3.7%)
+  FY 2025: revenue filing vs vendor                                      1,854.8 vs 1,855.0
+  FY 2025: operating profit filing vs vendor                             60.1 vs 58.38  (-2.9%)
+  TTM to Q2/2026 revenue: Bizportal quarters vs stockanalysis TTM        1,775.5 vs 1,775.0
+  TTM operating profit: Bizportal quarters vs stockanalysis              53.2 vs 51.43
+  TTM net profit to owners: Bizportal quarters vs stockanalysis          22.0 vs 21.97
+  equity to owners 30.06.2026: Bizportal vs vendor (ILS m)               793.6 vs 793.6
+  quarterly operating profit (ILS m): Q2/2025 25.6, Q3/2025 6.2, Q4/2025 -0.1, Q1/2026 18.7, Q2/2026 28.4
+  largest quarter share of TTM operating profit                          53%
+  bank credit by quarter Q2/25..Q2/26 (ILS m)                            299, 254, 332, 231, 203
+
+-- 2. The record, FY2021-FY2025 (operating profit and revenue: filing for 2023-25, vendor for 2021-22)
+  year          rev      OI  margin     NI     OCF  capex   D&A  OE d1   ROTC    ROE   EPS   BVPS  debt
+  FY 2021     1,741   147.6    8.5%  122.6    84.2   24.8  41.6  122.6  15.5%  20.1%  9.98  49.72   184
+  FY 2022     1,956    68.4    3.5%   43.9   -66.8   36.9  38.5   43.9   6.4%   7.0%  3.57  52.53   329
+  FY 2023     1,754    58.6    3.3%   27.0    29.8   37.6  40.2   20.6   5.6%   4.1%  2.20  54.98   341
+  FY 2024     2,060   113.6    5.5%   69.1   120.3   55.1  52.9   69.1  10.6%   9.7%  5.62  60.49   320
+  FY 2025     1,855    60.1    3.2%   30.0     7.1   70.2  51.1   -0.8   5.1%   4.0%  2.44  62.78   374
+  cash conversion FY21-25: sum OCF / sum NI                              0.60
+  sum (OCF - capex - lease principal) FY21-25 (ILS m)                    -99.22
+  sum OE (d1) FY21-25 / sum NI                                           0.87
+  dividends paid FY21-25 (ILS m)                                         12.50
+  EPS growth a year FY2021-25 (shares unchanged)                         -29.7%
+  book value per share growth a year FY2021-25                           +6.0%
+  mean ROE FY21-25 / mean ROE FY22-25 (2021: steel-price windfall)       8.8% / 6.0%
+  median ROTC (pre-tax OI / NWC + PP&E)                                  6.4%
+  TTM other operating income (vendor line; Q2 report names an 8.8m insurance indemnity in 2026) 12.97
+  TTM operating profit reported / less that income (ILS m)               51.4 / 38.5
+
+-- 3. Normalised EBIT (d2), window FY2021-FY2025 (five years: cycle_window_short)
+  margins                                                                8.5%, 3.5%, 3.3%, 5.5%, 3.2%
+  m_norm (median)                                                        3.50%
+  cyclical by the d2 test                                                True
+    candidate mean_ebit_adj                                              89.66
+    candidate median_ebit_adj                                            68.42
+    candidate mean_rev_x_m_norm                                          65.52
+  EBIT_norm (ILS m)                                                      65.52
+  latest year vs norm: TTM adj. OI / EBIT_norm                           0.59
+  effective tax FY21-25 (vendor)                                         22.6%
+
+-- 4. Equity bridge at 30.06.2026 (d3; Bizportal quarter for cash and bank credit, vendor for leases/pension)
+  cash / excess cash (above two months of operating costs)               10.1 / 0.0
+  bank credit 30.06.2026 / mean of five quarter-ends                     202.8 / 263.9
+  lease liabilities (include rent to the controller) / employee benefits / NCI book 25.5 / 2.5 / 5.4
+  annual rent to companies of the controller (Kiryat Gat + Acre leases, ILS m) 7.90
+    as share of EBIT_norm                                                12%
+
+-- 5. Earnings values (ILS per share)
+  EPV base: EBIT_norm (cyclical rule), effective tax                     22.05   price/value 1.55
+  EPV base with mean quarter-end bank credit                             17.07   price/value 2.00
+  EPV low: TTM OI less other operating income, 23% tax                   4.88   price/value 7.02
+  EPV high: mean OI FY21-25 incl. 2021 windfall, effective tax           37.25   price/value 0.92
+  DCF (d4): g1 = -29.7% (EPS record FY21-25, from the 2021 peak), gT 2.5% -11.52
+  DCF (d4): g1 = -11.9% (EPS record FY22-25), gT 2.5%                    0.05   price/value 758.54
+  unlevered owner earnings at EBIT_norm (ILS m) / EPV operations         50.7 / 507.2
+
+-- 6. Asset values at 30.06.2026 (d6/d7)
+  current assets / total liabilities (Bizportal Q2/2026)                 881.3 / 506.6
+  NCAV (ILS m) / per share / price to NCAV                               374.7 / 30.49 / 1.12
+  two-thirds of NCAV per share (net-net line)                            20.32
+  Dempster value with PP&E at zero (auction value unknown) / per share   110.8 / 9.02
+  tangible book to owners (no goodwill in vendor sheet) / per share / P/B 793.6 / 64.57 / 0.53
+  Gan Yavne gain attributable (ILS m) / per share                        15.6 / 1.27
+  ROE implied by EBIT_norm after tax (before interest) on book           6.4%
+  Tier C net-net test (price <= 2/3 NCAV and <= Dempster)                {'two_thirds_ncav': 249.79399999999998, 'dempster': 110.82305000000014, 'passes': False}
+
+-- 7. Tier, margin, the line (d11), implied growth (d8)
+  EPV base vs tangible book per share (d5: >30% apart)                   -66%
+  tier B: margin 35% + data 5% = 40%; buy fraction                       60%
+  highest price that leaves the margin on base (ILS)                     13.23
+  price / that line                                                      2.59
+  price / base value                                                     1.55
+  EV of operations at the price (ILS m)                                  656.90
+  implied ten-year growth of owner earnings at EBIT_norm (d8, growth free of reinvestment) +3.6%
+  EV / EBIT_norm (d5)                                                    10.0x
+  P/E on TTM NI / on mean FY21-25 NI / on mean FY22-25 NI                19.1 / 7.2 / 9.9
+
+-- 8. Control and liquidity (h2)
+  controller stake before / after the 24.11.2026 purchase                82.70% / 87.58%
+  off-exchange purchase: shares / price (ILS) / date                     600,000 / 32.50 / 24/11/2026
+  purchase price vs 27.11.2026 price                                     -5.1%
+  free float outside the controller (ILS m at the price)                 52.25
+  90-day average daily turnover (ILS) / days to trade ILS 1m             52,348 / 19
+
+-- 9. Summary
+{"low": 4.88, "base": 22.05, "high": 37.25, "tier": "B", "required_margin": 0.39999999999999997, "line": 13.23, "price_to_base": 1.553, "implied_growth": 0.0363, "ncav_ps": 30.49, "tbv_ps": 64.57}

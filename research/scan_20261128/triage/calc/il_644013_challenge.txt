@@ -1,0 +1,46 @@
+Palram Industries (1990) Ltd (פלרם), TASE 644013; price ILS 36.00 on 2026-11-27; r = 10% (0537 4.19% on 27.11.2026)
+Shares 25.725487m; market value 926.1m
+
+1. Group margins (d2)
+   FY2021: revenue   1817.0  OI  304.8  margin 16.78%
+   FY2022: revenue   1812.0  OI  154.8  margin  8.55%
+   FY2023: revenue   1717.7  OI  212.5  margin 12.37%
+   FY2024: revenue   1868.4  OI  304.9  margin 16.32%
+   FY2025: revenue   1725.6  OI  227.1  margin 13.16%
+   median margin 13.16%; cyclical by d2 test: False
+   TTM revenue 1582.9; TTM OI 168.0; margin 10.61%
+   Group-rule EBIT_norm = TTM revenue x median margin = 208.3  (first reader 208.2)
+
+2. Segment record (external revenue, segment OI, margin)
+   PVC      2023:  399.0/  44.1 ( 11.1%) 2024:  435.4/  64.5 ( 14.8%) 2025:  397.9/  40.6 ( 10.2%) 9M26:  301.6/  28.2 (  9.4%)
+   PC       2023:  901.9/  92.4 ( 10.2%) 2024:  969.5/ 134.9 ( 13.9%) 2025:  848.9/  88.3 ( 10.4%) 9M26:  624.5/  79.0 ( 12.7%)
+   Canopia  2023:  274.3/  24.5 (  8.9%) 2024:  261.4/  32.0 ( 12.2%) 2025:  217.1/  19.5 (  9.0%) 9M26:  144.0/ -11.4 ( -7.9%)
+   4U       2023:  138.4/  43.6 ( 31.5%) 2024:  198.0/  71.2 ( 36.0%) 2025:  258.3/  77.5 ( 30.0%) 9M26:  133.2/  22.8 ( 17.1%)
+   4U share of FY2025 group OI: 34.1%; of FY2024: 23.4%; of FY2023: 20.5%
+
+3. Segment-based normal EBIT
+   sheet (PC+PVC) FY2023: revenue  1300.9 OI  136.6 margin 10.50%
+   sheet (PC+PVC) FY2024: revenue  1404.9 OI  199.3 margin 14.19%
+   sheet (PC+PVC) FY2025: revenue  1246.7 OI  128.9 margin 10.34%
+   sheet 9M/2026: revenue 926.2 OI 107.2 margin 11.58%
+   sheet TTM revenue = 9M/2026 + (FY2025 - 9M/2025 rounded) = 1197.9
+   sheet EBIT_norm = TTM sheet revenue x median FY23-25 sheet margin 10.50% = 125.7
+   4U run-rate = 9M/2026 OI x 12/9 = 30.4 (Q3/2026 alone 5.6 vs 21.2 a year earlier)
+   Canopia: 0 in the base (restructuring; 9M/2026 loss of 11.4; FY23-25 median 24.5 in the high case)
+   BASE EBIT 156.2  | HIGH 207.9 (sheet mean margin, 4U at FY2023, Canopia median)  | LOW 140.9 (Canopia loss annualised)
+   TTM group OI less 9M one-off 158.7 (cross-check)
+
+4. EPV (d3) and equity bridge
+   tax 17.49%; maintenance capex = depreciation (capex 45.5 < D&A 74.3 in FY2025 [SA]); NCI share 6.34%
+   LOW        EBIT  140.9 OE  116.3 ops  1162.9 excess cash  135.0 NCI  134.3 equity   896.9 -> ILS  34.87/share; price/value 1.03
+   BASE       EBIT  156.2 OE  128.9 ops  1288.5 excess cash  135.0 NCI  134.3 equity  1022.5 -> ILS  39.75/share; price/value 0.91
+   HIGH       EBIT  207.9 OE  171.5 ops  1715.4 excess cash  135.0 NCI  134.3 equity  1449.4 -> ILS  56.34/share; price/value 0.64
+   GROUP_RULE EBIT  208.3 OE  171.9 ops  1719.1 excess cash  135.0 NCI  134.3 equity  1453.1 -> ILS  56.48/share; price/value 0.64
+   bridge items: leases 234.0, bank 0.2, puts 27.2, contingent 1.0, employee 4.4
+
+5. Tier and margin (d11)
+   tangible operating capital (net PPE + operating NWC) 1065.7; pre-tax return at BASE EBIT 14.7%, at group rule 19.5%
+   Tier B: margin 40% -> line ILS 23.85 (first reader 33.71)
+   Tier D (B + cure risk): margin 50% -> line on HIGH (post-cure) ILS 28.17
+   price / BASE line 1.51; first reader's line vs mine +41.4%
+   EV at price 951.9; EV / BASE EBIT 6.1x; EV / group-rule EBIT 4.6x
