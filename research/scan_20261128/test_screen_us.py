@@ -229,6 +229,215 @@ def test_value_range_uses_library():
     assert v["suggested_tier"] in ("A", "B", "C")
 
 
+# ================================================================ verification of 28.11.2026: one test per fixed code defect
+# (finding ids: spec:US-n from the spec verifier, data:US-n from the data verifier; see SCREEN_NOTES_US.md, Verification)
+
+NAN = float("nan")
+
+
+def test_debt_fallback_tags_and_zero():           # spec:US-1, data:US-1
+    b = S.bs_aggregates({"ta": 1000.0, "cash": 10.0, "dbt_instr": 300.0, "dbt_secured": 100.0, "dbt_unsecured": 150.0})
+    assert b["d"] == 300.0 and b["d_basis"] == "fallback_tags_lower_bound:dbt_instr"
+    b2 = S.bs_aggregates({"ta": 1000.0, "cash": 10.0, "ltd_noncur": 0.0})      # an explicit zero is kept
+    assert b2["d"] == 0.0 and b2["d_basis"] == "tagged_components"
+    b3 = S.bs_aggregates({"ta": 1000.0, "cash": 10.0})
+    assert b3["d"] == 0.0 and b3["d_basis"] == "no_debt_tag_zero"
+
+
+def test_interest_without_debt_fact_quarantines():   # spec:US-1, data:US-1 (CAT, GM, LAD)
+    ann, lat = make_company()
+    lat["bs"]["d_basis"], lat["int_exp_ttm"] = "no_debt_tag_zero", 50.0
+    m = S.measure(1, ann, lat, {}, "general", 3571)
+    assert m["interest_without_debt_fact"] and "interest_without_debt_fact" in m["flags"]
+    m.update(x7_fails="", x15=S.PASS, price_ok=True)
+    assert any(d.startswith("interest_without_debt_fact") for d in S.data_defects(m, "general", ["L1"], False))
+    ann2, lat2 = make_company()
+    lat2["bs"]["d_basis"], lat2["int_exp_ttm"] = "tagged_components", 50.0
+    assert not S.measure(1, ann2, lat2, {}, "general", 3571)["interest_without_debt_fact"]
+
+
+def test_fin_subsidiary_cash_not_credited():         # data:US-1 (AMP)
+    ann, lat = make_company(eq=50.0)                 # equity 5% of assets
+    m = S.measure(1, ann, lat, {}, "general", 3571)
+    assert m["c"] == 0.0 and m["cash_reported"] == 50.0 and "fin_subsidiary_cash_not_credited" in m["flags"]
+
+
+def test_ffo_on_ttm():                               # spec:US-2
+    ann, lat = make_company()
+    lat.update(re_da_ttm=40.0, gain_sale_re_ttm=10.0)
+    m = S.measure(1, ann, lat, {}, "asset", 6798)
+    assert m["ffo_basis"] == "ttm" and approx(m["ffo_proxy"], lat["ni_ttm"] + 40.0 - 10.0)
+    lat1 = dict(lat, stage=1)
+    m1 = S.measure(1, ann, lat1, {}, "asset", 6798)
+    assert m1["ffo_basis"] == "latest_fy" and "annual_basis" in m1["flags"]
+
+
+def test_l4_ranks_only_clear_names():                # spec:US-3
+    ms = {1: {"l4_roc": 0.9, "ey_rank": 0.30}, 2: {"l4_roc": 0.5, "ey_rank": 0.10}, 3: {"l4_roc": 0.4, "ey_rank": 0.05}}
+    gres = {c: {"L4_eligible": (S.PASS, {})} for c in ms}
+    df = S.rankings(ms, gres, l4_exclude={1: "identity_fail"})["L4"]
+    assert list(df["cik"]) == [2, 3] and list(df["rank"]) == [1, 2] and "l4_rank" not in ms[1]
+    assert ms[1]["l4_rank_all"] == 1          # inside the quota among all eligible names: the status rule quarantines it
+
+
+def test_l14_rescue_needs_counterfactual():          # spec:US-4 (JBL, TROW, LAD)
+    m = measured()
+    m["_hist_built"], m["own_pctile"] = True, 30.0
+    m["flags"].add("growth_capex_charged")
+    m["oe_conversion"] = 0.5
+    m["oe_conversion_depfloor"], m["oe_years_pos_depfloor"] = 0.6, 10
+    assert S.run_gates(m, "general", 3571, 0.0612)["L1"][1]["L1.4"] == S.FAIL
+    m["oe_conversion_depfloor"] = 0.9
+    assert S.run_gates(m, "general", 3571, 0.0612)["L1"][1]["L1.4"] == S.PASS and m["l14_growth_capex_rescue"]
+
+
+def test_methods_disagree_flag():                    # spec:US-5 (DXC)
+    m = measured(rev=[1000.0] * 10, ebit=[200.0] * 10)
+    v = S.value_range(m, ["L1"], 0.10, "general")
+    assert v["methods_disagree"] == (v["method_spread"] > 0.30)
+    assert not v["methods_disagree"]                 # flat company: EPV = DCF
+    m2 = measured(rev=[1000.0 * 1.10 ** i for i in range(10)])      # growth: the DCF lies far above the EPV
+    v2 = S.value_range(m2, ["L1"], 0.10, "general")
+    assert v2["method_spread"] > 0.30 and v2["methods_disagree"]
+
+
+def test_route_passes_get_tier_c():                  # spec:US-6
+    for route in ("bank", "insurer", "asset"):
+        m = measured(rev=[1000.0] * 10, ebit=[200.0] * 10)
+        assert S.value_range(m, ["F"], 0.10, route)["suggested_tier"] == "C"
+
+
+def test_x5_unmeasured_is_not_a_pass():              # spec:US-7
+    assert S.x5_unmeasured(2, True, NAN) and not S.x5_unmeasured(2, True, 1e6)
+    assert not S.x5_unmeasured(2, False, NAN) and not S.x5_unmeasured(1, True, NAN)
+
+
+def test_tax_rule_in_loss_years():                   # spec:US-8
+    eb = [200.0] * 9 + [-100.0]
+    ni = [150.0] * 9 + [-20.0]                       # a tax benefit makes the loss smaller than the pre-tax loss
+    m = measured(ebit=eb, rev=[1000.0] * 10, ni=ni)
+    assert approx(m["_series"]["ni_norm"][-1], -100.0 * (1 - S.TAX))
+
+
+def test_price_date_checked_in_ratios():             # spec:US-9
+    assert S.price_date_ok("2026-11-27") and S.price_date_ok("2026-11-20")
+    assert not S.price_date_ok(None) and not S.price_date_ok(NAN) and not S.price_date_ok("2026-11-10")
+    m = measured()
+    m["price_ok"] = False
+    S.price_ratios(m)
+    assert not S.isnum(m["ev"]) and not S.isnum(m["ev_ebit_norm"])
+
+
+def test_l13_gm_exception_only_without_gp():         # spec:US-10
+    gp = [NAN] * 7 + [300.0, 500.0, 700.0]           # GP in three years, margins 30-70%
+    m = measured(rev=[1000.0] * 10, ebit=[200.0] * 10, gp=gp)
+    m["_hist_built"], m["own_pctile"] = True, 30.0
+    assert S.run_gates(m, "general", 3571, 0.0612)["L1"][1]["L1.3"] == S.FAIL and m["no_gp"] is False
+    m2 = measured(rev=[1000.0] * 10, ebit=[200.0] * 10, gp=[NAN] * 10)
+    m2["_hist_built"], m2["own_pctile"] = True, 30.0
+    assert S.run_gates(m2, "general", 3571, 0.0612)["L1"][1]["L1.3"] == S.PASS and m2["no_gp"] is True
+
+
+def test_filing_events():                            # data:US-2 (SITC), data:US-8 (CRBG, QVCG), RM's amended 8-K
+    q, why, fl = S.filing_events([("2026-10-16", "8-K", "3.01", "2026-10-15")], "2026-09-30", "2016-01-01")
+    assert q == "corporate_action_after_bs" and "3.01" in why
+    rm = [("2024-06-20", "8-K", "1.03,2.03,7.01,9.01", "2024-06-13"), ("2024-06-20", "8-K/A", "1.01,2.03,7.01,9.01", "2024-06-13")]
+    assert S.filing_events(rm, "2026-09-30", "2016-01-01")[0] == ""
+    assert S.filing_events(rm[:1], "2026-09-30", "2016-01-01")[0] == "fresh_start_or_bankruptcy"
+    q, _, fl = S.filing_events([("2026-11-17", "425", "", ""), ("2026-06-23", "DEFM14A", "", "")], "2026-09-30", "2016-01-01")
+    assert q == "" and "pending_deal_filings" in fl
+    assert S.filing_events(None, "2026-09-30", "")[2] == {"submissions_not_loaded"}
+
+
+def test_history_break():                            # data:US-3 (VISN), BKNG's 2020 is a cycle
+    yrs = list(range(2016, 2026))
+    visn = [8.0, 8.1, 8.3, 8.4, 8.4, 6.7, 5.8, 1.9, 1.4, 1.9]
+    assert "FY2022" in S.history_break_text(visn, yrs)
+    bkng = [10.7, 12.7, 14.5, 15.1, 6.8, 11.0, 17.1, 21.4, 23.7, 26.9]
+    assert S.history_break_text(bkng, yrs) == ""
+    last = [2.0] * 9 + [0.9]
+    assert "FY2025" in S.history_break_text(last, yrs)
+    m = {"flags": set(), "x7_fails": "", "x15": S.PASS, "history_break": "x"}
+    assert S.data_defects(m, "general", ["L2-cyc"], False)[0].startswith("history_break")
+
+
+def test_as_converted_shares():                      # data:US-4 (CTRM)
+    u = pd.Series({"last_sale": 2.0, "price_date": "2026-11-27", "multi_class": False, "common_symbols": "X",
+                   "market_cap_at_last_sale": NAN, "x15_mcap": ""})
+    lat = {"stage": 2, "dei_shares": 10e6, "dei_age": 30, "bs": {}, "bs_age": 30,
+           "shares_basic_ttm": 9.66e6, "shares_diluted_ttm": 53.65e6}
+    m = {"flags": set(), "_series": {"shares": []}}
+    S.market_value(m, lat, u, {})
+    assert approx(m["shares_used"], 10e6 * 53.65 / 9.66) and "as_converted_shares" in m["flags"]
+    lat2 = dict(lat, shares_diluted_ttm=9.70e6, bs={"temp_equity": 80e6})
+    m2 = {"flags": set(), "_series": {"shares": []}, "pref": 0.0}
+    S.market_value(m2, lat2, u, {})
+    assert m2["shares_used"] == 10e6 and m2["pref"] == 80e6 and "temp_equity_debt_like" in m2["flags"]
+
+
+def test_facts_gap_status():                         # data:US-5 (153 false stale rows), data:US-6 (NVO, XOM)
+    assert S.facts_gap_status(("20-F", "2026-03-11"), "X6")[0] == "quarantined:ifrs_not_loaded"
+    assert S.facts_gap_status(("40-F", "2026-02-18"), "X6")[0] == "quarantined:ifrs_not_loaded"
+    assert S.facts_gap_status(("10-K", "2026-02-18"), "X6")[0] == "quarantined:annual_facts_not_loaded"
+    assert S.facts_gap_status(("20-F", "2024-04-30"), "X6") is None
+    assert S.facts_gap_status(None, "X6", (34088, "EXXON MOBIL CORP", "8-K12B"))[0] == "quarantined:successor_issuer"
+
+
+def test_split_across_a_missing_year():              # data:US-7 (UHAL.B)
+    out, ev, bad = S.split_normalise([19.6, 19.6, NAN, 196.0, 196.0])
+    assert ev == ["split_10"] and approx(out[0], 196.0) and not bad
+
+
+def test_net_income_choice():                        # data:US-9 (INMD), data:US-11 (GM)
+    assert S.ni_choice(NAN, NAN, 93.8, NAN, 0.0) == (93.8, "cf:ProfitLoss:no_nci")
+    assert S.ni_choice(NAN, NAN, 93.8, 5.0, 0.0)[1] == "missing:ProfitLoss_with_nci"
+    assert S.ni_choice(2697.0, 3180.0, NAN, NAN, 0.0) == (2697.0, "cf:NetIncomeLoss:common_above_ni_not_used")
+    assert S.ni_choice(100.0, 90.0, NAN, NAN, 0.0)[0] == 90.0
+
+
+def test_proxy_table_ni_suspect():                   # data:US-11 (SNOA, PRCT stage-1 rows)
+    ni = pd.Series([3175.0, -95572.0, -95572000.0])
+    eps = pd.Series([-0.25, -1.75, -1.75])
+    sh = pd.Series([12.7e6, 54.6e6, 54.6e6])
+    basis = pd.Series(["other_filing:DEF 14A", "other_filing:DEF 14A", "10-K"])
+    assert list(S.other_filing_ni_suspect(ni, eps, sh, basis)) == [True, True, False]
+
+
+def test_life_insurer_off_the_ranking():             # data:US-10 (CRBG)
+    m = {"flags": {"life"}, "x7_fails": "", "x15": S.PASS}
+    assert S.data_defects(m, "insurer", ["INS"], False)[0].startswith("life_insurer_ni_op_not_built")
+    assert S.data_defects({"flags": set(), "x7_fails": "", "x15": S.PASS}, "insurer", ["INS"], False) == []
+
+
+def test_revenue_net_of_excise():                    # data:US-12 (SAM)
+    v = S.pick_revenue([(2087.3, "RevenueFromContractWithCustomerIncludingAssessedTax", None),
+                        (1965.0, "Revenues", None), (NAN, "SalesRevenueNet", None)])
+    assert v[0] == 1965.0
+    assert S.pick_revenue([(2087.3, "RevenueFromContractWithCustomerIncludingAssessedTax", None)])[0] == 2087.3
+
+
+def test_property_route_needs_property():            # data:US-14 (DOUG)
+    assert S.property_route("asset", "", 6531, {"ta": 100.0})[0] == "routing_undetermined"
+    assert S.property_route("asset", "", 6531, {"ta": 100.0, "re_net": 10.0})[0] == "general"
+    assert S.property_route("asset", "", 6512, {"ta": 100.0, "re_net": 80.0})[0] == "asset"
+    assert S.property_route("asset", "", 6798, {"ta": 100.0})[0] == "asset"       # REITs route by capex instead
+
+
+def test_public_funnel_has_no_prices():              # the public funnel carries no vendor price or market-value column
+    assert not {"price", "mcap_usd", "mcap_basis", "x5_turnover", "x15_ratio_vs_nasdaq"} & set(S.PUBLIC_FUNNEL_COLS)
+    assert "price_date" in S.PUBLIC_FUNNEL_COLS
+
+
+def test_first_run_ciks(tmp_path=None):              # the reading list's first_run column reads the frozen first-run list
+    import tempfile
+    d = tmp_path or tempfile.mkdtemp()
+    p = os.path.join(str(d), "rl.csv")
+    with open(p, "w") as fh:
+        fh.write("# header line\ncik,symbol\n796343,ADBE\n1397187,LULU\n")
+    assert S.first_run_ciks(p) == {796343, 1397187}
+    assert S.first_run_ciks(os.path.join(str(d), "absent.csv")) is None
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     bad = 0

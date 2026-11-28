@@ -369,6 +369,15 @@ EXTRA_ANNUAL_FIELDS = ["realized_gains", "dac_amort", "other_uw", "re_da", "gain
                        "capex_re3", "capex_re4", "int_div_income"]
 
 
+def other_filing_ni_suspect(ni, eps, shares, basis):
+    """verification data:US-11: net income taken from another filing (a proxy table) is suspect where basic EPS x basic
+    shares exists and departs from it by more than 10% (SNOA's sign, PRCT's thousands). Series in, boolean Series out."""
+    other = pd.Series(basis).astype(str).str.startswith("other_filing")
+    implied = eps * shares
+    bad = implied.notna() & implied.ne(0) & ni.notna() & ~(ni / implied.where(implied.ne(0)) - 1).abs().le(0.10)
+    return other & bad
+
+
 def panel_to_annual(P: pd.DataFrame, extra_ann) -> dict:
     """Panel rows -> {cik: DataFrame of standard annual columns}."""
     P = P[~P["fy_end_after_run_date"].fillna(False).astype(bool)].copy()
@@ -395,10 +404,7 @@ def panel_to_annual(P: pd.DataFrame, extra_ann) -> dict:
     suspect = P["ni_basis"].eq("suspect_other_filing_unrepaired")
     # verification US-11: a figure taken from another filing (a proxy table) counts as missing where basic EPS x
     # basic shares exists and departs from it by more than 10% (the thousands-scale and sign errors of SNOA, PRCT)
-    other = P["ni_basis"].astype(str).str.startswith("other_filing")
-    implied = P["eps_basic"] * P["shares_basic"]
-    eps_bad = implied.notna() & implied.ne(0) & P["ni"].notna() & ~(P["ni"] / implied.where(implied.ne(0)) - 1).abs().le(0.10)
-    suspect = suspect | (other & eps_bad)
+    suspect = suspect | other_filing_ni_suspect(P["ni"], P["eps_basic"], P["shares_basic"], P["ni_basis"])
     ni_p = P["ni"].where(~suspect)
     # NetIncomeLoss primary; NI to common only where lower (preferred dividends), never where higher (US-11)
     use_common = P["ni_common"].notna() & (ni_p.isna() | (P["ni_common"] < ni_p))
@@ -477,6 +483,23 @@ def ni_choice(ni_parent, ni_common, ni_pl, ni_nci, nci_bs):
     if isnum(pl) and nz(ni_nci) == 0 and nz(nci_bs) == 0:
         return pl, "cf:ProfitLoss:no_nci"
     return NAN, "missing" if not isnum(pl) else "missing:ProfitLoss_with_nci"
+
+
+def history_break_text(rev, yrs) -> str:
+    """verification data:US-3: a revenue fall of more than half in one year that NO later year of the window undoes
+    (revenue never comes back above half the pre-fall level) breaks the history: a divestiture whose earlier years
+    were not restated (VISN), a wind-down (SITC). A fall in the latest year has no later year and breaks the
+    history too (fail closed). A fall that recovers is a cycle, not a break (BKNG FY2020: 15.07bn -> 6.80bn ->
+    10.96bn). Returns the description of the last such fall, or ''."""
+    out = ""
+    n = len(rev)
+    for i in range(1, n):
+        if isnum(rev[i]) and isnum(rev[i - 1]) and rev[i - 1] > 0 and rev[i] < 0.5 * rev[i - 1]:
+            later = [x for x in rev[i + 1:] if isnum(x)]
+            if any(x >= 0.5 * rev[i - 1] for x in later):
+                continue
+            out = f"revenue FY{yrs[i - 1]} {rev[i - 1]:.4g} -> FY{yrs[i]} {rev[i]:.4g} ({rev[i] / rev[i - 1] - 1:.0%}), not recovered"
+    return out
 
 
 FORMS_K = {"10-K", "10-K/A", "10-KT", "10-KT/A", "20-F", "20-F/A", "40-F", "40-F/A"}
@@ -577,13 +600,9 @@ def cf_annual_and_latest(js: dict, fallback_ifrs=False):
         tagsrc = {}
         for fld, tags in ANNUAL_TAGS.items():
             if fld == "rev":
-                vals = [pick_duration([t], "USD", e) for t in tags]
-                vals = [v for v in vals if isnum(v[0])]
-                # verification US-12: revenue net of excise and sales taxes; the gross tag only when nothing else exists
-                net_ = [v for v in vals if v[1] != "RevenueFromContractWithCustomerIncludingAssessedTax"]
-                vals = net_ or vals
-                if vals:
-                    v = max(vals, key=lambda x: x[0])
+                # verification US-12: revenue net of excise and sales taxes (pick_revenue)
+                v = pick_revenue([pick_duration([t], "USD", e) for t in tags])
+                if v:
                     rec["rev"], tagsrc["rev"] = v[0], v[1]
                 else:
                     rec["rev"] = NAN
@@ -906,10 +925,7 @@ def measure(cik: int, ann: pd.DataFrame, lat: dict, mk: dict, route: str, sic) -
     m["gm_sd_pts"] = pstdev(gv) * 100 if len(gv) >= 2 else NAN
     # verification US-3: a revenue fall of more than half in one year (a divestiture whose earlier years were not
     # restated, a spin-off, a collapse) breaks the window: earlier years do not describe the business that remains
-    m["history_break"] = ""
-    for i in range(1, n):
-        if isnum(rev[i]) and isnum(rev[i - 1]) and rev[i - 1] > 0 and rev[i] < 0.5 * rev[i - 1]:
-            m["history_break"] = f"revenue FY{yrs[i - 1]} {rev[i - 1]:.4g} -> FY{yrs[i]} {rev[i]:.4g} ({rev[i] / rev[i - 1] - 1:.0%})"
+    m["history_break"] = history_break_text(rev, yrs)
     if m["history_break"]:
         flags.add("history_break")
     # TTM
@@ -1858,6 +1874,74 @@ def unusual_year_test(m: dict, route, sic, y_aaa, lens_before: set) -> str:
     return ";".join(lost)
 
 
+def data_defects(m: dict, rt: str, lenses, final: bool, sub_rows=None) -> list:
+    """Data defects that keep a would-be pass (or watchlist name) out until read: each becomes a quarantine.
+    `lenses` None means the question is asked for L4 eligibility; `final` adds the stage-2 checks (corporate actions
+    from the submissions index `sub_rows`, the X5 floor)."""
+    fl = m["flags"]
+    d = []
+    if m["x7_fails"]:
+        d.append(f"identity_fail({m['x7_fails']})")
+    if "x15_mismatch" in fl:
+        d.append(f"x15_mcap_mismatch(ratio {m['x15_ratio']:.2f})" if isnum(m.get("x15_ratio")) else "x15_mcap_mismatch")
+    if m.get("x15") == MISS:
+        d.append("no_share_count")
+    if not m.get("price_ok", True):
+        d.append(f"price_undated(price_date {m.get('price_date')})")
+    if "ebit_proxy" in fl and (lenses is None or any(l not in ("F", "INS", "ASSET", "L3a") for l in lenses)):
+        d.append("ebit_proxy_pbt_plus_intexp")
+    if m.get("interest_without_debt_fact") and rt in ("general", "fee_fin", "asset"):
+        d.append(f"interest_without_debt_fact(interest {m['int_exp']:.4g}, no debt tag at {m.get('bs_date')})")
+    if m.get("int_exp_missing") and not m.get("debt_free_or_net_cash") and rt in ("general", "fee_fin"):
+        d.append("int_exp_missing(debt > 0, no interest tag)")
+    if m.get("history_break"):
+        d.append(f"history_break({m['history_break']})")
+    if "life" in fl and (lenses is None or "INS" in lenses):
+        d.append("life_insurer_ni_op_not_built(INS.2 has no life metric; NI_op keeps derivative and MRB marks)")
+    if final:
+        q, why, efl = filing_events(sub_rows, m.get("bs_date"), f"{m['latest_fy'] - 9}-01-01" if m.get("latest_fy") else "")
+        fl |= efl
+        if q:
+            d.append(f"{q}({why})")
+        if m.get("x5_below_floor"):
+            d.append("x5_below_floor")
+    return d
+
+
+def facts_gap_status(annual_filed, why_default, succ_entry=None, run_date=RUN_DATE):
+    """verification data:US-5, data:US-6: a filer whose recent annual report exists (within 550 days) but whose facts
+    the frames panel lacks is a load gap (a quarantine), not stale and not factless. `annual_filed` is (form, date)
+    or None; `succ_entry` is (predecessor_cik, name, evidence) for a new holding company. None when no gap applies."""
+    if succ_entry is not None:
+        pc, pn, ev = succ_entry
+        return ("quarantined:successor_issuer", f"new holding company of CIK {pc} ({pn}); the history is filed under "
+                f"the predecessor ({ev}); X4 history_predecessor not built")
+    af = annual_filed
+    if af and af[1] >= (pd.Timestamp(run_date) - pd.Timedelta(days=550)).strftime("%Y-%m-%d"):
+        if af[0] in ("20-F", "40-F"):
+            return ("quarantined:ifrs_not_loaded", f"{why_default}; but a {af[0]} was filed {af[1]}: its ifrs-full or "
+                    "non-USD facts are not loaded from companyfacts [BUILD]")
+        return ("quarantined:annual_facts_not_loaded", f"{why_default}; but a {af[0]} was filed {af[1]}: its annual facts "
+                "are not in the frames panel and companyfacts was not rebuilt for it")
+    return None
+
+
+def x5_unmeasured(stage: int, has_pass_or_watch: bool, x5) -> bool:
+    """X5 (verification spec:US-7): a final pass or watchlist name with no measured 60-session turnover is
+    liquidity_unmeasured, never a pass."""
+    return stage == 2 and has_pass_or_watch and not isnum(f(x5))
+
+
+def pick_revenue(vals):
+    """vals: [(value, tag)] of the revenue tags at one period. Revenue net of excise and sales taxes; the gross tag
+    RevenueFromContractWithCustomerIncludingAssessedTax only when nothing else exists (verification data:US-12, SAM);
+    the largest remaining figure otherwise."""
+    vals = [v for v in vals if isnum(v[0])]
+    net_ = [v for v in vals if v[1] != "RevenueFromContractWithCustomerIncludingAssessedTax"]
+    vals = net_ or vals
+    return max(vals, key=lambda x: x[0]) if vals else None
+
+
 DELIST_FORMS = {"25", "25-NSE", "25/A", "25-NSE/A"}
 DEREG_FORMS = {"15-12B", "15-12G", "15-15D", "15-12B/A", "15-12G/A"}
 DEAL_FORMS = {"DEFM14A", "PREM14A", "DEFM14C", "PREM14C", "425", "SC TO-T", "SC TO-T/A", "SC TO-C", "SC 14D9",
@@ -1870,7 +1954,8 @@ def load_submissions(path):
         with gzip.open(path) as fh:
             js = json.load(fh)
         r = js["filings"]["recent"]
-        return list(zip(r["filingDate"], r["form"], r.get("items", [""] * len(r["form"]))))
+        k = len(r["form"])
+        return list(zip(r["filingDate"], r["form"], r.get("items", [""] * k), r.get("reportDate", [""] * k)))
     except (OSError, ValueError, KeyError):
         return None
 
@@ -1889,12 +1974,23 @@ def filing_events(rows, bs_date, w_start, run_date=RUN_DATE):
     ws = str(w_start or "")[:10]
     yr = (pd.Timestamp(run_date) - pd.Timedelta(days=365)).strftime("%Y-%m-%d")
     q, why, fl = "", [], set()
-    for d, form, items in rows:
+    rows = [tuple(r_) + ("",) * (4 - len(r_)) for r_ in rows]
+    # an 8-K/A for the same report date replaces the original's item list (RM: the 8-K of 20.06.2024 tagged item
+    # 1.03 by mistake and the 8-K/A filed the same day carries 1.01 instead)
+    amended = {}
+    for d, form, items, rep in rows:
+        if form == "8-K/A" and rep:
+            amended.setdefault(rep, set()).update(str(items or "").split(","))
+    for d, form, items, rep in rows:
         it = set(str(items or "").split(","))
+        if form == "8-K" and rep in amended:
+            it &= amended[rep]
+            items = ",".join(sorted(x for x in it if x))
         after = bool(bs) and d > bs
         if after and (form in DEREG_FORMS or (form.startswith("8-K") and it & {"3.01", "1.03"})):
             q = q or "corporate_action_after_bs"
-            why.append(f"{form}{' ' + items if items else ''} filed {d} after the balance sheet of {bs}")
+            why.append(f"{form}{' ' + items if items else ''} filed {d} after the balance sheet of {bs}"
+                       + (" (item 3.01: a delisting notice or a listing transfer)" if "3.01" in it else ""))
         elif after and form in DELIST_FORMS:
             # a Form 25 alone may delist one class only (notes, preferred): a flag for reading, not a quarantine
             fl.add("form25_after_bs")
@@ -1989,10 +2085,21 @@ def rankings(ms: dict, gres: dict, l4_exclude=frozenset()):
     surv = pd.DataFrame(rows, columns=["lens", "cik", "result"])
     for lens in LENS_ORDER:
         if lens == "L4":
-            elig = [c for c, res in gres.items() if res.get("L4_eligible", (FAIL,))[0] == PASS and c not in l4_exclude]
+            elig_all = [c for c, res in gres.items() if res.get("L4_eligible", (FAIL,))[0] == PASS]
+            elig = [c for c in elig_all if c not in l4_exclude]
             for c, res in gres.items():
                 if c in l4_exclude:
                     ms[c].pop("l4_rank", None)
+            # the rank a blocked name would hold among ALL eligible names: a blocked name inside the quota there would
+            # have reached L4, so its defect is a quarantine, not a silent no_lens
+            if elig_all:
+                da = pd.DataFrame({"cik": elig_all})
+                da["roc"] = [f(ms[c]["l4_roc"]) if not (isinstance(ms[c]["l4_roc"], float) and math.isinf(ms[c]["l4_roc"])) else 1e18 for c in elig_all]
+                da["ey"] = [ms[c]["ey_rank"] for c in elig_all]
+                da["rs"] = da["roc"].rank(ascending=False) + da["ey"].rank(ascending=False)
+                da = da.sort_values("rs").reset_index(drop=True)
+                for i_, c in enumerate(da["cik"]):
+                    ms[c]["l4_rank_all"] = i_ + 1
             if not elig:
                 continue
             df = pd.DataFrame({"cik": elig})
@@ -2073,6 +2180,7 @@ def main():
     ap.add_argument("--fetch", action="store_true", help="fetch stage-2 companyfacts and price histories (resumable)")
     ap.add_argument("--max-stage2", type=int, default=300)
     ap.add_argument("--work-dir")
+    ap.add_argument("--first-run-list", help="frozen first-run us_reading_list.csv (default: scan/triage_input/v1)")
     a = ap.parse_args()
     S = a.scan_dir
     U = a.universe or os.path.join(S, "us", "us_universe.csv")
@@ -2241,20 +2349,8 @@ def main():
         return best
 
     def facts_not_loaded(c, why_default):
-        """verification US-5, US-6: a filer whose recent annual report exists but whose facts the frames panel lacks
-        is a load gap (quarantine), not stale and not factless."""
-        if c in succ:
-            pc, pn, ev = succ[c]
-            return ("quarantined:successor_issuer", f"new holding company of CIK {pc} ({pn}); the history is filed under "
-                    f"the predecessor ({ev}); X4 history_predecessor not built")
-        af = annual_filed(c)
-        if af and af[1] >= (RUN_DATE - pd.Timedelta(days=550)).strftime("%Y-%m-%d"):
-            if af[0] in ("20-F", "40-F"):
-                return ("quarantined:ifrs_not_loaded", f"{why_default}; but a {af[0]} was filed {af[1]}: its ifrs-full or "
-                        "non-USD facts are not loaded from companyfacts [BUILD]")
-            return ("quarantined:annual_facts_not_loaded", f"{why_default}; but a {af[0]} was filed {af[1]}: its annual facts "
-                    "are not in the frames panel and companyfacts was not rebuilt for it")
-        return None
+        """verification US-5, US-6: see facts_gap_status."""
+        return facts_gap_status(annual_filed(c), why_default, succ.get(c))
 
     def section3(c, ms):
         """Section 3 before any lens: (status, reason) for a name that cannot reach a lens, else None."""
@@ -2288,35 +2384,8 @@ def main():
         return None
 
     def defects_of(c, m, lenses, final):
-        """Data defects that keep a would-be pass (or watchlist name) out until read: each becomes a quarantine."""
-        fl, rt = m["flags"], routes[c]
-        d = []
-        if m["x7_fails"]:
-            d.append(f"identity_fail({m['x7_fails']})")
-        if "x15_mismatch" in fl:
-            d.append(f"x15_mcap_mismatch(ratio {m['x15_ratio']:.2f})" if isnum(m["x15_ratio"]) else "x15_mcap_mismatch")
-        if m["x15"] == MISS:
-            d.append("no_share_count")
-        if not m.get("price_ok", True):
-            d.append(f"price_undated(price_date {m.get('price_date')})")
-        if "ebit_proxy" in fl and (lenses is None or any(l not in ("F", "INS", "ASSET", "L3a") for l in lenses)):
-            d.append("ebit_proxy_pbt_plus_intexp")
-        if m.get("interest_without_debt_fact") and rt in ("general", "fee_fin", "asset"):
-            d.append(f"interest_without_debt_fact(interest {m['int_exp']:.4g}, no debt tag at {m.get('bs_date')})")
-        if m.get("int_exp_missing") and not m["debt_free_or_net_cash"] and rt in ("general", "fee_fin"):
-            d.append("int_exp_missing(debt > 0, no interest tag)")
-        if m.get("history_break"):
-            d.append(f"history_break({m['history_break']})")
-        if "life" in fl and (lenses is None or "INS" in lenses):
-            d.append("life_insurer_ni_op_not_built(INS.2 has no life metric; NI_op keeps derivative and MRB marks)")
-        if final:
-            q, why, efl = filing_events(subs(c), m.get("bs_date"), f"{m['latest_fy'] - 9}-01-01" if m.get("latest_fy") else "")
-            fl |= efl
-            if q:
-                d.append(f"{q}({why})")
-            if m.get("x5_below_floor"):
-                d.append("x5_below_floor")
-        return d
+        """Data defects that keep a would-be pass (or watchlist name) out until read: see data_defects."""
+        return data_defects(m, routes[c], lenses, final, subs(c) if final else None)
 
     l4_why = {}
 
@@ -2359,14 +2428,20 @@ def main():
             defects = defects_of(c, m, [l[0] for l in mem], stage == 2)
             passes = [x for x in mem if x[2] == PASS]
             pend = [x for x in mem if x[2] == PEND]
-            if (mem or watch) and defects:
+            # verification spec:US-3: a name kept out of the L4 ranking by a data defect, which would have ranked inside
+            # the quota among all eligible names, is quarantined for that defect (not a silent no_lens)
+            l4_hit = (not mem and res.get("L4_eligible", (FAIL,))[0] == PASS and c in l4_why
+                      and isnum(f(m.get("l4_rank_all"))) and m["l4_rank_all"] <= QUOTA["L4"])
+            reach = ",".join(l[0] for l in mem) or ("watchlist" if watch else "") or \
+                (f"L4 (rank {m.get('l4_rank_all')} among all eligible names)" if l4_hit else "")
+            if (mem or watch or l4_hit) and defects:
                 st[c] = (f"quarantined:{defects[0].split('(')[0]}",
-                         f"would reach {','.join(l[0] for l in mem) or 'watchlist'} but: {'; '.join(defects)}" + ("" if stage == 2 else " (stage 2 not run for this CIK)" if c not in stage2_set else ""))
+                         f"would reach {reach} but: {'; '.join(defects)}" + ("" if stage == 2 else " (stage 2 not run for this CIK)" if c not in stage2_set else ""))
                 continue
             # X5 (verification S-US-7): a pass or a watchlist name with no measured turnover is not analysed
-            if stage == 2 and (passes or watch) and not isnum(m.get("x5_median_traded_usd")):
+            if x5_unmeasured(stage, bool(passes or watch or l4_hit), m.get("x5_median_traded_usd")):
                 st[c] = ("liquidity_unmeasured", "X5: no 60-session traded value measured (stage-1 row or no price history); would reach "
-                         + (",".join(l[0] for l in passes) or "watchlist"))
+                         + (",".join(l[0] for l in passes) or reach or "watchlist"))
                 continue
             if passes:
                 labs = [l[0] for l in passes]
@@ -2454,7 +2529,7 @@ def main():
         for i, c in enumerate(stage2):
             p = os.path.join(CF, f"CIK{c:010d}.json.gz")
             if not os.path.exists(p) and not os.path.exists(p[:-8] + ".404"):
-                rr = fetch_url(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c:010d}.json", p, 0.25, state_sec)
+                rr = fetch_url(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c:010d}.json", p, 0.5, state_sec)   # at most 2 requests a second (shared host)
                 if i % 25 == 0:
                     say(f"companyfacts {i}/{len(stage2)} {c} {rr}")
         for i, c in enumerate(stage2):
@@ -2579,6 +2654,16 @@ def fmt(x, nd=4):
     return x
 
 
+PUBLIC_FUNNEL_COLS = ["cik", "symbol", "name", "status", "reason", "stage1_status", "route", "route_basis", "sic", "price_date"]
+
+
+def first_run_ciks(path):
+    """CIKs on the frozen first-run reading list (triage_input/v1); None when the file is absent."""
+    if not path or not os.path.exists(path):
+        return None
+    return {int(x) for x in pd.read_csv(path, comment="#")["cik"]}
+
+
 def write_outputs(a, uni_by, ms, st, lens_df, gres, routes, route_basis, st1, changes, stage2, ms2, studied, anchors_sym,
                   sym2cik, run_meta, say, cf_missing):
     out = a.out_dir
@@ -2601,9 +2686,17 @@ def write_outputs(a, uni_by, ms, st, lens_df, gres, routes, route_basis, st1, ch
                     "x1_going_concern": "not_checked", "x5_turnover": (fmt(m.get("x5_median_traded_usd"), 0) if isnum(m.get("x5_median_traded_usd")) else "unmeasured")})
     F = pd.DataFrame(fun).sort_values(["status", "cik"])
     counts = F["status"].map(lambda s_: s_ if not s_.startswith(("lens:", "route:")) else s_.split(":")[0] + ":*").value_counts()
-    with open(os.path.join(out, "us_funnel.csv"), "w") as fh:
-        fh.write(f"# us_funnel.csv: every CIK of the US universe with one final status and its reason; {stamp}; rows={len(F)}\n")
+    # the public funnel carries no price, market value or turnover column (a whole-universe price list is a vendor
+    # table); the full funnel stays in the work folder
+    wk = a.work_dir or os.path.join(a.scan_dir, "us", "screen")
+    os.makedirs(wk, exist_ok=True)
+    with open(os.path.join(wk, "us_funnel_full.csv"), "w") as fh:
+        fh.write(f"# us_funnel_full.csv (work copy, not public): every CIK with status, reason, price, market value and turnover; {stamp}; rows={len(F)}\n")
         F.to_csv(fh, index=False)
+    with open(os.path.join(out, "us_funnel.csv"), "w") as fh:
+        fh.write(f"# us_funnel.csv: every CIK of the US universe with one final status and its reason (no prices or market values: "
+                 f"those stay in the work copy); {stamp}; rows={len(F)}\n")
+        F[PUBLIC_FUNNEL_COLS].to_csv(fh, index=False)
     say("FINAL status counts:")
     for k, v in counts.items():
         say(f"  {k:<45}{v:>6}")
@@ -2727,8 +2820,11 @@ def write_outputs(a, uni_by, ms, st, lens_df, gres, routes, route_basis, st1, ch
                    "suggested_tier": row["suggested_tier"], "base_value_ps": row["base_value_ps"], "price_to_base": row["price_to_base"],
                    "method_spread": row["method_spread"], "screen_buy_price": row["screen_buy_price"], "flags": row["flags"], "check_first": checks})
     RLd = pd.DataFrame(RL)
+    fr = first_run_ciks(a.first_run_list or os.path.join(a.scan_dir, "triage_input", "v1", "us_reading_list.csv"))
+    if not RLd.empty:
+        RLd["first_run"] = ["unknown" if fr is None else ("yes" if int(c_) in fr else "no") for c_ in RLd["cik"]]
     with open(os.path.join(out, "us_reading_list.csv"), "w") as fh:
-        fh.write(f"# us_reading_list.csv: 24 names to read first (each lens with survivors represented, no name twice, studied names left out) plus a reserve of 12; {stamp}; rows={len(RLd)}\n")
+        fh.write(f"# us_reading_list.csv: 24 names to read first (each lens with survivors represented, no name twice, studied names left out) plus a reserve of 12; first_run = yes when the name was on the first run's list (frozen copy triage_input/v1); {stamp}; rows={len(RLd)}\n")
         RLd.to_csv(fh, index=False)
     # ---------------- stage changes
     CH = pd.DataFrame(changes)
@@ -2822,6 +2918,8 @@ def reading_checks(m, row, route):
         ch.append("convertible or redeemable securities: rebuild the share count and the equity bridge from the filing")
     if "fin_subsidiary_cash_not_credited" in fl:
         ch.append("equity under 10% of assets: financial subsidiary consolidated; value the parent's own cash and debt")
+    if m.get("d_basis") == "no_debt_tag_zero" and route in ("general", "fee_fin"):
+        ch.append("no debt tag on the balance sheet: debt read as zero; confirm from the debt note")
     if "debt_fallback_lower_bound" in fl:
         ch.append("debt taken from a fallback tag (a lower bound): rebuild total debt from the debt note")
     if "bs_older_than_9_months" in fl:
