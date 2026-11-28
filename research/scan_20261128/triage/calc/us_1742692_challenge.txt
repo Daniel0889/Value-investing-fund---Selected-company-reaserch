@@ -1,0 +1,11 @@
+InMode Ltd. (INMD) CIK 1742692 | price 12.9 USD on 2026-11-27 | r = 10%
+20-F 31.12.2025: cash 302.5 + marketable securities 83.6 = 386.2m (deposits untagged); cover shares 63,358,750 @ 2025-12-31
+Price / base 0.75; price / high 0.48
+
+Tier test (line = base x (1 - required margin)); data flag history_7_to_9_years (nine years):
+  A, nine years                                              margin 30% line  12.10  price/line 1.07
+  B, nine years                                              margin 40% line  10.37  price/line 1.24
+  B, nine years + derived share count                        margin 45% line   9.50  price/line 1.36
+  D on B, nine years + derived share count (first reader)    margin 55% line   7.78  price/line 1.66
+  D on B on the d2 'post-cure' high value 26.88              margin 55% line  12.10  price/line 1.07
+  C private-owner, nine years                                margin 55% line   7.78  price/line 1.66

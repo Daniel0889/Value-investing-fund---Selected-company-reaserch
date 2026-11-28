@@ -1,0 +1,65 @@
+ADOBE INC. (ADBE) CIK 796343; price 234.79 USD (2026-11-27); r = 10.00%
+Ten fiscal years used (end dates): 2016-12-02 to 2025-11-28
+FYend          rev    EBIT EBITadj   marg    SBC     OCF  capex   dep amort  dilsh   buyb    acq
+2016-12-02    5854    1494    1494  25.5%    349    2200    204   179   152  504.3   1075     48
+2017-12-01    7302    2168    2168  29.7%    454    2913    178   172   154  501.1   1100    460
+2018-11-30    9030    2840    2840  31.5%    610    4029    267   163   183  497.8   2050   6314
+2019-11-29   11171    3268    3268  29.3%    788    4422    395   355   402  491.6   2750    101
+2020-11-27   12868    4237    4237  32.9%    909    5727    419   390   367  485.5   3050      0
+2021-12-03   15785    5802    5802  36.8%   1069    7230    348   434   354  481.0   3950   2682
+2022-12-02   17606    6098    6098  34.6%   1440    7838    442   451   405  470.9   6550    126
+2023-12-01   19409    6650    6650  34.3%   1718    7302    360   497   375  459.1   4400      0
+2024-11-29   21505    6741    7741  36.0%   1833    8056    183   521   336  449.7   9500      0
+2025-11-28   23769    8706    8706  36.6%   1942   10031    179   508   310  427.0  11281     17
+
+TTM to 2026-08-28: revenue 25970m; EBIT 9271m (35.7%); goodwill impairment 70m; EBIT_adj 9341m (36.0%)
+9M growth y/y: revenue +12.5%; EBIT +8.8%
+Quarter to 2026-02-27: revenue 6398 vs 5714 (+12.0%); EBIT 2418 vs 2163 (+11.8%)
+Quarter to 2026-05-29: revenue 6618 vs 5873 (+12.7%); EBIT 2238 vs 2109 (+6.1%)
+Quarter to 2026-08-28: revenue 6760 vs 5988 (+12.9%); EBIT 2354 vs 2173 (+8.3%)
+TTM SBC 2071m (8.0% of revenue); OCF 10806m; capex 214m; PP&E dep 545m; intangible amortisation 221m; acquisitions 1560m; buybacks 9295m
+
+d2: median EBIT_adj margin FY2016-2025 33.59% (reported, no adjustment: 32.19%); cyclical=False; EBIT_norm 8725m (reported-margin variant 8359m)
+TTM EBIT_adj margin / median = 1.07
+
+Net PP&E/revenue (5y mean) 9.76%; maintenance capex 545m (capex 214, dep 545); tax 21% used (median ETR FY2021-2025 19.8%)
+OE_unlevered_norm (d3, amortisation added back) 7067m; without the amortisation add-back 6892m; cash proxy OCF-SBC-maint 8190m
+
+Balance sheet 2026-08-28: cash+STI 5639m; DebtCurrent 1597.0; LongTermDebt 4766.0
+  NOTE: LongTermDebt is the total-debt tag in some filers (it includes the current part). Both variants shown.
+  debt if tags are additive 6363m; if LongTermDebt already includes current 4766m; leases 399m
+Shares: dei cover 389.2m at 2026-09-18 (filed 2026-09-22)
+Excess cash (above 2 months' costs 2783m) 2856m; net debt with leases (additive debt) 1123m = 0.13x EBIT_norm
+
+Cash OE per diluted share (OCF-SBC-max(capex,dep)): 2016 3.27, 2017 4.55, 2018 6.33, 2019 6.59, 2020 9.06, 2021 11.91, 2022 12.63, 2023 11.08, 2024 12.68, 2025 17.75
+Per-share record, 3y avg FY2016-2018 -> FY2023-2025 (7 yrs between midpoints): 16.6% a year
+ROIIC with acquisitions as reinvestment FY2016-2025: dNOPAT 5698m / reinvested 8979m (acquisitions + capex - dep) = 63%
+d4 growth cap g1 = min(record 16.6%, 10%) = 10.0%
+  DCF base: OE_u, g 10%, ROIIC 50%: 316.80/share (terminal share 57%)
+  DCF OE_u, g 10%, ROIIC measured with acquisitions: 324.50/share (terminal share 56%)
+  DCF OE_u without amort add-back, g 10%, ROIIC 50%: 308.73/share (terminal share 57%)
+  DCF OE_u, g 8%, ROIIC 50%: 278.69/share (terminal share 54%)
+  DCF OE_u, g 6%, ROIIC 50%: 245.73/share (terminal share 50%)
+  EPV equity: 171.54/share
+
+Tier A check: net debt/EBIT_norm 0.13 (<=1); history 10 FY; tangible capital negative (see first reader).
+Required margin 25%; my line 237.60; price/base 0.741; price/line 0.988
+  line on 'base: OE_u, g 10%, ROIIC 50%': 237.60 -> price/line 0.988
+  line on 'OE_u, g 10%, ROIIC measured with acquisitions': 243.38 -> price/line 0.965
+  line on 'OE_u without amort add-back, g 10%, ROIIC 50%': 231.54 -> price/line 1.014
+  line on 'OE_u, g 8%, ROIIC 50%': 209.02 -> price/line 1.123
+  line on 'OE_u, g 6%, ROIIC 50%': 184.30 -> price/line 1.274
+EV 92503m; EV/EBIT_norm 10.6x; implied 10y OE growth (ROIIC 50%) 4.8%
+Sensitivity (r, g) -> value; line = 75%:
+  r 9% g 8%: 318.73 line 239.05 price below line
+  r 9% g 10%: 364.15 line 273.11 price below line
+  r 9% g 12%: 364.15 line 273.11 price below line
+  r 10% g 8%: 278.69 line 209.02 price ABOVE line
+  r 10% g 10%: 316.80 line 237.60 price below line
+  r 10% g 12%: 316.80 line 237.60 price below line
+  r 11% g 8%: 246.37 line 184.78 price ABOVE line
+  r 11% g 10%: 278.69 line 209.02 price ABOVE line
+  r 11% g 12%: 278.69 line 209.02 price ABOVE line
+
+First reader vs challenge:
+  EBIT_norm 8725 vs 8725; base 316.80 vs 316.80; line 237.60 vs 237.60 (+0.0%); EPV 171.54 vs 171.54

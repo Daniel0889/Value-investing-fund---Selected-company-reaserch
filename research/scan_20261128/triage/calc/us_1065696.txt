@@ -1,0 +1,118 @@
+Triage calculation: LKQ CORP (LKQ), CIK 1065696. Price 19.86 USD on 2026-11-27 (Nasdaq last sale, batch file).
+Hurdle r = 10.00% (US 10y 4.94% on 27.11.2026 + 3 pts, floor 10%). Run date 28.11.2026.
+Sources: [XBRL] SEC companyfacts; [REL4Q] FY2025 release 19.02.2026; [PRE3Q] 8-K 23.10.2026; [REL3Q] Q3 2026 release 29.10.2026; [PX] Nasdaq.
+
+[check] release figures found in the saved release text: 44 of 44; not found: []
+RECORD, 10 fiscal years (USD m) [XBRL; latest-filed value per year, so FY2023-2025 exclude the Self Service segment sold in 2025]
+FY | Rev | GP | EBIT | Pretax | NI | OCF | CapEx | D&A | Amort | SBC | DilSh m | Buyback | Div | Acq | Equity | Goodwill | Intang | Debt | EBITA%
+2016 | 8,584.0 | 3,351.7 | 763.4 | 677.3 | 464.0 | 635.0 | 207.1 | 206.1 | 83.0 | 22.5 | 309.8 | 0.0 | n/a | 1,349.3 | 3,442.9 | 3,054.8 | 584.2 | 3,365.7 | 9.86%
+2017 | 9,736.9 | 3,799.6 | 845.0 | 766.6 | 533.7 | 518.9 | 179.1 | 230.2 | 102.0 | 22.8 | 310.6 | 0.0 | n/a | 513.1 | 4,198.2 | 3,536.5 | 743.8 | 3,428.3 | 9.73%
+2018 | 11,876.7 | 4,574.9 | 882.2 | 743.4 | 480.1 | 710.7 | 250.0 | 294.1 | 137.0 | 22.8 | 315.8 | 60.0 | n/a | 1,215.0 | 4,782.3 | 4,381.5 | 928.8 | 4,347.7 | 8.58%
+2019 | 12,506.1 | 4,851.8 | 896.6 | 791.0 | 541.3 | 1,064.0 | 265.7 | 314.4 | 140.0 | 27.7 | 311.0 | 291.8 | 0.0 | 27.3 | 5,008.9 | 4,406.5 | 850.3 | 4,072.0 | 8.29%
+2020 | 11,629.0 | 4,593.0 | 986.0 | 885.0 | 638.0 | 1,444.0 | 173.0 | 299.0 | 119.0 | 29.0 | 305.0 | 117.0 | 0.0 | 7.0 | 5,655.7 | 4,592.0 | 814.2 | 2,896.7 | 9.50%
+2021 | 13,089.0 | 5,322.0 | 1,474.0 | 1,399.1 | 1,092.0 | 1,367.0 | 293.0 | 284.0 | 104.0 | 34.0 | 297.7 | 877.0 | 73.0 | 124.0 | 5,772.0 | 4,540.0 | 746.0 | 2,824.0 | 12.06%
+2022 | 12,794.0 | 5,223.0 | 1,581.0 | 1,518.0 | 1,150.0 | 1,250.0 | 222.0 | 264.0 | 95.0 | 38.0 | 278.0 | 1,040.0 | 284.0 | 4.0 | 5,453.0 | 4,319.0 | 653.0 | 2,662.0 | 13.10%
+2023 | 13,269.0 | 5,353.0 | 1,324.0 | 1,223.0 | 938.0 | 1,356.0 | 358.0 | 319.0 | 126.0 | 40.0 | 268.3 | 38.0 | 302.0 | 2,225.0 | 6,167.0 | 5,325.0 | 1,313.0 | 4,281.0 | 10.93%
+2024 | 13,823.0 | 5,384.0 | 1,145.0 | 926.0 | 693.0 | 1,121.0 | 311.0 | 406.0 | 182.0 | 30.0 | 263.9 | 360.0 | 318.0 | 49.0 | 6,017.0 | 5,174.0 | 1,150.0 | 4,195.0 | 9.60%
+2025 | 13,651.0 | 5,265.0 | 993.0 | 800.0 | 608.0 | 1,063.0 | 216.0 | 418.0 | 183.0 | 34.0 | 257.8 | 159.0 | 310.0 | -1.0 | 6,537.0 | 5,414.0 | 1,072.0 | 3,695.0 | 8.61%
+Debt tags present: DebtAndCapitalLeaseObligations, DebtCurrent, LineOfCredit, LongTermDebtAndCapitalLeaseObligations, NotesPayable, SecuredDebt (DebtAndCapitalLeaseObligations is the total, used alone)
+ACCOUNTING CHECKS: gross profit = revenue - COGS is tagged directly; equity + NCI vs assets below
+  2016: GP/Rev 39.0%; NI/Pretax 0.69; OCF/NI 1.37
+  2017: GP/Rev 39.0%; NI/Pretax 0.70; OCF/NI 0.97
+  2018: GP/Rev 38.5%; NI/Pretax 0.65; OCF/NI 1.48
+  2019: GP/Rev 38.8%; NI/Pretax 0.68; OCF/NI 1.97
+  2020: GP/Rev 39.5%; NI/Pretax 0.72; OCF/NI 2.26
+  2021: GP/Rev 40.7%; NI/Pretax 0.78; OCF/NI 1.25
+  2022: GP/Rev 40.8%; NI/Pretax 0.76; OCF/NI 1.09
+  2023: GP/Rev 40.3%; NI/Pretax 0.77; OCF/NI 1.45
+  2024: GP/Rev 38.9%; NI/Pretax 0.75; OCF/NI 1.62
+  2025: GP/Rev 38.6%; NI/Pretax 0.76; OCF/NI 1.75
+TTM rev: 13,508.0  <- Revenues 10-K filed 2026-02-19 (2025-01-01..2025-12-31) + YTD Revenues 10-Q filed 2026-10-29 (2026-01-01..2026-09-30) - prior YTD 10-Q filed 2026-10-29
+TTM gp: 5,143.0  <- GrossProfit 10-K filed 2026-02-19 (2025-01-01..2025-12-31) + YTD GrossProfit 10-Q filed 2026-10-29 (2026-01-01..2026-09-30) - prior YTD 10-Q filed 2026-10-29
+TTM ebit: 648.0  <- OperatingIncomeLoss 10-K filed 2026-02-19 (2025-01-01..2025-12-31) + YTD OperatingIncomeLoss 10-Q filed 2026-10-29 (2026-01-01..2026-09-30) - prior YTD 10-Q filed 2026-10-29
+TTM pretax: 457.0  <- IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments 10-K filed 2026-02-19 (2025-01-01..2025-12-31) + YTD IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments 10-Q filed 2026-10-29 (2026-01-01..2026-09-30) - prior YTD 10-Q filed 2026-10-29
+TTM ni: 254.0  <- NetIncomeLoss 10-K filed 2026-02-19 (2025-01-01..2025-12-31) + YTD NetIncomeLoss 10-Q filed 2026-10-29 (2026-01-01..2026-09-30) - prior YTD 10-Q filed 2026-10-29
+TTM ocf: 796.0  <- NetCashProvidedByUsedInOperatingActivities 10-K filed 2026-02-19 (2025-01-01..2025-12-31) + YTD NetCashProvidedByUsedInOperatingActivities 10-Q filed 2026-10-29 (2026-01-01..2026-09-30) - prior YTD 10-Q filed 2026-10-29
+TTM capex: 186.0  <- PaymentsToAcquireProductiveAssets 10-K filed 2026-02-19 (2025-01-01..2025-12-31) + YTD PaymentsToAcquireProductiveAssets 10-Q filed 2026-10-29 (2026-01-01..2026-09-30) - prior YTD 10-Q filed 2026-10-29
+TTM da: 411.0  <- DepreciationDepletionAndAmortization 10-K filed 2026-02-19 (2025-01-01..2025-12-31) + YTD DepreciationDepletionAndAmortization 10-Q filed 2026-10-29 (2026-01-01..2026-09-30) - prior YTD 10-Q filed 2026-10-29
+TTM sbc: 34.0  <- AllocatedShareBasedCompensationExpense 10-K filed 2026-02-19 (2025-01-01..2025-12-31) + YTD AllocatedShareBasedCompensationExpense 10-Q filed 2026-10-29 (2026-01-01..2026-09-30) - prior YTD 10-Q filed 2026-10-29
+TTM dil_sh: 254.0  <- WeightedAverageNumberOfDilutedSharesOutstanding 10-K filed 2026-02-19 (2025-01-01..2025-12-31) + YTD WeightedAverageNumberOfDilutedSharesOutstanding 10-Q filed 2026-10-29 (2026-01-01..2026-09-30) - prior YTD 10-Q filed 2026-10-29
+TTM buyback: 123.0  <- PaymentsForRepurchaseOfCommonStock 10-K filed 2026-02-19 (2025-01-01..2025-12-31) + YTD PaymentsForRepurchaseOfCommonStock 10-Q filed 2026-10-29 (2026-01-01..2026-09-30) - prior YTD 10-Q filed 2026-10-29
+TTM dividends: 306.0  <- PaymentsOfDividends 10-K filed 2026-02-19 (2025-01-01..2025-12-31) + YTD PaymentsOfDividends 10-Q filed 2026-10-29 (2026-01-01..2026-09-30) - prior YTD 10-Q filed 2026-10-29
+TTM amortization of acquired intangibles 177.0 (FY2025 XBRL + [REL3Q] 9M); depreciation 234.0
+One-offs inside TTM EBIT: impairments 111.0 [REL3Q]; restructuring 9M26 71 vs 9M25 33 (recurring every year: not added back)
+Balance sheet 2026-09-30: debt 3,743.0 <- DebtAndCapitalLeaseObligations 10-Q filed 2026-10-29 @2026-09-30 (balance sheet obligations 3,717 net of issuance costs [REL3Q]);
+  cash 319; equity 6,295.0; goodwill 5,274.0; intangibles 1,007.0; tangible equity 14.0; operating leases 1,361.0 [REL3Q]
+  shares 252,398,077 <- dei:EntityCommonStockSharesOutstanding 10-Q filed 2026-10-29 @2026-10-22
+  debt maturities at 31.12.2025 [XBRL 10-K]: InNextTwelveMonths 32.0; InYearTwo 525.0; InYearThree 1,112.0; InYearFour 522.0; InYearFive 9.0; AfterYearFive 1,495.0 (term loan 500 repaid in 2026 [REL3Q])
+
+SEGMENTS: Segment EBITDA margin [REL4Q]/[REL3Q]
+  North America  FY2024 16.3% | FY2025 14.4% | 9M2025 15.0% | 9M2026 14.2% | TTM EBITDA 787m
+  Europe         FY2024 9.9% | FY2025 9.3% | 9M2025 9.6% | 9M2026 6.7% | TTM EBITDA 433m
+  Specialty      FY2024 6.8% | FY2025 6.6% | 9M2025 7.1% | 9M2026 5.6% | TTM EBITDA 93m
+  Europe Q3 2026 [REL3Q] Europe Q3 2026, 4.6% margin; North America share of FY2025 Segment EBITDA 54%
+
+OWNER EARNINGS (d1) = OCF - SBC - maintenance capex (max(capex - growth capex, depreciation)), USD m
+  2016: OCF 635.0 - SBC 22.5 - maint 207.1 = 405.5; NI 464.0; OE/NI 0.87
+  2017: OCF 518.9 - SBC 22.8 - maint 129.0 = 367.1; NI 533.7; OE/NI 0.69
+  2018: OCF 710.7 - SBC 22.8 - maint 157.0 = 531.0; NI 480.1; OE/NI 1.11
+  2019: OCF 1,064.0 - SBC 27.7 - maint 203.6 = 832.7; NI 541.3; OE/NI 1.54
+  2020: OCF 1,444.0 - SBC 29.0 - maint 180.0 = 1,235.0; NI 638.0; OE/NI 1.94
+  2021: OCF 1,367.0 - SBC 34.0 - maint 180.0 = 1,153.0; NI 1,092.0; OE/NI 1.06
+  2022: OCF 1,250.0 - SBC 38.0 - maint 222.0 = 990.0; NI 1,150.0; OE/NI 0.86
+  2023: OCF 1,356.0 - SBC 40.0 - maint 310.1 = 1,005.9; NI 938.0; OE/NI 1.07
+  2024: OCF 1,121.0 - SBC 30.0 - maint 253.8 = 837.2; NI 693.0; OE/NI 1.21
+  2025: OCF 1,063.0 - SBC 34.0 - maint 226.0 = 803.0; NI 608.0; OE/NI 1.32
+  TTM: OCF 796.0 - SBC 34.0 - maint 234.0 = 528.0; NI 254.0
+  median OE/NI: 1.09
+RETURN ON CAPITAL, pre-tax EBITA / tangible operating capital (receivables + inventory + net PPE - payables proxy not tagged -> gross of payables) and on total capital
+  2016: EBITA / (recv+inv+PPE) 23.5%; EBITA x (1-26.8%) / (equity+NCI+debt-cash) 9.4%
+  2017: EBITA / (recv+inv+PPE) 21.9%; EBITA x (1-26.8%) / (equity+NCI+debt-cash) 9.4%
+  2018: EBITA / (recv+inv+PPE) 19.6%; EBITA x (1-26.8%) / (equity+NCI+debt-cash) 8.4%
+  2019: EBITA / (recv+inv+PPE) 20.2%; EBITA x (1-26.8%) / (equity+NCI+debt-cash) 8.8%
+  2020: EBITA / (recv+inv+PPE) 23.3%; EBITA x (1-26.8%) / (equity+NCI+debt-cash) 9.8%
+  2021: EBITA / (recv+inv+PPE) 31.7%; EBITA x (1-26.8%) / (equity+NCI+debt-cash) 13.9%
+  2022: EBITA / (recv+inv+PPE) 33.6%; EBITA x (1-26.8%) / (equity+NCI+debt-cash) 15.6%
+  2023: EBITA / (recv+inv+PPE) 25.0%; EBITA x (1-26.8%) / (equity+NCI+debt-cash) 10.4%
+  2024: EBITA / (recv+inv+PPE) 23.3%; EBITA x (1-26.8%) / (equity+NCI+debt-cash) 9.7%
+  2025: EBITA / (recv+inv+PPE) 19.3%; EBITA x (1-26.8%) / (equity+NCI+debt-cash) 8.7%
+  CAGR FY2016-FY2025 revenue: 5.29%
+  CAGR FY2016-FY2025 EBITA: 3.72%
+  CAGR FY2016-FY2025 diluted shares: -2.02%
+  CAGR FY2016-FY2025 EBITA per share: 5.86%
+  CAGR FY2016-FY2025 OE per share: 10.11%
+  CAGR FY2016-FY2025 goodwill + intangibles: 6.63%
+  acquisitions paid FY2017-FY2025: 4,163.4; buybacks 2,942.8
+
+NORMALISED EBIT (d2) on EBITA (reported EBIT + amortization of acquired intangibles; impairments NOT added back), FY2016-FY2025 + TTM:
+  EBITA: 846.4, 947.0, 1,019.2, 1,036.6, 1,105.0, 1,578.0, 1,676.0, 1,450.0, 1,327.0, 1,176.0, 825.0
+  margin: 9.86%, 9.73%, 8.58%, 8.29%, 9.50%, 12.06%, 13.10%, 10.93%, 9.60%, 8.61%, 6.11%
+  cyclical = False; m_norm 9.60%; EBITA_norm (stable rule) = TTM revenue 13,508.0 x m_norm = 1,296.8
+  for comparison, the cyclical formula: 1,105.0 ({'mean_ebit_adj': 1181, 'median_ebit_adj': 1105, 'mean_rev_x_m_norm': 1174})
+  TTM EBITA 825.0 = 0.64 x normalised (936.0 before the impairments = 0.72x): a trough or a new lower level
+  peak EBITA 1,676.0 (FY2022, post-COVID parts pricing): normalised is 0.77 of the peak
+  FY2024, FY2025 and TTM (before impairments) average EBITA 1,146.3
+
+EPV (d3): OE_u = 1,296.8 x (1 - 26.8%) + dep 234.0 - maint capex 234.0 (capex 186.0 below depreciation: floor) = 949.2
+  EPV operations 9,492.3 + equity-method investments 126.0 + excess cash 0.0 - debt 3,743.0 - NCI 23.0
+  operating leases 1,361.0 not deducted: US GAAP rent is inside EBIT (charter_valuation: leases in D for IFRS filers only)
+  -> base 23.19/share
+  charter-literal bridge that also deducts operating leases: 17.79/share (double counts rent; shown, not used)
+  low: EPV on TTM EBITA before impairments 936.0 -> 12.72/share
+  EPV on FY2024-TTM average EBITA 1,146.3 -> 18.82/share
+  leverage: debt / normalised EBITA 2.9x; debt / TTM EBITA before impairments 4.0x; credit-facility leverage 2.8x [REL3Q]
+
+DCF (d4): incremental return FY2016 -> now = (normalised NOPAT - FY2016 NOPAT) / (capital now - FY2016) = 10.4%; total 9.7%
+  record growth FY2016-FY2025: EBITA 3.72%/yr (acquired), per share 5.86%/yr
+  g1 5.86% charged at ROIIC 10.4%: 23.96/share (terminal share 68%); ROIIC is barely above r, so growth adds almost nothing to EPV
+  high: EPV on the median of the three best EBITA years 1,578.0 (margin recovery to FY2021-23 levels) -> 31.34/share
+
+VALUE RANGE per share: low 12.72 (TTM) | base 23.19 (EPV, stable rule) | high 31.34 (margin back to best years). EPV vs DCF spread 3%
+  price / base 0.86; gap to base 14%; market cap 5,012.6; EV 8,652.6; EV / normalised EBITA 6.7x; EV / TTM EBITA before impairments 9.2x
+  Tier D on B (Europe problem; underlying record Tier B, not A: EBITA per share grew 5.9%/yr, incremental return 10.4%):
+  margin 45% + data 5% (derived_tier2_field: amortization and leases from releases) = 50% on post-cure (normalised) value
+  highest price that leaves the margin: 11.59 USD, dated 2026-11-27
+  implied growth at 19.86: on normalised OE -1.38%/yr; on TTM OE 12.38%/yr (ROIIC 10.4%)
+  adjusted EPS [REL3Q]: 9M2026 1.84 vs 9M2025 2.43; withdrawn 2026 guide 2.9-3.2
+  [PX] 2513 closes; 1-year high 34.80; 10-year low 13.90; price / 1y high 0.57
+RESULT {"value_low": 12.72, "value_base": 23.19, "value_high": 31.34, "max_price": 11.59, "price_to_base": 0.857, "margin": 0.49999999999999994, "implied_growth": -0.013770680614569264, "years": 10}
