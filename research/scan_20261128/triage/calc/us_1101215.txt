@@ -1,0 +1,85 @@
+BREAD FINANCIAL HOLDINGS, INC. (BFH) CIK 1101215  price 94.15 USD on 2026-11-27; r = 10% (y10 4.94% on 2026-11-27)
+Source of every annual figure: SEC companyfacts [XBRL], latest-filed 10-K value per fiscal year; USD m.
+
+NOTE: FY2016-2018 are Alliance Data Systems (with Epsilon and LoyaltyOne); Epsilon was sold in 2019 and
+LoyaltyOne spun off in Nov 2021. Only FY2019 onwards resemble today's card bank; FY2019-2020 still
+contain LoyaltyOne in continuing operations as tagged. The record used for normalisation is FY2020-TTM.
+
+item                     2016     2017     2018     2019     2020     2021     2022     2023     2024     2025
+pretax                    837     1062     1215      662      301     1044      300      968      381      615
+ni                          -      789      963      278      214      801      223      718      277      518
+provision                 940     1140     1016     1188     1266      544     1594     1229     1397     1242
+nii                         -        -        -     4189     3453     3485     4181     4266     4064     4058
+rev_net                     -        -        -     4050     3298     3272     3826     4289     3838     3845
+nonint_exp                  -        -        -     2200     1731     1684     1932     2092     2060     1988
+net_principal_losses        -        -        -        -     1083      720      972     1375     1489     1377
+allowance                   -        -        -     1815     2008     1832     2464     2328     2241     2106
+loans                       -        -        -    19048    15578    17133    21031    18927    18492    18393
+ocf                      2127     2599     2755     1218     1883     1543     1848     1987     1859     2092
+dep_amort                 167       74       81       96      106       92      113      116       90       80
+sbc                        76       75       81       55       21       29       33       44       54       56
+buyback                   799      554      443      976        -        0       12       35       55      313
+equity                   1658     1855     2332     1589     1522     2086     2265     2918     3051     3327
+goodwill                 3801      993      955      955      634      634      634      634      634      634
+intang                   1003      801      217      153       77       53      165      128      112       82
+assets                  25514    30685    30388    26495    22547    21746    25407    23141    22891    22663
+liabilities             23856    28830    28056    24906    21025    19660    23142    20223    19840    19336
+deposits                    -        -        -        -     9793    11027    13826    13620    13082    13916
+lt_debt                  5601     6080     5738     2850     2806     7439     8007     5292     5557     4308
+cash                     1859     4190     3817     3874     2796     3046     3891     3590     3679     3604
+op_lease                    -        -        -      314      172      140      126      148      128       85
+dil_shares (m)           58.9     55.9     55.1     50.9     47.9     50.0     50.0     50.0     50.4     47.6
+eps_dil                  7.34    14.10    17.49     5.46     4.46    16.02     4.46    14.34     5.49    10.89
+
+Identity check assets - liabilities - equity (USD m): {2016: 0.0, 2017: 0.0, 2018: 0.1, 2019: -0.7, 2020: 0.0, 2021: 0.0, 2022: 0.0, 2023: 0.0, 2024: 0.0, 2025: 0.0}
+
+TTM to 30.09.2026 = FY2025 + 9M2026 - 9M2025 [XBRL] (USD m): {'pretax': 695.0, 'ni': 537.0, 'provision': 1310.0, 'net_principal_losses': 1284.0, 'rev_net': 4002.0, 'sbc': 61.0, 'ocf': 2189.0, 'buyback': 595.0}
+
+Balance sheet 30.09.2026 [XBRL 10-Q]: equity 3437; goodwill+intangibles 694; preferred (book) 202, liquidation 210; TCE 2541
+  liabilities 19854 = deposits 15502 + other liabilities 1218 + borrowings (derived, untagged) 3134; cash 3961; RWA 19728
+  cover shares 37,961,242 as of 2026-10-21 (10-Q filed 2026-10-27) [XBRL dei]
+  TBV per share (XBRL TCE / cover shares) 66.94; [REL3Q] states 66.95 (on period-end shares)
+  P/TBV at 94.15: 1.41  (route F gate F.4 needs <= 1.2); P/B 1.04
+  [REL3Q] CET1 13.1%; EOP loans 18.9bn; Q3 average loans 18.6bn (XBRL NotesReceivableGross 18401m: tag scope narrower than the release figure)
+  equity / assets 14.8%; TCE / assets 10.9%
+
+Card-bank record (USD m; rates on average XBRL loans):
+FY     avg loans     NPL     NLR    PPNR  PPNR/L  pretax  ROTCE*
+2020       17313    1083   6.26%    1567   9.05%     301   32.2%
+2021       16356     720   4.40%    1588   9.71%    1044   72.1%
+2022       19082     972   5.09%    1894   9.93%     300   15.6%
+2023       19979    1375   6.88%    2197  11.00%     968   40.7%
+2024       18710    1489   7.96%    1778   9.50%     381   12.5%
+2025       18442    1377   7.47%    1857  10.07%     615   21.2%
+  NPL = FinancingReceivableAllowanceForCreditLossesWriteOffs, which equals the release's 'net principal losses'
+  (9M2026: 947 in both). *ROTCE here = continuing income / average (equity - goodwill - intangibles), before
+  preferred; FY2023 includes the gain on a portfolio sale (amount not read from the filing).
+  TTM: PPNR 2005; NPL 1284; NLR on XBRL loans 6.98%; [REL3Q] Q3 NLR 6.40%, 2026 guide below 7.0%
+
+Normalisation: median NLR FY2020-TTM 6.88%; median PPNR/avg loans FY2020-2025 9.82%
+  preferred dividends on 210m liquidation (A 75m at 8.625%, B rest at 8.875%) 18.4m/yr; Series C issued Nov 2026: size not read -> not deducted (gap)
+  norm: median PPNR rate, median NLR            pretax     546  NI    407  to common    388  EPS  10.23  ROTCE  15.3%
+  TTM PPNR rate, median NLR                     pretax     725  NI    540  to common    522  EPS  13.74  ROTCE  20.5%
+  median PPNR rate, NLR 8.0% (FY2024-like)      pretax     338  NI    252  to common    233  EPS   6.15  ROTCE   9.2%
+  median PPNR rate, NLR 10% (recession)         pretax     -34  NI    -25  to common    -44  EPS  -1.15  ROTCE  -1.7%
+
+Loan-loss stress test: pretax reaches zero at a net loss rate of 9.82% (median PPNR) or 10.78% (TTM PPNR)
+  of average loans, before any CECL reserve build. A recession that raises the reserve rate from 11.12% [REL3Q]
+  to 12% adds a one-time provision of 166m
+  to 13% adds a one-time provision of 355m
+  One-year loss absorbed before TCE is exhausted: (TCE + one year median PPNR) / loans = 23.1% of loans (plus the existing allowance of 2096m)
+
+CET1 capital ~ 2584m; excess above 12% of RWA 217m (management target not read)
+Value (equity, no-growth EPV of normalised earnings to common at r plus excess capital):
+  low    57.32  (NLR 8.0%, half the LVI trustee claim deducted)
+  base  108.00  (median PPNR rate and median NLR FY2020-TTM)
+  high  165.31  (TTM PPNR rate, median NLR, 4% growth at ROIIC 20.5%, d4 DCF; terminal share 50%)
+  cross-check: justified P/TBV = normalised ROTCE / r = 1.53x -> 102.28 per share
+
+Tier B (cyclical card lender, ROTCE above 20% in good years, unsecured consumer credit; not A: no ten-year
+  comparable record, earnings fall near zero at a 10% loss rate). Data additions: history_7_to_9_years (card-bank
+  record FY2020 on), derived_tier2_field (borrowings derived, loans from the release).
+  required margin 45% -> highest price leaving the margin 59.40; price/base 0.87
+  implied ten-year growth of normalised common earnings at 94.15: -2.17% a year (ROIIC 20.5%)
+  P/E on normalised EPS 9.2; on TTM GAAP EPS 7.4
+  share count: diluted weighted 47.9m (FY2020) -> cover 38.0m; change -20.7%

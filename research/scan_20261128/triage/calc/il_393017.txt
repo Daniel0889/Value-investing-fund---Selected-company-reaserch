@@ -1,0 +1,94 @@
+== Ralco Agencies (ראלקו), TASE 393017, price 39.93 ILS on 2026-11-27 (Bizportal); r = 10% (max(10%, 4.19% + 3 pts))
+Sources: [SP] S&P Global Market Intelligence annual data shown on stockanalysis.com, saved 28.11.2026 (vendor, not a filing);
+         [BP] Bizportal five-quarter table and security page, saved 27-28.11.2026 (vendor, not a filing).
+The company's periodic reports (Maya/MAGNA) could not be read from this container: every figure below is a vendor figure.
+
+[check] price x registered shares = 163,032k ILS; Bizportal market value 163,032k (diff +0.000%)
+[check] vendor shares outstanding at last period [SP] 4.07m vs registered [BP] 4.083m
+[check] TTM from [BP] quarters Q2/2026+Q1/2026+Q4/2025+Q3/2025: revenue 305.85m, operating profit 47.50m, net profit 29.97m, CFO 49.28m
+[check] TTM [SP]: revenue 305.85m, operating income 47.50m, net income 29.97m, CFO 49.28m
+[check] FY2025 [SP] revenue 301.45m, net income 24.85m; [BP] security page Y/2025: revenue 301,454k, net profit 24,847k (generalview page)
+
+[record] ILS millions [SP]       2021      2022      2023      2024      2025       TTM
+  Revenue                         270.09    274.94    272.11    325.92    301.45    305.85
+  Gross Profit                     87.87     72.05     71.26     87.48     78.26     83.48
+  Operating Income                 55.37     40.68     40.99     55.23     44.17     47.50
+  Interest Expense                 -4.37     -4.03     -4.23     -4.55     -6.92     -3.83
+  Currency Exchange Gain (Loss)     0.83     -3.55     -1.76     -0.29      2.17      2.17
+  Other Non Operating Income (Ex   -2.23     -0.42     -5.28     -3.82     -8.28     -8.28
+  Pretax Income                    49.92     32.68     29.71     47.26     32.03     38.65
+  Net Income                       38.17     25.43     22.87     36.58     24.85     29.97
+  EPS (Diluted)                     9.29      6.19      5.56      8.97      6.08      7.33
+  Depreciation & Amortization       5.76      3.95      1.99      1.99      1.92      1.94
+  Stock-Based Compensation          0.17      0.07      0.02      0.03      0.03      0.02
+  Operating Cash Flow              21.58     -4.94     31.36      4.31     17.28     49.28
+  Capital Expenditures             -1.27     -0.04     -0.11     -1.77     -0.06     -1.19
+  Common Dividends Paid           -22.00    -30.00    -20.00    -20.00    -30.00    -20.00
+  Cash & Short-Term Investments    33.07      4.87      4.49      3.81      0.28      2.05
+  Receivables                      64.40     76.98     88.94     97.44    101.58    117.17
+  Inventory                        48.29     81.95     46.49     63.55     66.27     45.25
+  Total Debt                        6.12     13.81      3.14     20.91     30.56     36.48
+  Shareholders' Equity             99.08     94.46     96.19    112.69    107.76    101.45
+  Total Common Shares Outstandin    4.08      4.08      4.05      4.08      4.08      4.07
+
+[d2] EBIT_adj = min(operating income, pretax before unusual items + net interest)
+  FY 2021  revenue   270.09  EBIT_adj   53.97  (alt   53.97)  margin 19.98%
+  FY 2022  revenue   274.94  EBIT_adj   36.71  (alt   36.71)  margin 13.35%
+  FY 2023  revenue   272.11  EBIT_adj   33.94  (alt   33.94)  margin 12.47%
+  FY 2024  revenue   325.92  EBIT_adj   51.13  (alt   51.13)  margin 15.69%
+  FY 2025  revenue   301.45  EBIT_adj   38.05  (alt   38.05)  margin 12.62%
+  TTM      revenue   305.85  EBIT_adj   41.38  (alt   41.38)  margin 13.53%
+  window FY 2021..FY 2025 (5 years: cycle_window_short); median margin 13.35%; stdev 3.16% vs half median 6.68% -> cyclical=False
+  EBIT_norm (stable rule, Rev_ttm x m_norm) = 40.84m
+  cyclical-rule figure for the low case = 38.05m  {'mean_ebit_adj': 42.76, 'median_ebit_adj': 38.05, 'mean_rev_x_m_norm': 38.57}
+  latest year vs norm: TTM margin 13.53% vs median 13.35%; max year margin 19.98% (FY 2021)
+
+[d1] owner earnings (SBC is a cost; maintenance capex >= depreciation incl. right-of-use)
+  FY 2021  NI  38.17  dep  5.76  capex   1.27  maint  5.76  OE(NI basis, dWC_maint=0)  38.17  OE cash (OCF-SBC-maint-lease principal)   14.21
+  FY 2022  NI  25.43  dep  3.95  capex   0.04  maint  3.95  OE(NI basis, dWC_maint=0)  25.43  OE cash (OCF-SBC-maint-lease principal)  -10.57
+  FY 2023  NI  22.87  dep  1.99  capex   0.11  maint  1.99  OE(NI basis, dWC_maint=0)  22.87  OE cash (OCF-SBC-maint-lease principal)   27.76
+  FY 2024  NI  36.58  dep  1.99  capex   1.77  maint  1.99  OE(NI basis, dWC_maint=0)  36.58  OE cash (OCF-SBC-maint-lease principal)    0.74
+  FY 2025  NI  24.85  dep  1.92  capex   0.06  maint  1.92  OE(NI basis, dWC_maint=0)  24.85  OE cash (OCF-SBC-maint-lease principal)   13.82
+  TTM      NI  29.97  dep  1.94  capex   1.19  maint  1.94  OE(NI basis, dWC_maint=0)  29.97  OE cash (OCF-SBC-maint-lease principal)   45.79
+  five-year cash conversion: sum CFO 69.59 / sum NI 147.90 = 47%; sum OE cash 45.96; dividends paid 122.00
+  net debt FY 2021 -26.95 -> TTM 34.43; receivables/revenue 24% (FY 2021) -> 34% (FY 2025)
+  operating working capital (receivables + inventory - payables - accrued) [SP]: 2021 61.76, 2022 93.52, 2023 87.64, 2024 113.77, 2025 128.45, TTM 144.86; change 2021->2025 +66.69 on revenue change +31.36
+  (TTM accrued expenses are blank in the vendor table and count as zero there)
+  pre-tax return on tangible capital (EBIT_adj / (equity - goodwill - intangibles + net debt incl. leases)): 2021 77%, 2022 36%, 2023 36%, 2024 39%, 2025 28%; median 36%, min 28%
+  per-share growth: EPS 3-yr avg 2021-2023 7.01 -> 2023-2025 6.87 = -1.0%/yr (two-year step of overlapping averages; not a ten-year rate, which does not exist here)
+  revenue 2021 270.09 -> TTM 305.85: +2.8%/yr (4.5 yrs)
+
+[d3] bridge (ILS m): debt incl. leases 36.48 + other leases 1.18 + pension 1.09; cash 2.05, excess cash 0.00; non-operating assets taken at 0.00; NCI 0, preferred 0; tax 23%
+  base: OE_unlevered = (40.84) x (1-t) + dep 1.94 - maint 1.94 = 31.44; EPV ops 314.45; EPV equity 275.70 = 67.52 ILS/share
+  low: cyclical-rule EBIT less the Zanussi (Zen Agencies) TTM revenue at the median margin (scenario: licence lost): EBIT 32.31 -> OE 24.88 -> equity 210.03 = 51.44 ILS/share
+  cash check: five-year mean OE cash 9.19 capitalised at r -> equity 53.17 = 13.02 ILS/share
+  high: reported TTM operating income 47.50 -> OE 36.58 -> equity 327.00 = 80.09 ILS/share
+
+[d4] DCF: g1 = min(per-share record -1.0%, 10%) = -1.0%; ROIIC (after tax) 28%; gT 2.5%, ROIIC_T >= r
+  operations 293.43; terminal share 38%; equity 254.68 = 62.38 ILS/share
+
+[d6/d7] NCAV 94.10 (23.05/sh); Dempster (PP&E at 0) 58.43 (14.31/sh); tangible book 101.45 (24.85/sh); price/tangible book 1.61
+
+[d5] EV 199.73m; EV / EBIT_norm 4.89x; pre-tax yield 20.4%
+  net debt incl. leases / EBIT_norm = 0.87x
+
+[value range]
+== Ralco Agencies (ILS) price 39.9300 on 2026-11-27
+  method EPV base (d3)                                  67.5237   price/value   0.59
+  method DCF (d4)                                       62.3766   price/value   0.64
+  method five-year OE cash capitalised                  13.0225   price/value   3.07
+  method spread 419%   ** above 30%: resolve first **
+  worst_case                                           13.0225   price/value   3.07
+  conservative                                         51.4399   price/value   0.78
+  base                                                 62.3766   price/value   0.64
+  optimistic                                           80.0892   price/value   0.50
+  tier B: margin 35% + data 10% + endogenous 0% = 45%
+  buy price (55% of base)                 34.3071   price/buy price 1.16
+
+[d8] growth implied by today's price (OE_0 = base OE 31.44, ROIIC 28%): -6.91% a year for ten years
+[d9] Graham yardstick on government yield ([I], looser than Graham's): earnings yield 18.4% vs 8.4%; P/E 5.4 vs cap 10.0; passes=True
+
+[result] price/base 0.64; buy line 34.31 ILS (55% of base 62.38); price/buy line 1.16
+[note] Q3/2026 report (due by 30.11.2026) not published at the price date: the TTM ends 30.06.2026.
+[note] Zen Agencies (Zanussi) revenue is the S&P segment line; the low case removes it at the median margin, an analyst scenario.
+[note] Five-year CFO fell short of net income because receivables and inventory grew; dWC_maint could not be split from growth without the filing.

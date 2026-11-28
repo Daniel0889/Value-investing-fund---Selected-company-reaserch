@@ -1,0 +1,100 @@
+[check] Q3PR figures found in the saved release text: 24 of 24; missing []
+Triage calculation: InMode Ltd. (INMD), CIK 1742692. Price 12.9 USD on 2026-11-27 (Nasdaq last sale, batch file).
+Hurdle r = 10.00% (US 10y 4.94% on 27.11.2026 + 3 pts, floor 10%). Run date 28.11.2026.
+Sources: SEC XBRL companyfacts (20-F facts FY2017-FY2025); Q3 2026 release 11.11.2026 (6-K 12.11.2026); Nasdaq price history.
+
+RECORD, 9 fiscal years (USD m) [XBRL]
+FY | Rev | GP | EBIT | Pretax | Tax | NI | OCF | CapEx | D&A | SBC | Buyback | DilSh m | Cash | MktSec | Equity | OpMargin
+2017 | 53.5 | 44.4 | 8.9 | 9.8 | 1.0 | 8.8 | 14.6 | 0.2 | 0.2 | 2.4 | n/a | 29.7 | 17.6 | n/a | n/a | 16.7%
+2018 | 100.2 | 85.1 | 23.5 | 23.6 | 1.3 | 22.4 | 36.9 | 0.4 | 0.2 | 1.9 | n/a | 35.0 | 24.7 | 26.5 | 43.3 | 23.5%
+2019 | 156.4 | 136.1 | 59.6 | 62.0 | 0.9 | 61.1 | 62.2 | 0.7 | 0.3 | 1.6 | n/a | 76.1 | 44.7 | 120.1 | 176.1 | 38.1%
+2020 | 206.1 | 175.3 | 72.8 | 76.1 | 1.1 | 75.0 | 79.2 | 0.5 | 0.4 | 12.8 | 17.2 | 84.2 | 68.9 | 142.0 | 254.0 | 35.3%
+2021 | 357.6 | 304.0 | 167.5 | 168.0 | 2.9 | 165.0 | 174.9 | 0.9 | 0.5 | 12.0 | 35.4 | 86.0 | 68.1 | 294.5 | 415.8 | 46.8%
+2022 | 454.3 | 380.8 | 197.9 | 201.5 | 39.9 | 161.5 | 181.6 | 1.6 | 0.7 | 24.5 | 42.6 | 85.4 | 97.5 | 374.6 | 554.6 | 43.6%
+2023 | 492.0 | 411.3 | 195.7 | 217.3 | 19.3 | 197.9 | 176.8 | 0.7 | 0.6 | 23.6 | 0.0 | 86.0 | 144.4 | 373.6 | 787.4 | 39.8%
+2024 | 394.8 | 317.1 | 112.5 | 143.5 | -37.8 | 181.3 | 132.7 | 0.7 | 0.7 | 16.6 | 285.4 | 80.6 | 155.3 | 267.7 | 703.8 | 28.5%
+2025 | 370.5 | 291.0 | 85.4 | 110.3 | 16.5 | 93.8 | 85.3 | 1.0 | 0.7 | 11.1 | 127.4 | 65.4 | 302.5 | 83.6 | 683.2 | 23.0%
+Debt tags present: none (no borrowings tagged in any year)
+Short-term bank deposits are not tagged in the XBRL (cash + marketable securities only); the cash column understates liquid assets in some years.
+ACCOUNTING CHECKS
+  2017: Assets-Liab-Equity = n/a; Pretax-Tax-NI = 0.0  (non-zero NI check = minority share in early years)
+  2018: Assets-Liab-Equity = 3.6; Pretax-Tax-NI = -0.0  (non-zero NI check = minority share in early years)
+  2019: Assets-Liab-Equity = 3.7; Pretax-Tax-NI = 0.0  (non-zero NI check = minority share in early years)
+  2020: Assets-Liab-Equity = 1.5; Pretax-Tax-NI = -0.0  (non-zero NI check = minority share in early years)
+  2021: Assets-Liab-Equity = 0.0; Pretax-Tax-NI = 0.1  (non-zero NI check = minority share in early years)
+  2022: Assets-Liab-Equity = 0.0; Pretax-Tax-NI = 0.0  (non-zero NI check = minority share in early years)
+  2023: Assets-Liab-Equity = 0.0; Pretax-Tax-NI = 0.0  (non-zero NI check = minority share in early years)
+  2024: Assets-Liab-Equity = 0.0; Pretax-Tax-NI = 0.0  (non-zero NI check = minority share in early years)
+  2025: Assets-Liab-Equity = 0.0; Pretax-Tax-NI = 0.0  (non-zero NI check = minority share in early years)
+
+TTM to 2026-09-30 = FY2025 [XBRL] + 9M 2026 - 9M 2025 [Q3PR]:
+  rev         373.6
+  gp          286.2
+  ebit         65.8
+  pretax       87.6
+  tax          13.0
+  ni           74.5
+  ocf          70.5
+  capex         1.1
+  da            0.8
+  sbc          11.9
+  buyback      87.8
+Cash + marketable securities + short-term deposits 30.09.2026: 512.7 [Q3PR]; debt: none on the balance sheet [Q3PR]
+Operating lease liabilities: non-current 3.6m (30.09.2026, Q3PR) + current 3.2 (31.12.2025, XBRL; the release folds it into other liabilities) = 6.8
+Shares: 20-F cover 63,358,750 [dei:EntityCommonStockSharesOutstanding 20-F filed 2026-02-10 @2025-12-31]; 2026 buybacks 87.8m, none in Q3 [Q3PR];
+  Q3 2026 weighted basic 57.568m, diluted 58.248m [Q3PR]. Used: diluted 58.248m (derived: no cover count after 31.12.2025).
+Market cap 751.4; cash/market cap 68%; EV 245.5
+
+OWNER EARNINGS (d1) AND RETURNS
+  2017: OE(cash) 12.0  OE/NI 1.36  TangCap(ex liquid assets) n/a  EBIT/TangCap n/a  EPS 0.30
+  2018: OE(cash) 34.8  OE/NI 1.55  TangCap(ex liquid assets) -2.4  EBIT/TangCap -989%  EPS 0.64
+  2019: OE(cash) 60.3  OE/NI 0.99  TangCap(ex liquid assets) 17.4  EBIT/TangCap 342%  EPS 0.80
+  2020: OE(cash) 66.0  OE/NI 0.88  TangCap(ex liquid assets) 44.6  EBIT/TangCap 163%  EPS 0.89
+  2021: OE(cash) 162.4  OE/NI 0.98  TangCap(ex liquid assets) 57.0  EBIT/TangCap 294%  EPS 1.92
+  2022: OE(cash) 156.0  OE/NI 0.97  TangCap(ex liquid assets) 77.5  EBIT/TangCap 255%  EPS 1.89
+  2023: OE(cash) 152.6  OE/NI 0.77  TangCap(ex liquid assets) 267.9  EBIT/TangCap 73%  EPS 2.30
+  2024: OE(cash) 115.4  OE/NI 0.64  TangCap(ex liquid assets) 226.4  EBIT/TangCap 50%  EPS 2.25
+  2025: OE(cash) 73.2  OE/NI 0.78  TangCap(ex liquid assets) 247.5  EBIT/TangCap 34%  EPS 1.43
+  Note: the 2017 row has no balance sheet in the XBRL; tangible capital excludes 'cash' only where deposits are untagged, so EBIT/TangCap is understated where deposits sit in current assets.
+  pre-tax return on tangible capital (years with positive tangible capital): median 163%, min 34% (7 years); 2018 capital negative, 2017 not tagged
+  TTM OE(cash) 57.4; TTM NI 74.5; OE/NI 0.77
+  EPS 3-year averages 0.58 -> 2.00 (6 years apart): 22.9% a year; EPS peak 2.30
+  diluted shares peak 86.0m -> FY2025 65.4m -> Q3 2026 58.2m
+  buybacks FY2020-FY2025 508.0 [XBRL] + 9M 2026 87.8m [Q3PR]
+  tax: 9M 2026 effective 15.6% [Q3PR]; FY2024 shows a tax benefit -37.8 (deferred-tax recognition, one-off)
+
+CYCLE POSITION
+  operating margin by year: 2017 16.7%, 2018 23.5%, 2019 38.1%, 2020 35.3%, 2021 46.8%, 2022 43.6%, 2023 39.8%, 2024 28.5%, 2025 23.0%
+  median 35.3%; peak 46.8%; TTM 17.6%; Q3 2026 19.0% [Q3PR]
+  revenue: peak 492.0 (2023) -> TTM 373.6 (-24%); FY2026 outlook 365-375m
+  The latest year is a trough relative to 2021-2023, which were a peak (aesthetics boom). The company says the higher sales,
+  marketing and G&A costs 'are expected to continue to affect expenses for the foreseeable future' [Q3PR].
+
+VALUE
+  d2 (charter rule on the 9-year record): cyclical=False; m_norm 35.3%; EBIT_norm 132.0
+  FY2026 outlook EBIT (derived): non-GAAP operating income midpoint 70.5m less TTM SBC 11.9 = 58.6 (Special Committee costs treated as one-off, i.e. excluded)
+  excess cash 461.4 = liquid assets 512.7 less two months of operating costs 51.3
+  EPV low: FY2026 outlook EBIT (derived): EBIT 58.6 -> OE_unlev 49.1 -> EPV ops 490.8 -> equity/share 16.23
+  EPV base: TTM GAAP EBIT: EBIT 65.8 -> OE_unlev 55.2 -> EPV ops 552.0 -> equity/share 17.28
+  EPV high: d2 median margin x TTM revenue: EBIT 132.0 -> OE_unlev 111.1 -> EPV ops 1,111.0 -> equity/share 26.88
+  DCF on base OE at zero growth = EPV (17.28); no growth is charged: revenue is guided flat-to-down and EPS fell from 2.30 (peak) to 1.43 in FY2025.
+  NCAV 581.5 = 9.98/share; Dempster 518.3 = 8.90/share; tangible book (no goodwill) 651.2 = 11.18/share; liquid assets alone 8.80/share
+  RANGE per share: low 16.23 | base 17.28 | high 26.88
+  d5 high/base - 1 = 56%: trust the base. The median margin (35.3%) comes from the 2019-2023 boom; the company guides costs to stay up.
+  d5: EV/TTM EBIT 3.7x; EV/outlook EBIT 4.2x; EV/EBIT_norm 1.9x
+  price/NCAV 1.29; Tier C net-net test (2/3 NCAV and Dempster): {'two_thirds_ncav': 387696666.6666666, 'dempster': 518307000.0, 'passes': False}
+  tier D on B (9 years, so not A; record returns qualify above B): margin 55% ([]); line 7.78
+  tier C private-owner case (depressed earnings): margin 60%; line 6.91
+  price/base 0.75; price/low 0.79; price/high 0.48
+  d8: operating value implied by the price = mcap - excess cash + leases = 296.8; implied ten-year OE growth -9.6% a year (no reinvestment charged, the generous reading)
+  sensitivity (base OE, r 9/10/11%, g1 -2/0/+2%, ROIIC 50% when growing): r=9% g=-2%: 16.97, r=9% g=+0%: 18.33, r=9% g=+2%: 19.64, r=10% g=-2%: 16.09, r=10% g=+0%: 17.28, r=10% g=+2%: 18.39, r=11% g=-2%: 15.37, r=11% g=+0%: 16.42, r=11% g=+2%: 17.37
+  bid Steel Partners, 51% stake (Jan 2026, rejected Feb 2026): 18.00 = 1.04 x base, 1.40 x price
+  bid CEO-led group (M.N. Business Strategy), 17.06.2026, lapsed (disclosed 16.09.2026): 16.20 = 0.94 x base, 1.26 x price
+  bid Steel Partners, up to 100%, 09.07.2026, expiry set 30.10.2026: 16.75 = 0.97 x base, 1.30 x price
+
+PRICE PATH [PX]
+  last close in file 2026-11-25 12.86; 52-week high 16.62; 3-year high 26.49
+  2026-01-01..2026-06-16: close range 12.76 - 16.62
+  2026-06-17..2026-09-15: close range 13.21 - 15.595
+  2026-09-16..2026-10-30: close range 13.22 - 14.58
+  2026-10-31..2026-11-27: close range 12.42 - 14.2

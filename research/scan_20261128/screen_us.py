@@ -163,6 +163,8 @@ ANNUAL_TAGS = {
             "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"],
     "tax": ["IncomeTaxExpenseBenefit"], "ni_parent": ["NetIncomeLoss"],
     "ni_common": ["NetIncomeLossAvailableToCommonStockholdersBasic"],
+    # verification US-9: filers that tag ProfitLoss only (INMD); used only when NCI is nil
+    "ni_pl": ["ProfitLoss"], "ni_nci": ["NetIncomeLossAttributableToNoncontrollingInterest"],
     "int_exp": ["InterestExpense", "InterestExpenseDebt", "InterestExpenseNonoperating", "InterestPaidNet"],
     "da_tag": ["DepreciationDepletionAndAmortization", "DepreciationAmortizationAndAccretionNet",
                "DepreciationAndAmortization"],
@@ -199,6 +201,7 @@ ANNUAL_TAGS = {
     "int_div_income": ["InterestAndDividendIncomeOperating"],
 }
 SHARE_TAGS = {"shares_basic": ["WeightedAverageNumberOfSharesOutstandingBasic"],
+              "shares_diluted": ["WeightedAverageNumberOfDilutedSharesOutstanding"],   # verification US-4
               "shares_issued_acq": ["StockIssuedDuringPeriodSharesAcquisitions"]}
 EPS_TAGS = {"eps_basic": ["EarningsPerShareBasic", "EarningsPerShareBasicAndDiluted"]}
 INSTANT_TAGS = {
@@ -232,7 +235,20 @@ INSTANT_TAGS = {
     "htm_fv": ["HeldToMaturitySecuritiesFairValue"],
     "htm_cost": ["HeldToMaturitySecurities", "HeldToMaturitySecuritiesAmortizedCostAfterAllowanceForCreditLoss"],
     "re_net": ["RealEstateInvestmentPropertyNet"],
+    # verification US-1: debt tags outside the primary list. Used only when no primary debt tag exists at the date;
+    # several overlap (a total and its parts), so the largest single figure is taken: a lower bound, flagged.
+    "dbt_comb": ["DebtLongtermAndShorttermCombinedAmount"], "dbt_and_lease": ["DebtAndCapitalLeaseObligations"],
+    "dbt_instr": ["DebtInstrumentCarryingAmount"], "dbt_notes_loans": ["NotesAndLoansPayable"],
+    "dbt_secured": ["SecuredDebt"], "dbt_unsecured": ["UnsecuredDebt"], "dbt_notes": ["NotesPayable"],
+    "dbt_lt_notes": ["LongTermNotesPayable"], "dbt_conv": ["ConvertibleNotesPayable"],
+    "dbt_conv_lt": ["ConvertibleLongTermNotesPayable"], "dbt_loc": ["LineOfCredit"], "dbt_loc_lt": ["LongTermLineOfCredit"],
+    "dbt_senior": ["SeniorNotes"], "dbt_other_lt": ["OtherLongTermDebt"], "dbt_unsec_lt": ["UnsecuredLongTermDebt"],
+    "dbt_sec_lt": ["SecuredLongTermDebt"], "dbt_other_borrow": ["OtherBorrowings"],
 }
+FALLBACK_DEBT_SINGLE = ["dbt_comb", "dbt_and_lease", "dbt_instr", "dbt_notes_loans", "dbt_senior", "dbt_other_lt",
+                        "dbt_unsec_lt", "dbt_sec_lt", "dbt_other_borrow"]
+FALLBACK_DEBT_PAIRS = [("dbt_secured", "dbt_unsecured"), ("dbt_notes", "dbt_lt_notes"), ("dbt_conv", "dbt_conv_lt"),
+                       ("dbt_loc", "dbt_loc_lt")]
 INSTANT_SHARE_TAGS = {"shares_out_bs": ["CommonStockSharesOutstanding"]}
 ONEOFF_FIELDS = ["gw_impair", "int_impair", "asset_impair", "restructuring", "gain_disp_assets",
                  "gain_disp_business", "litigation_gain", "litigation_charge"]
@@ -258,8 +274,13 @@ def bs_aggregates(b: dict) -> dict:
     if b.get("ltd_noncur_tag") == "LongTermDebtAndCapitalLeaseObligations":
         finl = NAN
     parts = [st, lt, finl]
+    fb = [(k, g(k)) for k in FALLBACK_DEBT_SINGLE if isnum(g(k))]
+    fb += [(a + "+" + b_, nz(g(a)) + nz(g(b_))) for a, b_ in FALLBACK_DEBT_PAIRS if isnum(g(a)) or isnum(g(b_))]
     if any(isnum(x) for x in parts):
         out["d"], out["d_basis"] = sum(nz(x) for x in parts), "tagged_components"
+    elif fb:
+        k, v = max(fb, key=lambda kv: kv[1])
+        out["d"], out["d_basis"] = v, f"fallback_tags_lower_bound:{k}"
     elif has_bs:
         out["d"], out["d_basis"] = 0.0, "no_debt_tag_zero"
     else:
@@ -372,10 +393,19 @@ def panel_to_annual(P: pd.DataFrame, extra_ann) -> dict:
         P.loc[P[k].isna() & P["ta"].notna(), k] = 0.0
     # net income used: to common where tagged; DEF 14A rows that could not be repaired count as missing
     suspect = P["ni_basis"].eq("suspect_other_filing_unrepaired")
-    P["ni_used"] = P["ni_common"].where(P["ni_common"].notna(), P["ni"].where(~suspect))
-    P["ni_used_basis"] = np.where(P["ni_common"].notna(), "NetIncomeLossAvailableToCommonStockholdersBasic",
-                                  np.where(suspect, "missing:suspect_other_filing_unrepaired",
-                                           np.where(P["ni"].notna(), "NetIncomeLoss:" + P["ni_basis"].astype(str), "missing")))
+    # verification US-11: a figure taken from another filing (a proxy table) counts as missing where basic EPS x
+    # basic shares exists and departs from it by more than 10% (the thousands-scale and sign errors of SNOA, PRCT)
+    other = P["ni_basis"].astype(str).str.startswith("other_filing")
+    implied = P["eps_basic"] * P["shares_basic"]
+    eps_bad = implied.notna() & implied.ne(0) & P["ni"].notna() & ~(P["ni"] / implied.where(implied.ne(0)) - 1).abs().le(0.10)
+    suspect = suspect | (other & eps_bad)
+    ni_p = P["ni"].where(~suspect)
+    # NetIncomeLoss primary; NI to common only where lower (preferred dividends), never where higher (US-11)
+    use_common = P["ni_common"].notna() & (ni_p.isna() | (P["ni_common"] < ni_p))
+    P["ni_used"] = P["ni_common"].where(use_common, ni_p)
+    P["ni_used_basis"] = np.where(use_common, "NetIncomeLossAvailableToCommonStockholdersBasic",
+                                  np.where(P["ni"].notna() & suspect, "missing:other_filing_unconfirmed",
+                                           np.where(ni_p.notna(), "NetIncomeLoss:" + P["ni_basis"].astype(str), "missing")))
     # EBIT: reported; where untagged, the labelled proxy (pre-tax income + interest expense), flagged
     P["ebit_basis"] = np.where(P["ebit"].notna(), "reported",
                                np.where(P["ebit_alt_pbt_plus_intexp"].notna(), "proxy_pbt_plus_intexp", "missing"))
@@ -428,6 +458,25 @@ def latest_from_frames(L: pd.Series, ann: pd.DataFrame, extra_inst) -> dict:
 
 
 # ------------------------------------------------------------------------------------------ stage 2: companyfacts
+
+
+def ni_choice(ni_parent, ni_common, ni_pl, ni_nci, nci_bs):
+    """Net income used (spec 2.1 NI). NetIncomeLoss is primary; NI available to common replaces it only when it is
+    lower (preferred dividends): a higher figure (a preferred redemption gain, GM FY2025) is not used and is
+    labelled (verification US-11). Where neither is tagged, ProfitLoss stands in only when NCI is nil, both in
+    the income statement and on the balance sheet (verification US-9, INMD); otherwise NI is missing."""
+    p, c, pl = f(ni_parent), f(ni_common), f(ni_pl)
+    if isnum(p):
+        if isnum(c) and c < p:
+            return c, "cf:NetIncomeLossAvailableToCommonStockholdersBasic"
+        if isnum(c) and c > p:
+            return p, "cf:NetIncomeLoss:common_above_ni_not_used"
+        return p, "cf:NetIncomeLoss"
+    if isnum(c):
+        return c, "cf:NetIncomeLossAvailableToCommonStockholdersBasic"
+    if isnum(pl) and nz(ni_nci) == 0 and nz(nci_bs) == 0:
+        return pl, "cf:ProfitLoss:no_nci"
+    return NAN, "missing" if not isnum(pl) else "missing:ProfitLoss_with_nci"
 
 
 FORMS_K = {"10-K", "10-K/A", "10-KT", "10-KT/A", "20-F", "20-F/A", "40-F", "40-F/A"}
@@ -530,6 +579,9 @@ def cf_annual_and_latest(js: dict, fallback_ifrs=False):
             if fld == "rev":
                 vals = [pick_duration([t], "USD", e) for t in tags]
                 vals = [v for v in vals if isnum(v[0])]
+                # verification US-12: revenue net of excise and sales taxes; the gross tag only when nothing else exists
+                net_ = [v for v in vals if v[1] != "RevenueFromContractWithCustomerIncludingAssessedTax"]
+                vals = net_ or vals
                 if vals:
                     v = max(vals, key=lambda x: x[0])
                     rec["rev"], tagsrc["rev"] = v[0], v[1]
@@ -553,11 +605,8 @@ def cf_annual_and_latest(js: dict, fallback_ifrs=False):
         cap = [rec["capex_ppe"], rec["capex_int"], rec["capex_sw"]]
         rec["capex"] = sum(nz(x) for x in cap) if any(isnum(x) for x in cap) else NAN
         rec["da"] = rec["da_tag"] if isnum(rec["da_tag"]) else (rec["dep"] + nz(rec["amort_acq"]) if isnum(rec["dep"]) else NAN)
-        # net income: to common where tagged, else to the parent; 10-K/10-Q facts only (never a proxy)
-        if isnum(rec["ni_common"]):
-            rec["ni"], rec["ni_basis"] = rec["ni_common"], "cf:NetIncomeLossAvailableToCommonStockholdersBasic"
-        else:
-            rec["ni"], rec["ni_basis"] = rec["ni_parent"], ("cf:NetIncomeLoss" if isnum(rec["ni_parent"]) else "missing")
+        # net income (10-K/10-Q facts only, never a proxy): see ni_choice (verification US-9, US-11)
+        rec["ni"], rec["ni_basis"] = ni_choice(rec["ni_parent"], rec["ni_common"], rec["ni_pl"], rec["ni_nci"], rec.get("nci"))
         # EBIT: reported; where untagged, from filed components (spec 2.1 defines EBIT as operating income):
         #   Revenues - CostsAndExpenses, else GrossProfit - OperatingExpenses; the PBT + interest proxy
         #   is kept only as a labelled last resort, and a pass resting on it fails closed later.
@@ -611,10 +660,10 @@ def cf_annual_and_latest(js: dict, fallback_ifrs=False):
     lat["ttm_end"] = (ytd_end or fy_end).strftime("%Y-%m-%d")
     dur_fields = list(ANNUAL_TAGS)
     ttm = {}
-    for fld in dur_fields + ["shares_basic"]:
-        tags = SHARE_TAGS["shares_basic"] if fld == "shares_basic" else ANNUAL_TAGS[fld]
-        unit = "shares" if fld == "shares_basic" else "USD"
-        fyv = last.get(fld) if fld != "shares_basic" else last.get("shares_basic")
+    for fld in dur_fields + ["shares_basic", "shares_diluted"]:
+        tags = SHARE_TAGS[fld] if fld.startswith("shares_") else ANNUAL_TAGS[fld]
+        unit = "shares" if fld.startswith("shares_") else "USD"
+        fyv = last.get(fld)
         if ytd_end is None:
             ttm[fld], ttm[fld + "_basis"] = f(fyv), "fy_latest_no_interim_since"
             continue
@@ -633,7 +682,7 @@ def cf_annual_and_latest(js: dict, fallback_ifrs=False):
                 ttm[fld], ttm[fld + "_basis"] = f(fyv), "fy_annual_ytd_missing"
             continue
         a = pick_duration(tags, unit, ytd_end, kind="ytd", start=ytd_start)[0]
-        if fld == "shares_basic":
+        if fld.startswith("shares_"):
             ttm[fld], ttm[fld + "_basis"] = (a, "ytd_weighted") if isnum(a) else (f(fyv), "fy")
             continue
         b = pick_duration(tags, unit, ytd_end - pd.Timedelta(days=364), kind="ytd",
@@ -655,13 +704,17 @@ def cf_annual_and_latest(js: dict, fallback_ifrs=False):
         ttm["ebit"] = ttm["gp"] - ttm["opex"] if isnum(ttm.get("gp")) and isnum(ttm.get("opex")) else f(last["ebit"])
     else:
         ttm["ebit"] = f(last["ebit"])
-    ni_ttm = ttm["ni_common"] if isnum(ttm.get("ni_common")) and isnum(last.get("ni_common")) else ttm["ni_parent"]
+    ni_ttm, ni_ttm_src = ni_choice(ttm.get("ni_parent"), ttm.get("ni_common") if isnum(last.get("ni_common")) else NAN,
+                                   ttm.get("ni_pl"), ttm.get("ni_nci"), lat["bs"].get("nci"))
     lat["rev_ttm"], lat["rev_ttm_basis"] = ttm["rev"], ttm["rev_basis"]
     lat["ebit_ttm"], lat["ebit_ttm_basis"] = ttm["ebit"], ttm.get("ebit_basis", "derived")
-    lat["ni_ttm"], lat["ni_ttm_basis"] = ni_ttm, ttm["ni_parent_basis"]
+    nb_key = "ni_common_basis" if "AvailableToCommon" in ni_ttm_src else ("ni_pl_basis" if "ProfitLoss" in ni_ttm_src else "ni_parent_basis")
+    lat["ni_ttm"], lat["ni_ttm_basis"], lat["ni_ttm_source"] = ni_ttm, ttm.get(nb_key, ttm["ni_parent_basis"]), ni_ttm_src
     lat["ocf_ttm"], lat["ocf_ttm_basis"] = ttm["ocf"], ttm["ocf_basis"]
-    for k in ("sbc", "pbt", "int_exp", "dta_release", "capex_ppe") + tuple(ONEOFF_FIELDS):
+    for k in ("sbc", "pbt", "int_exp", "dta_release", "capex_ppe", "re_da", "gain_sale_re", "da_tag", "dep",
+              "amort_acq") + tuple(ONEOFF_FIELDS):
         lat[k + "_ttm"] = ttm.get(k, NAN)
+        lat[k + "_ttm_basis"] = ttm.get(k + "_basis", "missing")
     lat["oneoff_ttm_known"] = ytd_end is not None
     lat["ttm_detail"] = {k: v for k, v in ttm.items() if k.endswith("_basis")}
     # shares: the latest cover-page count (non-dimensional), else balance-sheet shares, else weighted
@@ -678,6 +731,7 @@ def cf_annual_and_latest(js: dict, fallback_ifrs=False):
     lat["dei_age"] = (RUN_DATE - pd.Timestamp(lat["dei_shares_date"])).days if lat["dei_shares_date"] else NAN
     lat["dei_stale"] = False
     lat["shares_basic_ttm"] = ttm.get("shares_basic", NAN)
+    lat["shares_diluted_ttm"] = ttm.get("shares_diluted", NAN)
     # filed dates of annual facts, for the point-in-time own-history percentile
     filed = {}
     for r in rows("NetIncomeLoss") + rows("OperatingIncomeLoss"):
@@ -707,7 +761,9 @@ def x7_row(r: dict) -> str:
         scale = sum(abs(x) for x in flows) + abs(nz(r.get("fx_cash")))
         if abs(tot - dc) > 0.01 * scale:
             fails.append("cf_foot")
-    ni, eps, sh = f(r.get("ni")), f(r.get("eps_basic")), f(r.get("shares_basic"))
+    # the EPS identity is on NI to common where tagged (spec X7), whichever NI the screen uses
+    ni = f(r.get("ni_common")) if isnum(f(r.get("ni_common"))) else f(r.get("ni"))
+    eps, sh = f(r.get("eps_basic")), f(r.get("shares_basic"))
     if isnum(ni) and isnum(eps) and isnum(sh) and abs(eps) >= 0.10 and sh > 0:
         ratio = (ni / eps) / sh
         if not 0.9 <= ratio <= 1.1:
@@ -734,7 +790,12 @@ def split_normalise(shares: list[float]):
     out = s[:]
     events, suspect = [], False
     for i in range(len(s) - 1, 0, -1):
-        a, b = out[i - 1], out[i]
+        # the previous year WITH a value: a missing year between two counts must not hide a split
+        # (verification US-7: UHAL.B, FY2022 untagged around the 2022 bonus issue)
+        prev = [j for j in range(i - 1, -1, -1) if isnum(out[j]) and out[j] > 0]
+        if not prev:
+            continue
+        a, b = out[prev[0]], out[i]
         if not (isnum(a) and isnum(b)) or a <= 0 or b <= 0:
             continue
         q = b / a
@@ -781,6 +842,11 @@ def measure(cik: int, ann: pd.DataFrame, lat: dict, mk: dict, route: str, sic) -
     m["days_since_fy"] = (RUN_DATE - pd.Timestamp(m["latest_fy_end"])).days
     col = lambda c: [f(x) for x in W[c]] if c in W else [NAN] * n  # noqa: E731
     rev, ebit, ni, pbt = col("rev"), col("ebit"), col("ni"), col("pbt")
+    nib = [str(x) for x in W["ni_basis"]] if "ni_basis" in W else []
+    if any("common_above_ni" in x for x in nib) or "common_above_ni" in str(lat.get("ni_ttm_source")):
+        flags.add("ni_common_above_ni_not_used")
+    if any("ProfitLoss" in x for x in nib) or "ProfitLoss" in str(lat.get("ni_ttm_source")):
+        flags.add("ni_from_profitloss_no_nci")
     ebit_basis = list(W["ebit_basis"]) if "ebit_basis" in W else ["missing"] * n
     m["ebit_proxy_years"] = sum(1 for b in ebit_basis if b == "proxy_pbt_plus_intexp")
     m["ebit_components_years"] = sum(1 for b in ebit_basis if isinstance(b, str) and b.startswith("components"))
@@ -813,7 +879,9 @@ def measure(cik: int, ann: pd.DataFrame, lat: dict, mk: dict, route: str, sic) -
             continue
         dta = f(r.get("dta_release"))
         dta_hit = isnum(dta) and dta < 0 and abs(dta) > 0.05 * max(abs(ni[i]), 1.0)
-        if (isnum(pbt[i]) and ni[i] > pbt[i] and ni[i] > 0) or (isnum(ebit[i]) and ni[i] > ebit[i] and ni[i] > 0) or dta_hit:
+        # spec 2.3: NI > PBT, or NI > EBIT, or a DTA release, whatever the sign of NI (verification S-US-8: loss years
+        # with a tax benefit are normalised too)
+        if (isnum(pbt[i]) and ni[i] > pbt[i]) or (isnum(ebit[i]) and ni[i] > ebit[i]) or dta_hit:
             if isnum(pbt[i]):
                 ni_norm.append((pbt[i] + adj[i]) * (1 - TAX))
             else:
@@ -836,6 +904,14 @@ def measure(cik: int, ann: pd.DataFrame, lat: dict, mk: dict, route: str, sic) -
     gv = [x for x in gpm if isnum(x)]
     m["gp_years"] = len(gv)
     m["gm_sd_pts"] = pstdev(gv) * 100 if len(gv) >= 2 else NAN
+    # verification US-3: a revenue fall of more than half in one year (a divestiture whose earlier years were not
+    # restated, a spin-off, a collapse) breaks the window: earlier years do not describe the business that remains
+    m["history_break"] = ""
+    for i in range(1, n):
+        if isnum(rev[i]) and isnum(rev[i - 1]) and rev[i - 1] > 0 and rev[i] < 0.5 * rev[i - 1]:
+            m["history_break"] = f"revenue FY{yrs[i - 1]} {rev[i - 1]:.4g} -> FY{yrs[i]} {rev[i]:.4g} ({rev[i] / rev[i - 1] - 1:.0%})"
+    if m["history_break"]:
+        flags.add("history_break")
     # TTM
     basis_annual = False
     rev_ttm = f(lat.get("rev_ttm"))
@@ -871,7 +947,7 @@ def measure(cik: int, ann: pd.DataFrame, lat: dict, mk: dict, route: str, sic) -
     else:
         pbt_t, nit = f(lat.get("pbt_ttm")), ni_ttm
         dta_t = f(lat.get("dta_release_ttm"))
-        if lat.get("stage") == 2 and isnum(nit) and isnum(pbt_t) and ((nit > pbt_t and nit > 0) or (isnum(ebit_ttm) and nit > ebit_ttm and nit > 0)
+        if lat.get("stage") == 2 and isnum(nit) and isnum(pbt_t) and ((nit > pbt_t) or (isnum(ebit_ttm) and nit > ebit_ttm)
                                                                          or (isnum(dta_t) and dta_t < 0 and abs(dta_t) > 0.05 * max(abs(nit), 1))):
             ni_norm_ttm = (pbt_t + adj_ttm) * (1 - TAX)
             flags.add("tax_oneoff")
@@ -940,7 +1016,20 @@ def measure(cik: int, ann: pd.DataFrame, lat: dict, mk: dict, route: str, sic) -
         flags.add("growth_capex_charged")
     oe = [cv.owner_earnings_cash(ocf[i], sbc0[i], maint[i]) if isnum(ocf[i]) and isnum(maint[i]) else NAN for i in range(n)]
     fcf = [ocf[i] - capex[i] - sbc0[i] if isnum(ocf[i]) and isnum(capex[i]) else NAN for i in range(n)]
+    # verification S-US-4: the L1.4 rescue counterfactual. In each year where full capex was charged, charge only the
+    # depreciation floor (capped at capex), or nothing where no floor exists (the most lenient reading); other years
+    # keep the screen's maintenance capex. A name that fails even so does not fail "only under growth_capex_charged".
+    oe_df = []
+    for i in range(n):
+        if not (isnum(ocf[i]) and isnum(maint[i])):
+            oe_df.append(NAN)
+            continue
+        full = isnum(capex[i]) and maint[i] == capex[i]
+        mc = (min(capex[i], floor[i]) if isnum(floor[i]) else 0.0) if full else maint[i]
+        oe_df.append(ocf[i] - sbc0[i] - mc)
     pos_ni = sum(x for x in ni if isnum(x) and x > 0)
+    m["oe_years_pos_depfloor"] = sum(1 for x in oe_df if isnum(x) and x > 0)
+    m["oe_conversion_depfloor"] = sum(oe_df) / pos_ni if pos_ni > 0 and all(isnum(x) for x in oe_df) else NAN
     m["oe_years_pos"] = sum(1 for x in oe if isnum(x) and x > 0)
     m["oe_missing_years"] = sum(1 for x in oe if not isnum(x))
     m["oe_conversion"] = sum(x for x in oe if isnum(x)) / pos_ni if pos_ni > 0 and m["oe_missing_years"] == 0 else NAN
@@ -1076,6 +1165,18 @@ def measure(cik: int, ann: pd.DataFrame, lat: dict, mk: dict, route: str, sic) -
     b = lat["bs"]
     Cl, Dl, OL = f(b.get("c")), f(b.get("d")), f(b.get("oplease"))
     m["bs_date"] = lat.get("bs_date")
+    m["d_basis"] = b.get("d_basis")
+    if str(b.get("d_basis")).startswith("fallback_tags"):
+        flags.add("debt_fallback_lower_bound")
+    if isnum(f(lat.get("bs_age"))) and f(lat.get("bs_age")) > 275:
+        flags.add("bs_older_than_9_months")       # verification US-4 (CTRM: 31.12.2025 balance sheet)
+    # verification US-1: an operating company whose equity is under 10% of assets [I] carries a bank, insurer or
+    # captive-finance balance sheet; that cash is not free, so no cash is credited in EV, net debt or the bridge (AMP)
+    en0, ta0 = f(b.get("e_nci")), f(b.get("ta"))
+    m["cash_reported"] = Cl
+    if route in ("general", "fee_fin") and isnum(en0) and isnum(ta0) and ta0 > 0 and 0 < en0 < 0.10 * ta0 and isnum(Cl):
+        Cl = 0.0
+        flags.add("fin_subsidiary_cash_not_credited")
     m["c"], m["d"], m["oplease"] = Cl, Dl, OL
     m["d_lease"] = Dl + nz(OL) if isnum(Dl) else NAN
     m["net_debt"] = m["d_lease"] - Cl if isnum(m["d_lease"]) and isnum(Cl) else NAN
@@ -1086,6 +1187,11 @@ def measure(cik: int, ann: pd.DataFrame, lat: dict, mk: dict, route: str, sic) -
     m["debt_free_or_net_cash"] = bool(isnum(Dl) and (Dl == 0 or (isnum(m["net_debt"]) and m["net_debt"] <= 0 and isnum(m["ebit_avg5"]) and Dl <= 0.5 * m["ebit_avg5"])))
     m["interest_cover"] = ebit_adj_ttm / abs(ie) if isnum(ie) and ie != 0 and isnum(ebit_adj_ttm) else NAN
     m["int_exp_missing"] = bool(isnum(Dl) and Dl > 0 and not isnum(ie))
+    # verification US-1: no debt fact at all while interest is paid: the zero is not a measurement (fail closed)
+    m["interest_without_debt_fact"] = bool(b.get("d_basis") == "no_debt_tag_zero" and isnum(ie) and
+                                           abs(ie) > 0.01 * max(abs(nz(ebit_adj_ttm)), 1.0))
+    if m["interest_without_debt_fact"]:
+        flags.add("interest_without_debt_fact")
     ca_l, cl_l, tl_l, e_l = f(b.get("ca")), f(b.get("cl")), f(b.get("tl")), f(b.get("e"))
     m["current_ratio"] = ca_l / cl_l if isnum(ca_l) and isnum(cl_l) and cl_l > 0 else NAN
     dr = f(b.get("defrev_cur"))
@@ -1157,7 +1263,22 @@ def measure(cik: int, ann: pd.DataFrame, lat: dict, mk: dict, route: str, sic) -
     m["ins_cr_below100"] = sum(1 for x in crs if isnum(x) and x < 1.0)
     re_da = f(W.iloc[-1].get("re_da"))
     gsre = f(W.iloc[-1].get("gain_sale_re"))
-    m["ffo_proxy"] = ni[-1] + (re_da if isnum(re_da) else nz(da[-1])) - (gsre if isnum(gsre) else nz(f(W.iloc[-1].get("gain_disp_assets")))) if isnum(ni[-1]) else NAN
+    # verification S-US-2: FFO_proxy on the TTM (spec 0.2); the latest FY only where no TTM exists, flagged
+    ffo_fy = ni[-1] + (re_da if isnum(re_da) else nz(da[-1])) - (gsre if isnum(gsre) else nz(f(W.iloc[-1].get("gain_disp_assets")))) if isnum(ni[-1]) else NAN
+    m["ffo_basis"] = "latest_fy"
+    m["ffo_proxy"] = ffo_fy
+    if lat.get("stage") == 2 and isnum(f(lat.get("ni_ttm"))):
+        da_t = f(lat.get("re_da_ttm"))
+        if not isnum(da_t):
+            da_t = f(lat.get("da_tag_ttm")) if isnum(f(lat.get("da_tag_ttm"))) else (f(lat.get("dep_ttm")) + nz(lat.get("amort_acq_ttm")) if isnum(f(lat.get("dep_ttm"))) else NAN)
+        g_t = f(lat.get("gain_sale_re_ttm"))
+        g_t = g_t if isnum(g_t) else nz(lat.get("gain_disp_assets_ttm"))
+        if isnum(da_t):
+            m["ffo_proxy"], m["ffo_basis"] = f(lat["ni_ttm"]) + da_t - g_t, "ttm"
+            if any(str(lat.get(k + "_ttm_basis", "")).startswith("fy_annual") for k in ("re_da", "gain_sale_re")):
+                m["ffo_basis"] = "ttm_with_annual_components"
+    if m["ffo_basis"] == "latest_fy" and route == "asset":
+        flags.add("annual_basis")
     capre = [f(W.iloc[-1].get(k)) for k in ("capex_re1", "capex_re2", "capex_re3", "capex_re4")] + [capex[-1]]
     den = rev[-1] if isnum(rev[-1]) and rev[-1] > 0 else f(W.iloc[-1].get("int_div_income"))
     m["reit_capex_to_rev"] = sum(nz(x) for x in capre) / den if any(isnum(x) for x in capre) and isnum(den) and den > 0 else NAN
@@ -1175,6 +1296,8 @@ def market_value(m: dict, lat: dict, u: pd.Series, class_prices: dict) -> None:
     """MCap = shares x the dated price, with the basis stated (spec 2.1 MCap; X15 test against Nasdaq)."""
     price, pdate = f(u["last_sale"]), u["price_date"]
     m["price"], m["price_date"] = price, pdate
+    # spec 0.3 / X12 checked here as well (verification S-US-9): no ratio on an undated or stale price
+    m["price_ok"] = price_date_ok(pdate)
     multi = bool(u.get("multi_class"))
     sh, basis = NAN, None
     dei, dage = f(lat.get("dei_shares")), f(lat.get("dei_age"))
@@ -1216,12 +1339,37 @@ def market_value(m: dict, lat: dict, u: pd.Series, class_prices: dict) -> None:
         m["flags"].add("x15_mismatch")
     if multi:
         m["flags"].add("multi_class")
+    # verification US-4: as-converted shares where the dilutive adjustment exceeds 10% of basic (CTRM's convertible
+    # preferred); otherwise redeemable (temporary) equity is carried as debt-like in EV and the bridge
+    sb_, sd_ = f(lat.get("shares_basic_ttm")), f(lat.get("shares_diluted_ttm"))
+    m["diluted_to_basic"] = sd_ / sb_ if isnum(sb_) and isnum(sd_) and sb_ > 0 else NAN
+    te = f(lat["bs"].get("temp_equity"))
+    if isnum(m["diluted_to_basic"]) and m["diluted_to_basic"] > 1.10 and isnum(m["shares_used"]):
+        m["shares_used"] = m["shares_used"] * m["diluted_to_basic"]
+        m["mcap"] = max(nz(m["mcap"]), m["shares_used"] * price) if isnum(price) else m["mcap"]
+        m["shares_basis"] = f"{basis} x diluted/basic {m['diluted_to_basic']:.3f} (as converted)"
+        m["mcap_basis"] += f"; as converted: diluted/basic {m['diluted_to_basic']:.3f}"
+        m["flags"].add("as_converted_shares")
+    elif isnum(te) and te > 0:
+        m["pref"] = nz(m.get("pref")) + te
+        m["flags"].add("temp_equity_debt_like")
     if str(u.get("x15_mcap", "")).startswith("rebuild_required:adr"):
         m["flags"].add("adr")
 
 
+def price_date_ok(pdate) -> bool:
+    """X12: a price is usable only with a date no more than five sessions before the last session."""
+    if pdate is None or (isinstance(pdate, float) and math.isnan(pdate)) or str(pdate) in ("", "nan", "None"):
+        return False
+    try:
+        d = pd.Timestamp(str(pdate)).date()
+    except (ValueError, TypeError):
+        return False
+    return 0 <= int(np.busday_count(d, LAST_SESSION.date())) <= 5
+
+
 def price_ratios(m: dict) -> None:
-    mc = m["mcap"]
+    mc = m["mcap"] if m.get("price_ok", True) else NAN
     m["ev"] = cv.enterprise_value(mc, m["d_lease"], m["c"], 0.0, m["nci"], m["pref"]) if isnum(mc) and isnum(m["d_lease"]) and isnum(m["c"]) else NAN
     ev = m["ev"]
     if isnum(ev) and ev <= 0:
@@ -1292,14 +1440,22 @@ def run_gates(m: dict, route: str, sic, y_aaa: float) -> dict:
         stab = g_any(g_cmp(m["margin_cv"], "<=", 0.35),
                      PASS if (isnum(m["roic_tang_min"]) and isnum(m["roic_tang_med"]) and m["roic_tang_min"] >= 0.5 * m["roic_tang_med"]
                               and isnum(m["op_margin_min"]) and m["op_margin_min"] > 0) else FAIL)
-        gm = PASS if m["gp_years"] < max(2, n // 2) else g_cmp(m["gm_sd_pts"], "<=", 5.0)
+        # design exception only where GP is never reported (spec L1.3, counted as no_gp; verification S-US-10);
+        # GP in a single year leaves gm_sd undefined, which is missing and fails closed
+        m["no_gp"] = m["gp_years"] == 0
+        gm = PASS if m["no_gp"] else g_cmp(m["gm_sd_pts"], "<=", 5.0)
         g["L1.3"] = g_all(stab, gm)
         l14 = g_all(g_cmp(m["oe_conversion"], ">=", 0.80), PASS if m["oe_years_pos"] >= n - 1 else FAIL)
+        # spec L1.4: a name failing ONLY because full capex was charged is rescued: the counterfactual charging just
+        # the depreciation floor in every year must pass (verification S-US-4); the acquirer leg is never rescued
+        if l14 == FAIL and "growth_capex_charged" in flags:
+            cf_ = g_all(g_cmp(m.get("oe_conversion_depfloor"), ">=", 0.80),
+                        PASS if m.get("oe_years_pos_depfloor", 0) >= n - 1 else FAIL)
+            if cf_ == PASS:
+                l14 = PASS
+                m["l14_growth_capex_rescue"] = True
         if "acquirer" in flags:
             l14 = g_all(l14, g_cmp(m["fcf_post_acq"], ">", 0))
-        if l14 == FAIL and "growth_capex_charged" in flags:
-            l14 = PASS
-            m["l14_growth_capex_rescue"] = True
         g["L1.4"] = l14
         g["L1.5"] = g_all(g_cmp(m["rev_ps_cagr"], ">=", 0),
                           g_cmp(m["eps_cagr_3yavg"], ">=", 0) if isnum(m["eps_cagr_3yavg"]) else g_cmp(m["eps_growth_sign"], ">=", 0),
@@ -1511,6 +1667,11 @@ def value_range(m: dict, lenses: list, r: float, route: str) -> dict:
     if isnum(m.get("dempster")):
         v["dempster_ps"] = m["dempster"] / sh
     tier = suggested_tier(m, lenses)
+    if route in ("bank", "insurer", "asset"):
+        # verification S-US-6: ROIC_tang rests on an EBIT proxy for these routes; no route-specific tiering exists,
+        # so the most conservative mechanical tier is used and the real tier is assigned in reading
+        tier = "C"
+        v["tier_note"] = "route pass: Tier C mechanically; assigned in reading"
     v["suggested_tier"] = tier
     flags = []
     if 7 <= m["n_years"] <= 9:
@@ -1541,6 +1702,8 @@ def value_range(m: dict, lenses: list, r: float, route: str) -> dict:
     v.update({k + "_ps": val for k, val in methods.items()})
     vals = [x for x in methods.values() if isnum(x) and x > 0]
     v["method_spread"] = (max(vals) / min(vals) - 1) if len(vals) >= 2 else NAN
+    # verification S-US-5: two methods more than 30% apart must be reconciled before the base is used (framework d)
+    v["methods_disagree"] = bool(isnum(v["method_spread"]) and v["method_spread"] > 0.30)
     b = v.get("base_ps")
     v["price_to_base"] = price / b if isnum(b) and b > 0 else NAN
     if isnum(v["price_to_base"]) and (v["price_to_base"] < 0.2 or v["price_to_base"] > 5):
@@ -1695,6 +1858,72 @@ def unusual_year_test(m: dict, route, sic, y_aaa, lens_before: set) -> str:
     return ";".join(lost)
 
 
+DELIST_FORMS = {"25", "25-NSE", "25/A", "25-NSE/A"}
+DEREG_FORMS = {"15-12B", "15-12G", "15-15D", "15-12B/A", "15-12G/A"}
+DEAL_FORMS = {"DEFM14A", "PREM14A", "DEFM14C", "PREM14C", "425", "SC TO-T", "SC TO-T/A", "SC TO-C", "SC 14D9",
+              "SC 14D9/A", "SC 13E3", "SC 13E3/A", "SCHEDULE TO-T", "SCHEDULE TO-T/A", "SCHEDULE 14D9", "SCHEDULE 14D9/A",
+              "SCHEDULE 13E3", "S-4", "S-4/A", "F-4", "F-4/A"}
+
+
+def load_submissions(path):
+    try:
+        with gzip.open(path) as fh:
+            js = json.load(fh)
+        r = js["filings"]["recent"]
+        return list(zip(r["filingDate"], r["form"], r.get("items", [""] * len(r["form"]))))
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def filing_events(rows, bs_date, w_start, run_date=RUN_DATE):
+    """Corporate actions from the submissions index (verification US-2, US-8).
+    Returns (quarantine code or '', reason, flags). Quarantine: a deregistration form (15-12B/G, 15-15D), or an 8-K
+    item 3.01 (delisting notice) or 1.03 (bankruptcy), filed after the balance-sheet date; a Form 25 alone is a flag (the price and the book
+    describe different companies); an 8-K item 1.03 anywhere since the window start (a post-bankruptcy equity:
+    the history belongs to a class that no longer exists, X4 history_predecessor not built). Flags: deal filings
+    in the last 365 days (merger proxy, 425, tender offer, S-4), and 8-K items 2.01 or 8.01 after the balance
+    sheet (an asset sale or a special distribution may lie between the book and the price)."""
+    if rows is None:
+        return "", "", {"submissions_not_loaded"}
+    bs = str(bs_date or "")[:10]
+    ws = str(w_start or "")[:10]
+    yr = (pd.Timestamp(run_date) - pd.Timedelta(days=365)).strftime("%Y-%m-%d")
+    q, why, fl = "", [], set()
+    for d, form, items in rows:
+        it = set(str(items or "").split(","))
+        after = bool(bs) and d > bs
+        if after and (form in DEREG_FORMS or (form.startswith("8-K") and it & {"3.01", "1.03"})):
+            q = q or "corporate_action_after_bs"
+            why.append(f"{form}{' ' + items if items else ''} filed {d} after the balance sheet of {bs}")
+        elif after and form in DELIST_FORMS:
+            # a Form 25 alone may delist one class only (notes, preferred): a flag for reading, not a quarantine
+            fl.add("form25_after_bs")
+        if form.startswith("8-K") and "1.03" in it and ws and d >= ws:
+            q = q or "fresh_start_or_bankruptcy"
+            why.append(f"8-K item 1.03 (bankruptcy) filed {d}")
+        if form in DEAL_FORMS and d >= yr:
+            fl.add("pending_deal_filings")
+        if after and form.startswith("8-K") and it & {"2.01", "8.01"}:
+            fl.add("8k_2.01_or_8.01_after_bs")
+    return q, "; ".join(dict.fromkeys(why)), fl
+
+
+def property_route(route, basis, sic, bs):
+    """verification US-14: SIC 6500-6553 goes to the asset route only when income property (RealEstateInvestment-
+    PropertyNet) is more than half of total assets; a measured smaller share goes to the general lenses (a
+    brokerage or service firm, DOUG); no property tag fails closed (routing_undetermined)."""
+    if route != "asset" or not (isnum(f(sic)) and 6500 <= f(sic) <= 6553):
+        return route, basis
+    re_, ta_ = f(bs.get("re_net")), f(bs.get("ta"))
+    if not isnum(ta_) or ta_ <= 0:
+        return "routing_undetermined", f"SIC {int(f(sic))}: no total assets for the property-share test"
+    if not isnum(re_):
+        return "routing_undetermined", f"SIC {int(f(sic))}: no RealEstateInvestmentPropertyNet for the property-share test (> 50% of TA)"
+    if re_ > 0.5 * ta_:
+        return "asset", f"SIC {int(f(sic))}: income property {re_ / ta_:.0%} of total assets"
+    return "general", f"SIC {int(f(sic))}: income property only {re_ / ta_:.0%} of total assets: general lenses"
+
+
 def reit_route(c, ann):
     """Spec 3.1: SIC 6798 with capex / revenue below 1% is a mortgage REIT (bank), else an equity REIT (asset);
     capex includes the real-estate acquisition and development tags; missing data fail closed (undetermined)."""
@@ -1745,8 +1974,9 @@ def evaluate(ms: dict, routes: dict, sics: dict, y_aaa: float):
     return out
 
 
-def rankings(ms: dict, gres: dict):
-    """Lens survivors and ranks. Returns {lens: DataFrame(cik, rank_metric, rank)} (pass or pending)."""
+def rankings(ms: dict, gres: dict, l4_exclude=frozenset()):
+    """Lens survivors and ranks. Returns {lens: DataFrame(cik, rank_metric, rank)} (pass or pending).
+    L4 ranks only names that section 3 and the data-defect checks leave clear (`l4_exclude` holds the rest)."""
     lens_df = {}
     rows = []
     for cik, res in gres.items():
@@ -1759,7 +1989,10 @@ def rankings(ms: dict, gres: dict):
     surv = pd.DataFrame(rows, columns=["lens", "cik", "result"])
     for lens in LENS_ORDER:
         if lens == "L4":
-            elig = [c for c, res in gres.items() if res.get("L4_eligible", (FAIL,))[0] == PASS]
+            elig = [c for c, res in gres.items() if res.get("L4_eligible", (FAIL,))[0] == PASS and c not in l4_exclude]
+            for c, res in gres.items():
+                if c in l4_exclude:
+                    ms[c].pop("l4_rank", None)
             if not elig:
                 continue
             df = pd.DataFrame({"cik": elig})
@@ -1853,6 +2086,7 @@ def main():
     FX = a.fx_csv or os.path.join(S, "dl", "il_rates", "boi_usd.csv")
     WK = a.work_dir or os.path.join(S, "us", "screen")
     CF = os.path.join(S, "dl", "us_companyfacts")
+    SUB = os.path.join(S, "dl", "us_submissions")
     HD = os.path.join(S, "dl", "us_price_hist")
     for d in (WK, CF, HD, a.out_dir):
         os.makedirs(d, exist_ok=True)
@@ -1978,9 +2212,131 @@ def main():
         if c in latest_rows:
             lat1[c] = latest_from_frames(latest_rows[c], annual[c], extra_inst)
     src1 = ({c: annual[c] for c in lat1}, lat1)
+    for c in lat1:
+        routes[c], route_basis[c] = property_route(routes.get(c), route_basis.get(c), sics.get(c), lat1[c]["bs"])
     t0 = time.time()
     ms1 = measure_all(list(uni_by), src1)
     say(f"stage 1 measured {len(ms1)} CIKs in {time.time() - t0:.0f}s")
+
+    succ = {}
+    SL = os.path.join(S, "us", "us_successor_links.csv")
+    if os.path.exists(SL):
+        for _, rr in read_csv(SL).iterrows():
+            succ[int(rr["cik"])] = (int(rr["predecessor_cik"]), str(rr["predecessor_name"]), str(rr["evidence"]))
+    sub_cache = {}
+
+    def subs(c):
+        if c not in sub_cache:
+            sub_cache[c] = load_submissions(os.path.join(SUB, f"{c}.json.gz"))
+        return sub_cache[c]
+
+    def annual_filed(c):
+        """Latest annual report form and date from the universe (EDGAR submissions)."""
+        u = uni_by[c]
+        best = None
+        for col, form in (("latest_10k_date", "10-K"), ("latest_20f_date", "20-F"), ("latest_40f_date", "40-F")):
+            d = u.get(col)
+            if isinstance(d, str) and d and (best is None or d > best[1]):
+                best = (form, d)
+        return best
+
+    def facts_not_loaded(c, why_default):
+        """verification US-5, US-6: a filer whose recent annual report exists but whose facts the frames panel lacks
+        is a load gap (quarantine), not stale and not factless."""
+        if c in succ:
+            pc, pn, ev = succ[c]
+            return ("quarantined:successor_issuer", f"new holding company of CIK {pc} ({pn}); the history is filed under "
+                    f"the predecessor ({ev}); X4 history_predecessor not built")
+        af = annual_filed(c)
+        if af and af[1] >= (RUN_DATE - pd.Timedelta(days=550)).strftime("%Y-%m-%d"):
+            if af[0] in ("20-F", "40-F"):
+                return ("quarantined:ifrs_not_loaded", f"{why_default}; but a {af[0]} was filed {af[1]}: its ifrs-full or "
+                        "non-USD facts are not loaded from companyfacts [BUILD]")
+            return ("quarantined:annual_facts_not_loaded", f"{why_default}; but a {af[0]} was filed {af[1]}: its annual facts "
+                    "are not in the frames panel and companyfacts was not rebuilt for it")
+        return None
+
+    def section3(c, ms):
+        """Section 3 before any lens: (status, reason) for a name that cannot reach a lens, else None."""
+        if c in pre:
+            return pre[c]
+        if c not in ms:
+            why = "no fundamentals in the frames panel" if c not in annual else "no latest record"
+            if c in nonusd_units:
+                why = f"reports in {nonusd_units[c]}: non-USD facts not loaded (frames are USD only)"
+            return facts_not_loaded(c, why) or ("no_facts", why)
+        m = ms[c]
+        if "error" in m:
+            if m["error"].startswith("no annual rows"):
+                return facts_not_loaded(c, m["error"]) or ("no_facts", m["error"])
+            return ("quarantined:measure_error", m["error"])
+        if m["days_since_fy"] > 550:
+            why = f"X6: latest FY ends {pd.Timestamp(m['latest_fy_end']).date()}, {m['days_since_fy']} days before the run"
+            return facts_not_loaded(c, why + " in the loaded facts") or ("excluded:stale", why)
+        rt = routes[c]
+        if rt == "routing_undetermined":
+            return ("quarantined:routing_undetermined", route_basis.get(c, ""))
+        if m["x4_history"] != PASS:
+            return ("excluded:history_gate", f"X4: fiscal years {m['fy_list']} do not cover FY2020-FY{m['latest_fy']}")
+        if m["x2"] and not m["neg_equity_distributions"] and rt in ("general", "fee_fin"):
+            return ("excluded:neg_equity_debt", f"X2: equity incl. NCI {m['e_nci']:.4g} <= 0 with debt {m['d']:.4g}")
+        if isnum(m["shares_cagr"]) and m["shares_cagr"] > 0.05:
+            return ("excluded:chronic_dilution", f"X3: basic shares CAGR {m['shares_cagr']:.1%} over W" +
+                    (f" (X8 events {m['x8_events']})" if m.get("x8_events") else ""))
+        if m["holdco"] and rt in ("general", "fee_fin"):
+            return ("quarantined:holdco_nav_not_built", f"route holdco ({m['holdco_basis']}); H.1 look-through NAV needs 13D/13G holdings [BUILD]")
+        return None
+
+    def defects_of(c, m, lenses, final):
+        """Data defects that keep a would-be pass (or watchlist name) out until read: each becomes a quarantine."""
+        fl, rt = m["flags"], routes[c]
+        d = []
+        if m["x7_fails"]:
+            d.append(f"identity_fail({m['x7_fails']})")
+        if "x15_mismatch" in fl:
+            d.append(f"x15_mcap_mismatch(ratio {m['x15_ratio']:.2f})" if isnum(m["x15_ratio"]) else "x15_mcap_mismatch")
+        if m["x15"] == MISS:
+            d.append("no_share_count")
+        if not m.get("price_ok", True):
+            d.append(f"price_undated(price_date {m.get('price_date')})")
+        if "ebit_proxy" in fl and (lenses is None or any(l not in ("F", "INS", "ASSET", "L3a") for l in lenses)):
+            d.append("ebit_proxy_pbt_plus_intexp")
+        if m.get("interest_without_debt_fact") and rt in ("general", "fee_fin", "asset"):
+            d.append(f"interest_without_debt_fact(interest {m['int_exp']:.4g}, no debt tag at {m.get('bs_date')})")
+        if m.get("int_exp_missing") and not m["debt_free_or_net_cash"] and rt in ("general", "fee_fin"):
+            d.append("int_exp_missing(debt > 0, no interest tag)")
+        if m.get("history_break"):
+            d.append(f"history_break({m['history_break']})")
+        if "life" in fl and (lenses is None or "INS" in lenses):
+            d.append("life_insurer_ni_op_not_built(INS.2 has no life metric; NI_op keeps derivative and MRB marks)")
+        if final:
+            q, why, efl = filing_events(subs(c), m.get("bs_date"), f"{m['latest_fy'] - 9}-01-01" if m.get("latest_fy") else "")
+            fl |= efl
+            if q:
+                d.append(f"{q}({why})")
+            if m.get("x5_below_floor"):
+                d.append("x5_below_floor")
+        return d
+
+    l4_why = {}
+
+    def l4_block(ms, final):
+        """Names that section 3 or a data defect keeps out of L4: ranked only among clear names (verification S-US-3).
+        Returns {cik: reason}; the reasons are kept for the no_lens text."""
+        out = {}
+        for c, m in ms.items():
+            s3 = section3(c, ms) if "error" not in m else ("error", m["error"])
+            if s3 is not None:
+                out[c] = s3[0]
+                continue
+            d = defects_of(c, m, None, final)
+            if d:
+                out[c] = d[0].split("(")[0]
+            elif final and not isnum(m.get("x5_median_traded_usd")):
+                out[c] = "X5 liquidity unmeasured (stage-1 row)"
+        l4_why.clear()
+        l4_why.update(out)
+        return out
 
     def statuses(ms, gres, lens_df, stage, stage2_set=frozenset()):
         """Exactly one status per universe CIK, with its reason."""
@@ -1990,56 +2346,27 @@ def main():
             for c, rk, res in zip(df["cik"], df["rank"], df["result"]):
                 lens_members.setdefault(c, []).append((lens, int(rk), res))
         for c in uni_by:
-            if c in pre:
-                st[c] = pre[c]
-                continue
-            if c not in ms:
-                why = "no fundamentals in the frames panel" if c not in annual else "no latest record"
-                if c in nonusd_units:
-                    why = f"reports in {nonusd_units[c]}: non-USD facts not loaded (frames are USD only)"
-                st[c] = ("no_facts", why)
+            s3 = section3(c, ms)
+            if s3 is not None:
+                st[c] = s3
                 continue
             m = ms[c]
-            if "error" in m:
-                st[c] = ("no_facts", m["error"]) if m["error"].startswith("no annual rows") else ("quarantined:measure_error", m["error"])
-                continue
             fl = m["flags"]
-            if m["days_since_fy"] > 550:
-                st[c] = ("excluded:stale", f"X6: latest FY ends {pd.Timestamp(m['latest_fy_end']).date()}, {m['days_since_fy']} days before the run")
-                continue
             rt = routes[c]
-            if rt == "routing_undetermined":
-                st[c] = ("quarantined:routing_undetermined", route_basis.get(c, ""))
-                continue
-            if m["x4_history"] != PASS:
-                st[c] = ("excluded:history_gate", f"X4: fiscal years {m['fy_list']} do not cover FY2020-FY{m['latest_fy']}")
-                continue
-            if m["x2"] and not m["neg_equity_distributions"] and rt in ("general", "fee_fin"):
-                st[c] = ("excluded:neg_equity_debt", f"X2: equity incl. NCI {m['e_nci']:.4g} <= 0 with debt {m['d']:.4g}")
-                continue
-            if isnum(m["shares_cagr"]) and m["shares_cagr"] > 0.05:
-                st[c] = ("excluded:chronic_dilution", f"X3: basic shares CAGR {m['shares_cagr']:.1%} over W")
-                continue
-            if m["holdco"] and rt in ("general", "fee_fin"):
-                st[c] = ("quarantined:holdco_nav_not_built", f"route holdco ({m['holdco_basis']}); H.1 look-through NAV needs 13D/13G holdings [BUILD]")
-                continue
             mem = lens_members.get(c, [])
-            # data defects that only stage 2 can clear: a name outside stage 2 carrying one is quarantined
-            defects = []
-            if m["x7_fails"]:
-                defects.append(f"identity_fail({m['x7_fails']})")
-            if "x15_mismatch" in fl:
-                defects.append(f"x15_mcap_mismatch(ratio {m['x15_ratio']:.2f})" if isnum(m["x15_ratio"]) else "x15_mcap_mismatch")
-            if m["x15"] == MISS:
-                defects.append("no_share_count")
+            res = gres.get(c, {})
+            watch = res.get("_L1_quality", (None,))[0] == PASS or res.get("_L6_watch", (None,))[0] == PASS
+            defects = defects_of(c, m, [l[0] for l in mem], stage == 2)
             passes = [x for x in mem if x[2] == PASS]
             pend = [x for x in mem if x[2] == PEND]
-            uses_proxy = "ebit_proxy" in fl and any(l[0] not in ("F", "INS", "ASSET", "L3a") for l in mem)
-            if uses_proxy:
-                defects.append("ebit_proxy_pbt_plus_intexp")
-            if mem and defects:
+            if (mem or watch) and defects:
                 st[c] = (f"quarantined:{defects[0].split('(')[0]}",
-                         f"would reach {','.join(l[0] for l in mem)} but: {'; '.join(defects)}" + ("" if stage == 2 else " (stage 2 not run for this CIK)" if c not in stage2_set else ""))
+                         f"would reach {','.join(l[0] for l in mem) or 'watchlist'} but: {'; '.join(defects)}" + ("" if stage == 2 else " (stage 2 not run for this CIK)" if c not in stage2_set else ""))
+                continue
+            # X5 (verification S-US-7): a pass or a watchlist name with no measured turnover is not analysed
+            if stage == 2 and (passes or watch) and not isnum(m.get("x5_median_traded_usd")):
+                st[c] = ("liquidity_unmeasured", "X5: no 60-session traded value measured (stage-1 row or no price history); would reach "
+                         + (",".join(l[0] for l in passes) or "watchlist"))
                 continue
             if passes:
                 labs = [l[0] for l in passes]
@@ -2052,7 +2379,6 @@ def main():
             if pend:
                 st[c] = ("pending_stage2", "passes every measured gate of " + ",".join(l[0] for l in pend) + "; price-history legs not yet built")
                 continue
-            res = gres.get(c, {})
             if res.get("_L1_quality", (None,))[0] == PASS:
                 st[c] = ("watchlist", f"L1.1-L1.7 pass; L1.8 failed: EV/EBIT_norm {m['ev_ebit_norm']:.1f}" + (f", own_pctile {m.get('own_pctile'):.0f}" if isnum(m.get("own_pctile")) else ""))
                 continue
@@ -2067,7 +2393,13 @@ def main():
             # no lens: the first failing gate of each lens tried, failed vs missing
             parts = []
             for lens, (r_, g) in res.items():
-                if lens.startswith("_") or lens == "L4_eligible":
+                if lens.startswith("_"):
+                    continue
+                if lens == "L4_eligible":
+                    if r_ == PASS and isnum(f(m.get("l4_rank"))):
+                        parts.append(f"L4: rank {int(m['l4_rank'])} outside quota {QUOTA['L4']}")
+                    elif r_ == PASS:
+                        parts.append(f"L4: eligible but not ranked ({l4_why.get(c, 'section-3 status or data defect')})")
                     continue
                 bad = [(k, v) for k, v in g.items() if v in (FAIL, MISS)]
                 if bad:
@@ -2080,7 +2412,7 @@ def main():
         return st, lens_members
 
     gres1 = evaluate(ms1, routes, sics, a.y_aaa)
-    lens1 = rankings(ms1, gres1)
+    lens1 = rankings(ms1, gres1, l4_block(ms1, False))
     st1, mem1 = statuses(ms1, gres1, lens1, 1)
     c1 = pd.Series([v[0].split(":")[0] if not v[0].startswith(("lens", "route")) else "lens_or_route" for v in st1.values()]).value_counts()
     say("stage 1 statuses:", c1.to_dict())
@@ -2158,6 +2490,9 @@ def main():
     for c in ann2:
         if f(sics.get(c)) == 6798 and routes.get(c) in ("routing_undetermined", "bank", "asset"):
             routes[c], route_basis[c] = reit_route(c, ann2[c])
+        if isnum(f(sics.get(c))) and 6500 <= f(sics.get(c)) <= 6553 and routes.get(c) in ("asset", "general", "routing_undetermined") \
+                and uni_by[c]["route"] == "asset":
+            routes[c], route_basis[c] = property_route("asset", route_basis.get(c), sics.get(c), lat2[c]["bs"])
     ms2 = measure_all(list(ann2), (ann2, lat2))
     for c, m in ms2.items():
         if "error" in m:
@@ -2181,11 +2516,11 @@ def main():
         if "error" not in m:
             m["stage"] = 2 if c in ms2 else 1
     gresF = evaluate(msF, routes, sics, a.y_aaa)
-    lensF = rankings(msF, gresF)
+    lensF = rankings(msF, gresF, l4_block(msF, True))
     stF, memF = statuses(msF, gresF, lensF, 2, frozenset(ms2))
-    # X5 below floor overrides a pass (measured only in stage 2)
+    # X5 below floor overrides a pass, a quarantine for the floor, and the other measured statuses (stage 2 only)
     for c, m in ms2.items():
-        if "error" not in m and m.get("x5_below_floor") and stF[c][0].startswith(("lens", "route", "watchlist", "no_lens", "dropped_by_design")):
+        if "error" not in m and m.get("x5_below_floor") and stF[c][0].startswith(("lens", "route", "watchlist", "no_lens", "dropped_by_design", "quarantined:x5_below_floor", "liquidity_unmeasured")):
             stF[c] = ("below_floor", f"X5: median traded value of 60 sessions USD {m['x5_median_traded_usd']:,.0f} < ILS 50,000 = USD {m['x5_floor_usd']:,.0f} at {usd_ils} ({fx_date})")
     # unusual-year robustness on every stage-2 pass
     for c, m in ms2.items():
@@ -2262,6 +2597,7 @@ def write_outputs(a, uni_by, ms, st, lens_df, gres, routes, route_basis, st1, ch
                     "mcap_usd": fmt(m.get("mcap"), 0) if "error" not in m else None,
                     "mcap_basis": m.get("mcap_basis") if "error" not in m else None,
                     "stage_of_row": m.get("stage") if "error" not in m else None,
+                    "x15_ratio_vs_nasdaq": fmt(m.get("x15_ratio"), 3) if "error" not in m else None,
                     "x1_going_concern": "not_checked", "x5_turnover": (fmt(m.get("x5_median_traded_usd"), 0) if isnum(m.get("x5_median_traded_usd")) else "unmeasured")})
     F = pd.DataFrame(fun).sort_values(["status", "cik"])
     counts = F["status"].map(lambda s_: s_ if not s_.startswith(("lens:", "route:")) else s_.split(":")[0] + ":*").value_counts()
@@ -2328,7 +2664,8 @@ def write_outputs(a, uni_by, ms, st, lens_df, gres, routes, route_basis, st1, ch
             "price_to_base": fmt(v.get("price_to_base"), 3), "price_to_buy": fmt(v.get("price_to_buy"), 3),
             "method_spread": fmt(v.get("method_spread"), 3), "g1_used": fmt(v.get("g1"), 4), "roiic_used": fmt(v.get("roiic"), 4),
             "implied_growth": fmt(v.get("implied_growth"), 4), "dcf_terminal_share": fmt(v.get("dcf_terminal_share"), 3),
-            "flags": ";".join(sorted(fl | ({"value_outlier"} if v.get("value_outlier") else set()))), "unusual_year_dependence": m.get("unusual_year_dependence", ""),
+            "flags": ";".join(sorted(fl | ({"value_outlier"} if v.get("value_outlier") else set()) | ({"methods_disagree"} if v.get("methods_disagree") else set()))),
+            "unusual_year_dependence": m.get("unusual_year_dependence", ""), "debt_basis": m.get("d_basis"), "ffo_basis": m.get("ffo_basis") if routes[c] == "asset" else "",
             "x7_fails_latest_fy": m.get("x7_fails", ""), "x8_events": m.get("x8_events", ""),
             "ebit_basis_latest": m["_series"]["ebit_basis"][-1], "already_studied": studied.get(c, ""),
             "x1_going_concern": "not_checked", "status_reason": st[c][1]})
@@ -2388,7 +2725,7 @@ def write_outputs(a, uni_by, ms, st, lens_df, gres, routes, route_basis, st1, ch
                    "price": row["price"], "price_date": row["price_date"], "mcap_usd_m": row["mcap_usd_m"],
                    "ev_ebit_norm": row["ev_ebit_norm"], "roic_tang_med": row["roic_tang_med"], "ptbv": row["ptbv"],
                    "suggested_tier": row["suggested_tier"], "base_value_ps": row["base_value_ps"], "price_to_base": row["price_to_base"],
-                   "screen_buy_price": row["screen_buy_price"], "flags": row["flags"], "check_first": checks})
+                   "method_spread": row["method_spread"], "screen_buy_price": row["screen_buy_price"], "flags": row["flags"], "check_first": checks})
     RLd = pd.DataFrame(RL)
     with open(os.path.join(out, "us_reading_list.csv"), "w") as fh:
         fh.write(f"# us_reading_list.csv: 24 names to read first (each lens with survivors represented, no name twice, studied names left out) plus a reserve of 12; {stamp}; rows={len(RLd)}\n")
@@ -2447,7 +2784,10 @@ def write_outputs(a, uni_by, ms, st, lens_df, gres, routes, route_basis, st1, ch
             "price_to_base": dist, "lens_survivors": {k: int(len(pool.get(k, []))) for k in LENS_ORDER},
             "n_candidates": int(len(C)), "n_reading": int(len(RLd)), "stage2_n": len(stage2), "stage2_rebuilt": len(ms2),
             "stage2_cf_missing": len(cf_missing), "stage_changes": int(len(CH)), "run_meta": run_meta,
-            "flag_counts_survivors": flag_counts(C)}
+            "flag_counts_survivors": flag_counts(C),
+            "design_exceptions": {"L1.3_no_gp_skipped": int(sum(1 for c_, m_ in ms.items() if "error" not in m_ and m_.get("no_gp")
+                                                                and not st[c_][0].startswith(("excluded", "no_facts", "quarantined")))),
+                                  "L1.4_growth_capex_rescue": int(sum(1 for m_ in ms.values() if m_.get("l14_growth_capex_rescue")))}}
     with open(os.path.join(out, "us_screen_summary.json"), "w") as fh:
         json.dump(summ, fh, indent=1, default=str)
     say("lens survivors (final):", summ["lens_survivors"])
@@ -2471,7 +2811,24 @@ def reading_checks(m, row, route):
     """What a reader must check first, from the row's own flags and data gaps."""
     ch = ["X1: read the auditor's report and every filing since the period end for going-concern doubt (not screened)"]
     fl = m["flags"]
-    if "value_outlier" in str(row.get("flags")):
+    rf = str(row.get("flags"))
+    if "methods_disagree" in rf:
+        ch.append(f"valuation methods differ by {float(row['method_spread']):.0%} (> 30%): reconcile EPV and DCF before using the base")
+    if "pending_deal_filings" in fl:
+        ch.append("merger, tender or S-4 filings in the last year: the price may follow a deal, not the business")
+    if "8k_2.01_or_8.01_after_bs" in fl:
+        ch.append("8-K item 2.01 or 8.01 after the balance sheet: asset sale or special distribution between the book and the price?")
+    if "as_converted_shares" in fl or "temp_equity_debt_like" in fl:
+        ch.append("convertible or redeemable securities: rebuild the share count and the equity bridge from the filing")
+    if "fin_subsidiary_cash_not_credited" in fl:
+        ch.append("equity under 10% of assets: financial subsidiary consolidated; value the parent's own cash and debt")
+    if "debt_fallback_lower_bound" in fl:
+        ch.append("debt taken from a fallback tag (a lower bound): rebuild total debt from the debt note")
+    if "bs_older_than_9_months" in fl:
+        ch.append("balance sheet older than nine months: read the latest interim (6-K) before any ratio")
+    if route in ("bank", "insurer", "asset"):
+        ch.append("route pass: the tier (and so the margin) is assigned in reading; the screen uses Tier C")
+    if "value_outlier" in rf:
         ch.append("price-to-base below 0.2 or above 5: check shares, the price and the latest filing before anything else")
     if "ev_negative" in fl:
         ch.append("EV <= 0 (cash above market value): is the cash real, unencumbered and outside a burn?")
@@ -2509,7 +2866,7 @@ def reading_checks(m, row, route):
         ch.append("REIT: FFO proxy is NI + D&A - gains; check AFFO, lease maturities and debt maturities")
     if m.get("stage") == 1:
         ch.append("stage-1 (frames) row: companyfacts not rebuilt for this name")
-    return " | ".join(ch[:7])
+    return " | ".join(ch[:9])
 
 
 if __name__ == "__main__":

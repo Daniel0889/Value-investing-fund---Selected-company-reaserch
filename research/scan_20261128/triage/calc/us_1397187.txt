@@ -1,0 +1,107 @@
+Triage calculation: lululemon athletica inc. (LULU), CIK 1397187. Price 108.01 USD on 2026-11-27 (Nasdaq last sale, batch file).
+Hurdle r = 10.00% (US 10y 4.94% on 27.11.2026 + 3 pts, floor 10%). Run date 28.11.2026.
+Sources: SEC XBRL companyfacts (10-K/10-Q facts), 10-K FY2025 text (fortune.com Quartr copy), Q2 FY2026 press release 03.09.2026, Nasdaq price history.
+
+RECORD, 10 fiscal years (USD m; fiscal years end late Jan / early Feb; FY label = calendar year the fiscal year mostly covers)
+FY end | Rev | GP | EBIT | Pretax | NI | OCF | CapEx | D&A | SBC | Restr+Imp | DilSh m | Cash | Debt | OpLease | Equity | GW+Int
+2017-01-29 | 2,344.4 | 1,199.6 | 421.2 | 422.7 | 303.4 | 386.4 | 149.5 | 87.7 | 16.8 | 0.0 | 137.3 | 734.8 | n/a | n/a | 1,360.0 | 24.6
+2018-01-28 | 2,649.2 | 1,398.8 | 456.0 | 460.0 | 258.7 | 489.3 | 157.9 | 108.2 | 17.6 | 50.1 | 136.2 | 990.5 | n/a | n/a | 1,597.0 | 24.7
+2019-02-03 | 3,288.3 | 1,816.3 | 705.8 | 715.2 | 483.8 | 742.8 | 225.8 | 122.5 | 28.6 | 0.0 | 134.0 | 881.3 | n/a | 0.0 | 1,446.0 | 24.2
+2020-02-02 | 3,979.3 | 2,223.4 | 889.1 | 897.4 | 645.6 | 669.3 | 283.0 | 161.9 | 45.6 | 0.0 | 131.0 | 1,093.5 | 0.0 | 740.0 | 1,952.2 | 24.4
+2021-01-31 | 4,401.9 | 2,464.0 | 820.0 | 819.4 | 588.9 | 803.3 | 229.2 | 185.5 | 50.8 | 0.0 | 130.9 | 1,150.5 | 0.0 | 798.7 | 2,558.6 | 467.0
+2022-01-30 | 6,256.6 | 3,608.6 | 1,333.4 | 1,333.9 | 975.3 | 1,389.1 | 394.5 | 224.2 | 69.1 | 0.0 | 130.3 | 1,259.9 | 0.0 | 881.1 | 2,740.0 | 458.2
+2023-01-29 | 8,110.5 | 4,492.3 | 1,328.4 | 1,332.6 | 854.8 | 966.5 | 638.7 | 291.8 | 78.1 | 770.4 | 128.0 | 1,154.9 | 0.0 | 1,070.3 | 3,148.8 | 46.1
+2024-01-28 | 9,619.3 | 5,609.4 | 2,132.7 | 2,175.7 | 1,550.2 | 2,296.2 | 651.9 | 379.4 | 93.6 | 74.5 | 127.1 | 2,244.0 | 0.0 | 1,403.3 | 4,232.1 | 24.1
+2025-02-02 | 10,588.1 | 6,270.8 | 2,505.7 | 2,576.1 | 1,814.6 | 2,272.7 | 689.2 | 446.5 | 90.0 | 0.0 | 123.9 | 1,984.3 | 0.0 | 1,575.8 | 4,324.0 | 171.2
+2026-02-01 | 11,102.6 | 6,284.1 | 2,210.6 | 2,239.0 | 1,579.2 | 1,602.5 | 680.8 | 496.2 | 62.2 | 0.0 | 119.1 | 1,807.2 | 0.0 | 1,798.4 | 4,961.8 | 191.2
+Note: FY ending 2023-01-29 includes the Mirror impairment and restructuring; restructuring and impairment tags overlap (impairment is part of the restructuring line), so the column may double count that year and is used for display only.
+Debt tags present in the record: LineOfCredit, OtherBorrowings, ShortTermBorrowings (all zero at every date read).
+
+ACCOUNTING CHECKS
+  2017-01-29: GP-(Rev-COGS) = 0.0; Assets-Liab-Equity = 0.0; Pretax-Tax-NI = 0.0
+  2018-01-28: GP-(Rev-COGS) = 0.0; Assets-Liab-Equity = 0.0; Pretax-Tax-NI = 0.0
+  2019-02-03: GP-(Rev-COGS) = 0.0; Assets-Liab-Equity = 0.0; Pretax-Tax-NI = 0.0
+  2020-02-02: GP-(Rev-COGS) = 0.0; Assets-Liab-Equity = 0.0; Pretax-Tax-NI = 0.0
+  2021-01-31: GP-(Rev-COGS) = 0.0; Assets-Liab-Equity = 0.0; Pretax-Tax-NI = 0.0
+  2022-01-30: GP-(Rev-COGS) = 0.0; Assets-Liab-Equity = 0.0; Pretax-Tax-NI = 0.0
+  2023-01-29: GP-(Rev-COGS) = 0.0; Assets-Liab-Equity = 0.0; Pretax-Tax-NI = 0.0
+  2024-01-28: GP-(Rev-COGS) = 0.0; Assets-Liab-Equity = 0.0; Pretax-Tax-NI = 0.0
+  2025-02-02: GP-(Rev-COGS) = 0.0; Assets-Liab-Equity = 0.0; Pretax-Tax-NI = 0.0
+  2026-02-01: GP-(Rev-COGS) = 0.0; Assets-Liab-Equity = 0.0; Pretax-Tax-NI = 0.0
+
+TTM to 2026-08-02 (FY + YTD - prior YTD):
+  rev        11,094.0   [RevenueFromContractWithCustomerExcludingAssessedTax 10-K filed 2026-03-17 (2025-02-03..2026-02-01) + YTD RevenueFromContractWithCustomerExcludingAssessedTax 10-Q filed 2026-09-03 (2026-02-02..2026-08-02) - prior YTD 10-Q filed 2026-09-03]
+  gp          6,224.5   [GrossProfit 10-K filed 2026-03-17 (2025-02-03..2026-02-01) + YTD GrossProfit 10-Q filed 2026-09-03 (2026-02-02..2026-08-02) - prior YTD 10-Q filed 2026-09-03]
+  ebit        1,978.8   [OperatingIncomeLoss 10-K filed 2026-03-17 (2025-02-03..2026-02-01) + YTD OperatingIncomeLoss 10-Q filed 2026-09-03 (2026-02-02..2026-08-02) - prior YTD 10-Q filed 2026-09-03]
+  pretax      2,008.4   [IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest 10-K filed 2026-03-17 (2025-02-03..2026-02-01) + YTD IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest 10-Q filed 2026-09-03 (2026-02-02..2026-08-02) - prior YTD 10-Q filed 2026-09-03]
+  ni          1,418.0   [NetIncomeLoss 10-K filed 2026-03-17 (2025-02-03..2026-02-01) + YTD NetIncomeLoss 10-Q filed 2026-09-03 (2026-02-02..2026-08-02) - prior YTD 10-Q filed 2026-09-03]
+  ocf         1,982.0   [NetCashProvidedByUsedInOperatingActivities 10-K filed 2026-03-17 (2025-02-03..2026-02-01) + YTD NetCashProvidedByUsedInOperatingActivities 10-Q filed 2026-09-03 (2026-02-02..2026-08-02) - prior YTD 10-Q filed 2026-09-03]
+  capex         627.7   [PaymentsToAcquirePropertyPlantAndEquipment 10-K filed 2026-03-17 (2025-02-03..2026-02-01) + YTD PaymentsToAcquirePropertyPlantAndEquipment 10-Q filed 2026-09-03 (2026-02-02..2026-08-02) - prior YTD 10-Q filed 2026-09-03]
+  da            539.7   [DepreciationDepletionAndAmortization 10-K filed 2026-03-17 (2025-02-03..2026-02-01) + YTD DepreciationDepletionAndAmortization 10-Q filed 2026-09-03 (2026-02-02..2026-08-02) - prior YTD 10-Q filed 2026-09-03]
+  sbc            91.2   [ShareBasedCompensation 10-K filed 2026-03-17 (2025-02-03..2026-02-01) + YTD ShareBasedCompensation 10-Q filed 2026-09-03 (2026-02-02..2026-08-02) - prior YTD 10-Q filed 2026-09-03]
+  buyback     1,157.8   [PaymentsForRepurchaseOfCommonStock 10-K filed 2026-03-17 (2025-02-03..2026-02-01) + YTD PaymentsForRepurchaseOfCommonStock 10-Q filed 2026-09-03 (2026-02-02..2026-08-02) - prior YTD 10-Q filed 2026-09-03]
+  dil_sh        113.0   [WeightedAverageNumberOfDilutedSharesOutstanding 10-K filed 2026-03-17 (2025-02-03..2026-02-01) + YTD WeightedAverageNumberOfDilutedSharesOutstanding 10-Q filed 2026-09-03 (2026-02-02..2026-08-02) - prior YTD 10-Q filed 2026-09-03]
+Balance sheet 2026-08-02:
+  cash            1,389.7   [CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents 10-Q filed 2026-09-03 @2026-08-02]
+  sti                 n/a   [None]
+  ca              3,945.6   [AssetsCurrent 10-Q filed 2026-09-03 @2026-08-02]
+  cl              1,801.7   [LiabilitiesCurrent 10-Q filed 2026-09-03 @2026-08-02]
+  tl              3,693.4   [Liabilities 10-Q filed 2026-09-03 @2026-08-02]
+  equity          4,791.2   [StockholdersEquity 10-Q filed 2026-09-03 @2026-08-02]
+  goodwill          185.8   [Goodwill 10-Q filed 2026-09-03 @2026-08-02]
+  intang              2.5   [FiniteLivedIntangibleAssetsNet 10-Q filed 2026-09-03 @2026-08-02]
+  netppe          2,046.4   [PropertyPlantAndEquipmentNet 10-Q filed 2026-09-03 @2026-08-02]
+  op_lease_cur      366.6   [OperatingLeaseLiabilityCurrent 10-Q filed 2026-09-03 @2026-08-02]
+  op_lease_nc     1,774.5   [OperatingLeaseLiabilityNoncurrent 10-Q filed 2026-09-03 @2026-08-02]
+  inventory       1,711.5   [InventoryNet 10-Q filed 2026-09-03 @2026-08-02]
+  recv              171.2   [ReceivablesNetCurrent 10-Q filed 2026-09-03 @2026-08-02]
+  debt total 0.0  detail [('long_term_debt_total', None, 'no tag present'), ('notes', None, 'no tag present'), ('short_term', 0, 'ShortTermBorrowings 10-Q filed 2026-09-03 @2026-08-02')]
+  operating lease liabilities 2,141.1 (no finance-lease tag present)
+Shares: cover common 105,594,064 [dei:EntityCommonStockSharesOutstanding 10-Q filed 2026-09-03 @2026-08-28] + exchangeable 5,115,961 [10-K cover 11.03.2026] = 110,710,025
+  check: Q2 FY2026 diluted weighted 112.919m [Q2PR]; Q2 buyback 2.7m shares [Q2PR]; gap consistent with buybacks after the quarter's average.
+Market cap 11,957.8; EV incl. leases 12,709.2; EV excl. leases 10,568.1
+
+OWNER EARNINGS (d1: SBC is a cost; MaintCapEx = max(CapEx - GrowthCapEx, Dep)) and RETURNS
+  2017-01-29: MaintCapEx 149.5  OE(cash) 220.1  OE/NI 0.73  TangCap 609.4  EBIT/TangCap 69.1%  EPS 2.21  OpMargin 18.0%
+  2018-01-28: MaintCapEx 108.0  OE(cash) 363.7  OE/NI 1.41  TangCap 626.8  EBIT/TangCap 72.7%  EPS 1.90  OpMargin 17.2%
+  2019-02-03: MaintCapEx 122.4  OE(cash) 591.8  OE/NI 1.22  TangCap 614.7  EBIT/TangCap 114.8%  EPS 3.61  OpMargin 21.5%
+  2020-02-02: MaintCapEx 162.0  OE(cash) 461.7  OE/NI 0.72  TangCap 894.2  EBIT/TangCap 99.4%  EPS 4.93  OpMargin 22.3%
+  2021-01-31: MaintCapEx 180.1  OE(cash) 572.4  OE/NI 0.97  TangCap 1,002.5  EBIT/TangCap 81.8%  EPS 4.50  OpMargin 18.6%
+  2022-01-30: MaintCapEx 215.3  OE(cash) 1,104.7  OE/NI 1.13  TangCap 1,066.4  EBIT/TangCap 125.0%  EPS 7.49  OpMargin 21.3%
+  2023-01-29: MaintCapEx 336.3  OE(cash) 552.1  OE/NI 0.65  TangCap 1,990.0  EBIT/TangCap 66.8%  EPS 6.68  OpMargin 16.4%
+  2024-01-28: MaintCapEx 409.3  OE(cash) 1,793.3  OE/NI 1.16  TangCap 1,980.4  EBIT/TangCap 107.7%  EPS 12.20  OpMargin 22.2%
+  2025-02-02: MaintCapEx 533.6  OE(cash) 1,649.1  OE/NI 0.91  TangCap 2,212.1  EBIT/TangCap 113.3%  EPS 14.64  OpMargin 23.7%
+  2026-02-01: MaintCapEx 596.8  OE(cash) 943.5  OE/NI 0.60  TangCap 2,900.4  EBIT/TangCap 76.2%  EPS 13.26  OpMargin 19.9%
+  pre-tax return on tangible capital: median 90.6%, min 66.8%
+  cash conversion OE/NI: median 0.94
+  per-share EPS growth, 3-year averages at both ends (7 years apart): 2.57 -> 13.37 = 26.5% a year
+  diluted shares 137.3m -> 119.1m over 9 years (-1.6% a year)
+  buybacks over the 10 years: 5,595.5; TTM 1,157.8
+  FY2026-02-01 effective tax rate 29.5%; valuation uses 30% per the outlook
+  5-year incremental pre-tax-to-after-tax ROIIC (2021-01-31->2026-02-01): 51.3%; reinvestment rate 27.9%; product 14.3%
+
+CYCLE POSITION
+  operating margin: 10-year median 20.6%, max 23.7% (2025-02-02), latest FY 19.9%, TTM 17.8%, TTM excl. tariff refund 16.6%
+  FY2026 outlook (derived): EPS ex refund 8.75 x 112.9m / (1-30%) - TTM other income 29.7 = EBIT 1,381.0 on revenue 10,425.0 = margin 13.2%
+  verdict on the latest year: below the 10-year median and falling; not a peak. Whether it is a trough is the open question.
+
+VALUE (d2-d8)
+  d2 on reported EBIT (no add-back relied on): cyclical=False; m_norm 20.6%; EBIT_norm 2,286.6 (TTM revenue 11,094.0)
+  sensitivity, with restructuring/impairment added back: m_norm 21.4%, EBIT_norm 2,369.6 (not used)
+  TTM depreciation 532.3, amortisation 7.4, MaintCapEx 627.7; excess cash 0.0 (cash 1,389.7 less two months of operating costs 1,519.2)
+  EPV  low: FY2026 outlook EBIT (derived): EBIT 1,381.0 -> OE_unlev 876.5 -> EPV ops 8,764.6 -> equity/share 59.83
+  EPV  TTM EBIT excl. tariff refund: EBIT 1,844.3 -> OE_unlev 1,200.7 -> EPV ops 12,007.3 -> equity/share 89.12
+  EPV  base: d2 EBIT_norm (median margin x TTM revenue): EBIT 2,286.6 -> OE_unlev 1,510.3 -> EPV ops 15,103.4 -> equity/share 117.08
+  DCF  g1 = min(EPS record 26.5%, reinvestment x ROIIC 14.3%, 10%) = 10.0%; ROIIC 51.3%; terminal share 57% -> 226.91/share
+  DCF at zero growth (check, equals EPV): 117.08/share
+  tangible book 4,602.8 = 41.58/share; NCAV 252.2 = 2.28/share (not an asset case)
+  RANGE per share: low 59.83 | base 117.08 | high 226.91
+  d5 method gap: DCF/EPV(base) - 1 = 94%. Base = EPV: revenue is guided down 5-7% for FY2026 and Americas comparable sales fell 12% in Q2, so the growth the DCF assumes is not on the record today.
+  d5: EV/EBIT_norm 5.6x; EV/EBIT on the FY2026 outlook 9.2x; EV excl. leases / outlook EBIT 7.7x
+  tier D on underlying A (record: 10 years, ROTC median 91%, no debt): required margin 35%; highest price that leaves it 76.10
+  if the read downgrades to D on B: margin 45%, line 64.40
+  price / base 0.92; price / low 1.81; price / high 0.48
+  d8 implied ten-year OE growth at today's EV: -2.6% on base OE; 6.5% on the FY2026-outlook OE
+  sensitivity (DCF on base OE, r 9/10/11%, g1 0/2/4%): r=9% g=0%: 132, r=9% g=2%: 151, r=9% g=4%: 173, r=10% g=0%: 117, r=10% g=2%: 133, r=10% g=4%: 152, r=11% g=0%: 105, r=11% g=2%: 118, r=11% g=4%: 134; min 105
+
+PRICE PATH [PX]: last close in file 2026-11-25 107.44; 52-week high close 215.88; 3-year high close 511.29; price/52w high 0.50; price/3y high 0.21
