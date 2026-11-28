@@ -1,0 +1,13 @@
+quarter              net flow   annualised % of opening   roll-forward check
+Q1 FY26 (Dec 2025)      -257.0     -24.2%                       0
+Q2 FY26 (Mar 2026)      -178.3     -17.4%                       0
+Q3 FY26 (Jun 2026)      -101.4     -10.3%                       0
+nine months net flow -536.7m; annualised on opening AUM -16.9%
+AUM 30.06.2026 -> 27.11.2026: -14.4%
+case                         value   Tier B line   price below line?
+DCF low (g -16.9%, gT 0)       7.35     4.78        False
+DCF base (g -4.2%)            11.28     7.33        False
+DCF on TTM OE (g -4.2%)       12.21     7.94        False
+EPV run-rate (flat AUM)       13.62     8.85        False
+EPV TTM revenue (high)        14.85     9.65        False
+value needed for the price to sit on the Tier B line: 15.22

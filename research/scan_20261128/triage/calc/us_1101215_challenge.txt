@@ -1,0 +1,7 @@
+BFH CIK 1101215 price 94.15 (2026-11-27); cover shares 37.961m at 2026-10-21; mcap 3574m
+30.09.2026: equity 3437m, goodwill+intangibles 694m, preferred carrying 202m (liquidation 210m)
+P/B on total equity 1.04 (the screen's 1.04)
+Tangible common equity 2541m = 66.94/share; P/TBV 1.41
+On liquidation preference: TCE 2533m; P/TBV 1.41
+F.4 ptbv <= 1.2 -> price at most 80.32; passes: False
+Tier B margin 45%; on first reader base 108.00 line = 59.40; price/base 0.87

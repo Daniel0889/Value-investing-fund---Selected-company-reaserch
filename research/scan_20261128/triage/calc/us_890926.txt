@@ -1,0 +1,110 @@
+RADIAN GROUP INC (RDN) CIK 890926 | price 37.12 USD on 2026-11-27 (Nasdaq last sale, batch file)
+Hurdle r = 10.00% (US 10y Treasury par 4.94% on 2026-11-27). USD millions unless stated.
+
+Shares: dei:EntityCommonStockSharesOutstanding 126,437,454 as of 2026-11-04; market cap   4693.4m
+  diluted weighted average FY2016 229,258,000 -> FY2025 140,811,000 (-38.6%)
+Debt tags (latest instant):
+  LongTermDebt:    621.3 at 2026-09-30
+  SeniorNotes:   1067.9 at 2025-12-31
+  ShortTermBorrowings:    548.4 at 2026-09-30
+  SecuredDebtRepurchaseAgreements:      0.0 at 2026-06-30
+  AdvancesFromFederalHomeLoanBanks:    153.6 at 2022-09-30
+  OtherBorrowings:     41.2 at 2025-12-31
+  debt counted at 30.09.2026 = LongTermDebt + ShortTermBorrowings =   1169.7m (repo agreements counted      0.0); operating leases     34.4
+  NCI: absent; preferred: absent
+
+TEN-YEAR RECORD (as last reported; FY2023-25 restated to continuing operations; TTM mixes in Inigo from 02.02.2026)
+                 2016     2017     2018     2019     2020     2021     2022     2023     2024     2025      TTM
+         rev   1238.5   1221.6   1273.0   1527.0   1438.6   1329.9   1190.7   1177.3   1206.3   1197.1   1965.9
+         npe    921.8    932.8   1014.0   1145.3   1115.3   1037.2    981.1    909.4    939.2    941.9   1691.7
+         nii    113.5    127.2    152.5    171.8    154.0    147.9    195.7    252.1    264.8    248.8    284.3
+      inv_gl     31.0      3.2    -41.1     44.1     44.1     17.1    -65.1      0.1     -8.5     -5.1    -20.1
+        loss     n/a    135.2    104.6    132.0    485.1     20.9   -338.2    -42.1     -2.2     66.8    501.4
+        opex    244.9    267.3    280.8    306.1    280.7    323.7    381.1    244.8    247.6    245.8    375.8
+         int     81.1     62.8     61.5     56.3     71.2     84.3     84.5     86.2     88.0     68.3     81.5
+         pbt    483.7    346.7    684.2    849.0    479.4    764.8    952.8    863.9    845.6    791.2    753.7
+         tax    175.4    225.6     78.2    176.7     85.8    164.2    209.8    188.0    185.3    173.0    175.0
+     ni_cont    308.3    121.1    606.0    672.3    393.6    600.7    742.9    675.9    660.3    618.2    578.7
+     ni_disc     n/a     n/a     n/a     n/a     n/a     n/a     n/a    -72.7    -55.9    -35.5    -20.2
+          ni    308.3    121.1    606.0    672.3    393.6    600.7    742.9    603.1    604.4    582.6    558.5
+         ocf    381.7    360.6    677.8    694.4    658.4    557.1    388.3    529.4   -663.6    119.9   1415.1
+         sbc     16.3     13.5     17.6     21.4     19.2     28.4     38.1     41.1     38.5     44.7     n/a
+       capex     n/a     n/a     n/a     n/a     n/a     12.6     17.7      8.5      1.6      4.2      3.0
+     buyback    100.2      0.0     50.1    300.2    226.3    399.1    400.2    133.3    225.1    431.9    255.8
+         div      2.1      2.2      2.1      2.1     97.5    103.3    135.4    145.9    152.0    145.6    141.6
+  dil sh (m)    229.3    220.4    218.6    210.3    196.6    190.3    170.7    160.1    154.2    140.8
+  loss ratio      n/a    14.5%    10.3%    11.5%    43.5%     2.0%   -34.5%    -4.6%    -0.2%     7.1%    29.6%
+  FY2016 losses not tagged under PolicyholderBenefitsAndClaimsIncurredNet: 9 years of loss ratio
+      equity   2872.3   3000.0   3488.7   4048.7   4284.4   4258.8   3919.3   4397.8   4623.9   4781.5   4649.8
+       ni_op    283.8    118.6    638.5    637.5    358.8    587.2    794.4    675.8    667.0    622.2    594.6
+  ni_op = income from continuing operations - investment gains x (1 - 21%) (INS.1)
+  operating ROE: 2016:  10.6% 2017:   4.0% 2018:  19.7% 2019:  16.9% 2020:   8.6% 2021:  13.7% 2022:  19.4% 2023:  16.2% 2024:  14.8% 2025:  13.2%
+  median   14.3% ; min    4.0%
+  operating EPS: 2016:1.24 2017:0.54 2018:2.92 2019:3.03 2020:1.82 2021:3.09 2022:4.65 2023:4.22 2024:4.33 2025:4.42
+  per-share operating EPS growth, 3-y averages (7 years):   15.6%
+  OCF / NI: 2016:1.24 2017:2.98 2018:1.12 2019:1.03 2020:1.67 2021:0.93 2022:0.52 2023:0.88 2024:-1.10 2025:0.21
+  buybacks + dividends FY2016-25   3054.5m vs NI   5235.1m
+  identity Assets = Liabilities + Equity: breaks > 1m on no date
+
+SEGMENTS (Q3 2026 supplement, Exhibit E and J; USD m)
+  Mortgage:        Q3-26        Q2-26        Q1-26        Q4-25        Q3-25
+                             Net premiums earned    236.8    236.3    238.2    237.2    237.1
+                       Net investment income (1)     55.8     55.6     53.3     50.1     52.0
+                                    Other income      1.3      1.3      1.7      1.8      1.4
+                            Provision for losses     32.0     29.4     24.3     21.6     17.9
+    Amortization of deferred policy acquisition       7.0      6.9      6.9      4.3      7.2
+                        Other operating expenses     47.6     48.3     40.7     40.8     39.2
+                                Interest expense      1.0      0.8      0.5      0.5      1.1
+                Adjusted pretax operating income    206.3    207.8    220.8    222.0    225.1
+  Specialty since 02.02.2026:        Q3-26        Q2-26        Q1-26
+                             Net premiums earned    311.5    267.4    164.4
+                           Net investment income     27.8     24.9     16.9
+                            Provision for losses    148.3    169.2     86.3
+                Adjusted pretax operating income     86.5     28.6     40.1
+  Corporate:        Q3-26        Q2-26        Q1-26        Q4-25        Q3-25
+                           Net investment income      3.4      3.9      9.2     12.8     11.4
+                        Other operating expenses     15.8     16.7     10.7     14.8     14.4
+                            Interest expense (1)     26.6     27.8     27.6     16.4     16.1
+         Adjusted pretax operating income (loss)    -39.1    -40.6    -29.1    -18.4    -19.1
+  Inigo incl. pre-acquisition (Exhibit J): Q1-26 (full)        Q4-25        Q3-25        Q2-25        Q1-25
+                             Net premiums earned    259.5    305.0    322.7    244.3    238.9
+                           Net investment income     25.0     24.5     22.4     21.0     19.6
+                            Provision for losses    141.5    176.0    110.5     82.8    182.5
+                Adjusted pretax operating income     53.6     49.2    136.0    103.5      1.3
+  Mortgage current-period loss ratio (%): [24.6, 20.9, 25.1, 24.0, 22.3] ; prior-period development (%): [-11.1, -8.5, -14.9, -14.9, -14.8]
+  Specialty combined ratio Q3, Q2, Q1-26 (%): [80.4, 97.7, 85.3]
+
+NORMAL EARNING POWER
+  Mortgage TTM: NPE    948.5, NII ex intercompany    184.9, other      6.0, expenses    205.2 (expense ratio 21.6%), losses    107.3 (11.3%), adjusted pre-tax ex intercompany    826.9
+  Mortgage loss ratio FY2017-25: mean 5.5%, median 7.1% (includes the COVID provision of 2020 and the releases of 2022-24); current-period (new defaults) ratio, last 4 quarters 23.6%
+  FY2009-13 loss ratio (IncurredClaimsPropertyCasualtyAndLiability / PremiumsEarnedNet): 2009:162% 2010:211% 2011:171% 2012:137% 2013:73%
+  through-cycle mean loss ratio over the 14 years with data (FY2009-13, FY2017-25): 57.3%
+  Specialty (Inigo) quarterly adjusted pre-tax, 7 quarters Q1-25..Q3-26: 49.2 136.0 103.5 1.3 86.5 28.6 53.6
+    7-quarter annualised    262.1 ; calendar 2025 (pre-acquisition, LA wildfire Q1)    290.0 ; Q3-26 NII annualised    111.1
+  Corporate run-rate (Q3-26 x 4, intercompany interest removed):   -116.2
+   low: Mortgage loss ratio 57.3% -> Mortgage pre-tax    390.3; Specialty    111.1; corporate   -116.2; total pre-tax    385.2; NI_norm    304.3
+  base: Mortgage loss ratio 23.6% -> Mortgage pre-tax    709.9; Specialty    262.1; corporate   -116.2; total pre-tax    855.8; NI_norm    676.1
+  high: Mortgage loss ratio 11.3% -> Mortgage pre-tax    826.9; Specialty    290.0; corporate   -116.2; total pre-tax   1000.7; NI_norm    790.6
+
+VALUE
+  equity 30.09.2026   4649.8; intangibles incl. goodwill    410.6; tangible book   4239.1
+  shares at 30.09.2026 (supplement) 129,945,000; book/share 35.78 (release: 35.78); tangible book/share 32.62
+  price / tangible book = 1.14 ; price / book = 1.04
+   low: EPV equity   3043.4 = 24.07/share (cover shares) ; normal ROE on tangible book 7.2%
+  base: EPV equity   6761.0 = 53.47/share (cover shares) ; normal ROE on tangible book 15.9%
+  high: EPV equity   7905.8 = 62.53/share (cover shares) ; normal ROE on tangible book 18.6%
+  PMIERs available assets 5.3bn, excess 1.5bn ; holding-company liquidity 376m (release)
+  Excess capital is not added: its investment income is already in earnings and part of it is the buffer the mortgage book needs in a recession (conservative).
+  d4: per-share record   15.6% (driven by buybacks and the 2021-24 release of COVID reserves) ; g1 capped   10.0%
+  premiums earned per share CAGR FY2016-25    5.8%; premiums earned in total CAGR    0.2% (the rest is buybacks)
+  d4 DCF on base earnings, g1   10.0%, reinvestment at median ROE   14.3%, gT 0: 69.46/share ; terminal share 77%
+  d7 cross-check tangible book x normal ROE / r = same earnings (not independent): 53.47
+  spread EPV vs DCF: 30%
+  debt / base normal pre-tax earnings: 1.37x ; holding-company debt in release: debt-to-capital 18.7%
+
+TIER AND MARGIN (d11)
+  tier B: mortgage insurance earned median operating ROE   14.3% with a regulated capital regime; Specialty (Lloyd's) is new to the record, catastrophe-exposed and outside a ten-year history.
+  data flags ['derived_tier2_field', 'history_7_to_9_years'] -> required margin 45% ; notes []
+  base 53.47 ; highest price leaving the margin 29.41 ; price / base 0.69
+  d8 implied 10-y growth of base normal earnings at the price (reinvestment at   14.3%):   -5.5%
+  d5 market cap / base normal pre-tax: 5.5x ; P/E on TTM ni_op 7.9x

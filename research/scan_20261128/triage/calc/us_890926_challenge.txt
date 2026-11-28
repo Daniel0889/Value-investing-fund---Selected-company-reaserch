@@ -1,0 +1,44 @@
+RADIAN GROUP INC  CIK 890926  price 37.12 on 2026-11-27; r=10%; tax 21%
+
+From the Q3 2026 release text (USD m):
+  Mortgage adj. pre-tax            Q3-26:  206.3  Q2-26:  207.8  Q1-26:  220.8  Q4-25:  222.0  Q3-25:  225.1
+  Specialty adj. pre-tax           Q3-26:   86.5  Q2-26:   28.6  Q1-26:   40.1
+  Corporate adj. pre-tax           Q3-26:  -39.1  Q2-26:  -40.6  Q1-26:  -29.1  Q4-25:  -18.4  Q3-25:  -19.1
+  Mortgage NPE                     Q3-26:  236.8  Q2-26:  236.3  Q1-26:  238.2  Q4-25:  237.2  Q3-25:  237.1
+  Mortgage provision for losses    Q3-26:   32.0  Q2-26:   29.4  Q1-26:   24.3  Q4-25:   21.6  Q3-25:   17.9
+  Mortgage current-period loss ratio % [24.6, 20.9, 25.1, 24.0, 22.3]; prior-period development % [-11.1, -8.5, -14.9, -14.9, -14.8]
+  Specialty current-period loss ratio % [61.3, 72.3, 60.2]; prior-period development % [-13.7, -9.0, -7.7]  (Q3, Q2, Q1-26)
+  intercompany loan interest per 2026 quarter (footnote): 10.0m
+
+XBRL: consolidated NPE (PremiumsEarnedNet) Q3-26 548.3, Q2-26 503.7, Q1-26 402.5
+      Specialty NPE = consolidated - Mortgage: Q3-26 311.5, Q2-26 267.4, Q1-26 164.4
+      GAAP pre-tax continuing ops: Q3-26 228.3, Q2-26 150.7, Q1-26 173.7
+      segment sum of adjusted pre-tax [253.7, 195.8, 231.8] (release totals 253.7, 195.8, 231.8)
+
+Mortgage TTM: NPE 948.5, losses 107.3 (11.3%); current-period ratio (4q mean) 23.6%
+  normal pre-tax = TTM adj 856.9 - 3 x intercompany 30 + TTM losses - 23.6% x NPE = 709.9
+  Specialty prior-period release, Exhibit D (USD m): [42.827, 24.171, 12.578]; from ratio x NPE: [42.7, 24.1, 12.7]
+
+Specialty, 2026 inside Radian:
+  Q3-26: NPE  311.5  adj pre-tax   86.5  prior-year release  42.8  ex release   43.6
+  Q2-26: NPE  267.4  adj pre-tax   28.6  prior-year release  24.2  ex release    4.4
+  Q1-26: NPE  164.4  adj pre-tax   40.1  prior-year release  12.6  ex release   27.5
+  8 months ex releases 75.6 -> annualised x12/8 = 113.3  (first reader used 262.1, a 7-quarter average WITH releases)
+  note: Q3-26 was a benign catastrophe quarter (release text), so even this figure carries no normal cat load
+
+Corporate run-rate Q3 x 4 + intercompany removed: -116.2
+
+Shares (dei cover 04.11.2026) 126,437,454; equity 30.09.2026 4649.8m; goodwill+intangibles 410.6m
+Debt LongTermDebt+ShortTermBorrowings 1169.7m; operating leases 34.4m (interest already in segment/corporate earnings)
+
+EPV = normal pre-tax x (1-21%) / 10%, no growth
+  first reader base (Specialty 262.1 with releases)    pre-tax   855.8  NI  676.1  value  53.47/share
+  challenge base (no releases in either segment)       pre-tax   707.0  NI  558.5  value  44.18/share
+  check (Specialty = its Q3 NII x 4, no underwriting profit) pre-tax   704.8  NI  556.8  value  44.04/share
+
+Cross-check, XBRL consolidated: GAAP pre-tax Q2+Q3 x2 = 758.0 (after VOBA, deal costs, FX; with releases and a benign cat quarter)
+
+Tier B margin 35% + data 10% = 45%; base 44.18; line 24.30; price/base 0.84; price/line 1.53
+First reader line 29.41 -> challenge line / first = 0.83 (within 15%: False)
+Base value needed for the price to sit on the line: 67.49 (first reader's high case 62.53)
+Tangible book 33.53/share on cover shares; price/tangible book 1.11
