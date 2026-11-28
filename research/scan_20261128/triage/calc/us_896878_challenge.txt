@@ -1,0 +1,52 @@
+INTUIT INC. (INTU) CIK 896878; price 271.94 USD (2026-11-27); r = 10.00%
+Ten fiscal years: 2017-07-31 to 2026-07-31
+FYend          rev   EBIT   marg restr   SBC    OCF capex  dep amort  dilsh  buyb  acq$ acqStk
+2017-07-31    5196   1418  27.3%     0   326   1599   230  214     2  261.0   839     0      0
+2018-07-31    6025   1560  25.9%     0   382   2112   124  228     6  261.0   272   363      0
+2019-07-31    6784   1854  27.3%     0   401   2324   155  199     6  264.0   556    64      0
+2020-07-31    7679   2176  28.3%     0   435   2414   137  189     6  264.0   323     0      0
+2021-07-31    9633   2500  26.0%     0   753   3250   125  166   146  273.0  1005  3064   3798
+2022-07-31   12726   2571  20.2%     0  1308   3889   229  187   416  284.0  1861  5682   6316
+2023-07-31   14368   3141  21.9%     0  1712   5046   260  160   483  283.0  1967    33      0
+2024-07-31   16285   3630  22.3%   223  1940   4884   250  159   483  284.0  1988    83      0
+2025-07-31   18831   4923  26.1%    15  1968   6207   124  172   481  283.0  2772   184      0
+2026-07-31   21448   5884  27.4%   293  2056   8838   221  187   485  277.0  5412     0      0
+
+TTM to 2026-10-31: revenue 21917m; EBIT 6218m (28.4%); restructuring in TTM 304m
+Q1 2026-10-31 vs 2025-10-31: revenue 4354 vs 3885 (+12.1%); EBIT 868 vs 534
+Amortisation TTM: opex 485 + cost of revenue 174 = 659m; cash-flow AdjustmentForAmortization TTM 659m
+TTM SBC 2008m (9.2%); OCF 9263m; capex incl. capitalised software 258m (software at FY value); depreciation 190m; acquired-intangible amortisation 659m; buybacks 6030m
+
+d2: median margin FY2017-2026 26.05%; cyclical=False; EBIT_norm 5709m (restructuring added back: 26.09%, 5718m, not used: endogenous add-back)
+Mailchimp run-rate revenue 4 x Q1 = 1252m (5.7% of TTM); its margin is not in XBRL (gap)
+Growth capex = 5.96% x FY revenue increase 2617 = 156m; capex 258 - that < dep 190, so maint = dep
+Net PP&E/revenue 5.96%; maintenance capex 190m; OE_unlevered_norm 5031m (without amortisation add-back 4510m); cash proxy OCF-SBC-maint 7065m
+
+Balance sheet 2026-10-31: cash 4042 + current AFS 1279 = 5321m (restricted funds held for customers 5104m excluded); notes (LongTermDebt, incl. current) 6922m; secured line 970.0m; leases 789m; loan book (current financing receivables) 1566m not counted
+Shares: cover 264.0m at 2026-11-12; excess cash 2704m; net debt with leases 3360m = 0.59x EBIT_norm
+
+Cash OE per diluted share: 2017 4.00, 2018 5.75, 2019 6.53, 2020 6.78, 2021 8.54, 2022 8.28, 2023 10.86, 2024 9.49, 2025 14.37, 2026 23.69
+Per-share record (3y averages, 7 years apart): 16.5%
+ROIIC FY2022-FY2026: dNOPAT 2673m; cash reinvestment 6201m -> 43%; plus stock-paid acquisitions 6316m -> 21%; net of the Mailchimp sale proceeds -> 30%
+Reinvestment rate incl. stock-paid deals 79%; rr x ROIIC 16.8%
+g1 = min(record 16.5%, rr x ROIIC 16.8%, 10%) = 10.0%
+  DCF base: g 10%, ROIIC 43% (first reader's): 314.14/share (terminal share 58%)
+  DCF g 10%, ROIIC incl. stock-paid deals: 269.24/share (terminal share 67%)
+  DCF g1 by charter rule, ROIIC incl. stock-paid deals: 269.24/share (terminal share 67%)
+  DCF g 10%, ROIIC net of Mailchimp sale proceeds: 295.45/share (terminal share 61%)
+  DCF g 8%, ROIIC 43%: 275.77/share (terminal share 54%)
+  DCF g 8%, ROIIC incl. stock-paid deals: 242.65/share (terminal share 61%)
+  DCF no amortisation add-back, g 10%, ROIIC 43%: 279.29/share (terminal share 58%)
+  EPV equity 167.91/share
+
+Tier A: net debt/EBIT_norm 0.59; margin 25%
+  line on 'base: g 10%, ROIIC 43% (first reader's)': 235.60; price/line 1.154; price/value 0.866
+  line on 'g 10%, ROIIC incl. stock-paid deals': 201.93; price/line 1.347; price/value 1.010
+  line on 'g1 by charter rule, ROIIC incl. stock-paid deals': 201.93; price/line 1.347; price/value 1.010
+  line on 'g 10%, ROIIC net of Mailchimp sale proceeds': 221.59; price/line 1.227; price/value 0.920
+  line on 'g 8%, ROIIC 43%': 206.83; price/line 1.315; price/value 0.986
+  line on 'g 8%, ROIIC incl. stock-paid deals': 181.99; price/line 1.494; price/value 1.121
+  line on 'no amortisation add-back, g 10%, ROIIC 43%': 209.46; price/line 1.298; price/value 0.974
+EV 75156m; EV/EBIT_norm 13.2x; implied growth (ROIIC 43%) 7.2%; (ROIIC incl. stock deals) 9.5%
+
+First reader vs challenge: EBIT_norm 5709 vs 5709; base 311.57 vs 314.14; line 233.68 vs 235.60; price/first line 1.164 (<= 1.25: near-line, full form)

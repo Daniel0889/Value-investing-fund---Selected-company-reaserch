@@ -1,0 +1,35 @@
+lululemon athletica inc. (LULU) CIK 1397187 | price 108.01 USD on 2026-11-27 | r = 10.00%
+Record rows: 10 fiscal years, 2017-01-29 .. 2026-02-01 (source: companyfacts 10-K facts)
+FY end     |     Rev |    EBIT | margin | GW+intang impairment tagged
+2017-01-29 | 2,344.4 |   421.2 |  18.0% | 0.0
+2018-01-28 | 2,649.2 |   456.0 |  17.2% | 0.0
+2019-02-03 | 3,288.3 |   705.8 |  21.5% | 0.0
+2020-02-02 | 3,979.3 |   889.1 |  22.3% | 0.0
+2021-01-31 | 4,401.9 |   820.0 |  18.6% | 0.0
+2022-01-30 | 6,256.6 | 1,333.4 |  21.3% | 0.0
+2023-01-29 | 8,110.5 | 1,328.4 |  16.4% | 403.1
+2024-01-28 | 9,619.3 | 2,132.7 |  22.2% | 0.0
+2025-02-02 | 10,588.1 | 2,505.7 |  23.7% | 0.0
+2026-02-01 | 11,102.6 | 2,210.6 |  19.9% | 0.0
+cyclical test (d2) reported margins: False; stdev 0.025 vs half median 0.103
+
+TTM to 2026-08-02: rev 11,094.0; EBIT 1,978.8 (margin 17.8%); capex 627.7; D&A 539.7; SBC 91.2; OCF 1,982.0; NI 1,418.0
+FY2025 effective tax 29.5% (tax 659.8 / pretax 2,239.0); used 30%
+
+Balance sheet 2026-08-02: cash (incl. restricted) 1,389.7; debt 0.0; operating leases 2,141.1
+Excess cash (d3, above 2 months of TTM operating costs 9,115.2): 0.0
+Net debt with leases: 751.4
+Shares: cover common 105,594,064 @ 2026-08-28 + exchangeable 5,115,961 = 110.710m; Q2 diluted weighted 112.919m
+Maintenance capex = max(capex - 0, D&A) = 627.7; owner earnings (cash proxy) 1,263.1 = 0.89 x TTM NI
+
+VALUE (EPV, d3; no growth; leases deducted per d3 bridge; excess cash added)
+  A d2 stable: TTM rev x median reported margin 20.61%       EBIT  2,286.6 -> OE  1,512.6 -> EPV/share  117.28  P/V 0.92
+  B d2 with tagged impairments added back 21.33%             EBIT  2,366.3 -> OE  1,568.4 -> EPV/share  122.33  P/V 0.88
+  C FY2026 guided revenue midpoint x median margin           EBIT  2,148.7 -> OE  1,416.0 -> EPV/share  108.57  P/V 0.99
+  D as C less FY2025 tariff GP cost (permanent tariffs)      EBIT  1,873.7 -> OE  1,223.5 -> EPV/share   91.18  P/V 1.18
+  E TTM reported EBIT (incl. one-off tariff refund)          EBIT  1,978.8 -> OE  1,297.1 -> EPV/share   97.82  P/V 1.10
+
+Required margin Tier D on A: 35% -> line 76.23 on base A; on post-cure variant D 59.27
+Required margin Tier D on B: 45% -> line 64.51 on base A
+Price / own base: 0.92; price / own line (D on A): 1.42
+Own line vs first reader's 76.10: +0.2%

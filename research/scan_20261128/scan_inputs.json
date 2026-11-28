@@ -1,0 +1,238 @@
+{
+ "title": "Inputs of the value scan of 28.11.2026 (dated prices, rates, index levels, studied names re-priced)",
+ "as_of": "2026-11-28",
+ "last_us_session": "2026-11-27 (half day)",
+ "last_tase_session": "2026-11-27",
+ "rates": {
+  "us_10y": {
+   "value_pct": 4.94,
+   "date": "2026-11-27",
+   "source": "US Treasury daily par yield curve CSV (home.treasury.gov)",
+   "hurdle_pct": 10.0,
+   "rule": "max(10%, y10 + 3 points)"
+  },
+  "il_10y": {
+   "value_pct": 4.19,
+   "date": "2026-11-27",
+   "bond": "ממשלתי שקלי 0537 (TASE 1166180), fixed-rate nominal shekel government bond maturing 05/2037, about 10.5 years to maturity on 27.11.2026; the listed shekel fixed-rate government bond closest to ten years",
+   "measure": "gross yield to maturity as displayed by Bizportal (end of day), not a constant-maturity par yield",
+   "source": "https://www.bizportal.co.il/bonds/quote/generalview/1166180",
+   "hurdle_pct": 10.0,
+   "rule": "max(10%, y10 + 3 points)"
+  },
+  "il_10y_cross_check": {
+   "value_pct": 4.238,
+   "period": "2026-10",
+   "series": "Bank of Israel ZC_TSB_ZND_10Y_MA: nominal zero-coupon government yield, 10 years, monthly average",
+   "source": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/ZCM/1.0/?startperiod=2026-08-01&endperiod=2026-11-28&format=csv",
+   "status": "primary source but monthly and last published for October 2026: older than ten sessions, so it is a cross-check only (screen_spec X13); the daily ZCM series returned no observations after 2026-10"
+  },
+  "usd_ils": {
+   "value": 3.293,
+   "date": "2026-11-27",
+   "series": "Bank of Israel representative rate RER_USD_ILS (SDMX dataflow BOI.STATISTICS/EXR)",
+   "value_on_or_before_2026_11_03": 3.157,
+   "date_on_or_before_2026_11_03": "2026-11-03",
+   "change_pct_since_2026_11_03": 4.308,
+   "max_in_window": 3.38,
+   "max_date": "2026-11-25"
+  }
+ },
+ "us_indices": {
+  "COMP": {
+   "levels": {
+    "2026-10-06": 27599.89,
+    "2026-11-13": 25136.27,
+    "2026-11-20": 22617.73,
+    "2026-11-27": 24129.5
+   },
+   "source": "api.nasdaq.com historical closes"
+  },
+  "NDX": {
+   "levels": {
+    "2026-10-06": 31224.69,
+    "2026-11-13": 27943.74,
+    "2026-11-20": 25028.98,
+    "2026-11-27": 26726.39
+   },
+   "source": "api.nasdaq.com historical closes"
+  },
+  "SPY": {
+   "levels": {
+    "2026-10-06": 779.09,
+    "2026-11-13": 754.37,
+    "2026-11-20": 689.81,
+    "2026-11-27": 728.68
+   },
+   "source": "api.nasdaq.com historical closes (SPY ETF as the S&P 500 proxy)"
+  }
+ },
+ "us_index_names": {
+  "COMP": "Nasdaq Composite",
+  "NDX": "Nasdaq-100",
+  "SPY": "SPY ETF (S&P 500 proxy)"
+ },
+ "sp500_press_levels_unverified": {
+  "2026-10-06": 7818.93,
+  "2026-11-17": 7340.53,
+  "2026-11-18": 7323.63
+ },
+ "il_indices": {
+  "TA-35": {
+   "level": 3941.2,
+   "date": "2026-11-27",
+   "week_pct": 2.06,
+   "month_to_date_pct": -2.9,
+   "ytd_pct": 8.53,
+   "m12_pct": 16.23,
+   "low_52w": 3425.82,
+   "high_52w": 4527.63,
+   "source": "https://www.bizportal.co.il/capitalmarket/indices/generalview/198"
+  },
+  "TA-125": {
+   "level": 3878.69,
+   "date": "2026-11-27",
+   "week_pct": 3.36,
+   "month_to_date_pct": -1.46,
+   "ytd_pct": 5.87,
+   "m12_pct": 12.8,
+   "low_52w": 3477.29,
+   "high_52w": 4481.04,
+   "source": "https://www.bizportal.co.il/capitalmarket/indices/generalview/199"
+  },
+  "TA All-Share": {
+   "level": 3121.45,
+   "date": "2026-11-27",
+   "week_pct": 6.98,
+   "month_to_date_pct": 1.22,
+   "ytd_pct": -2.6,
+   "m12_pct": 2.81,
+   "low_52w": 2898.67,
+   "high_52w": 3729.95,
+   "source": "https://www.bizportal.co.il/capitalmarket/indices/generalview/523"
+  }
+ },
+ "il_index_note": "Bizportal index pages, stamped 27.11.2026; 'month_to_date_pct' is from the 31.10.2026 close as displayed",
+ "studied": [
+  {
+   "key": "alphabet",
+   "name": "Alphabet (GOOGL)",
+   "identifier": "Nasdaq GOOGL; SEC CIK 0001652044",
+   "currency": "USD",
+   "study_date": "29.10.2026",
+   "study_files": "research/alphabet/{output.txt,sources.md,valuation.py}",
+   "method_library": "lib/rev4_value.py (October methods)",
+   "study_price": 292.0,
+   "value_base": 191.45833891687735,
+   "buy_line": 143.59375418765802,
+   "value_low": 108.39467131446811,
+   "value_high": 270.53539990430477,
+   "current_price": 274.96,
+   "price_date": "2026-11-27",
+   "price_source": "api.nasdaq.com /api/quote/GOOGL/info (Nasdaq last sale, GOOGL)",
+   "price_status": "primary (exchange operator feed)",
+   "status": "unchanged",
+   "status_reason": "Price 1.44x base and 1.91x the buy line; a 47.8% fall would be needed to reach the line. No condition recorded; new debt issuance since the study is noted for any re-underwriting, which would also move it to Charter Rev 4."
+  },
+  {
+   "key": "samsung",
+   "name": "Samsung Electronics (005930 common; 005935 preferred)",
+   "identifier": "KRX 005930 / 005935 (ISIN KR7005930003 for the common, from the feed)",
+   "currency": "KRW",
+   "study_date": "29.10.2026",
+   "study_files": "research/samsung/{output.txt,sources.md,valuation.py}",
+   "method_library": "lib/rev4_value.py",
+   "study_price": 232000,
+   "value_base": 189754.52081983612,
+   "buy_line": 94877.26040991806,
+   "value_low": 140829.76263637227,
+   "value_high": 258054.409018082,
+   "current_price": 179100.0,
+   "price_date": "2026-11-27",
+   "price_source": "WebSearch summary of GuruFocus 'Samsung Electronics Stocks Jump 4.55%' and vlsi.kr Daily Silicon 2026-11-28 (both report 179,100 close, +4.55%)",
+   "price_status": "UNVERIFIED (press, two outlets probably from one wire; no exchange page reachable)",
+   "status": "price moved into range (below base, above the buy line)",
+   "status_reason": "Price fell 22.8% to 0.94x base, but is still 1.89x the buy line (Tier C 50% margin). No condition recorded. The price is UNVERIFIED (press)."
+  },
+  {
+   "key": "aluma",
+   "name": "Aluma Infrastructure Fund",
+   "identifier": "TASE 1181643",
+   "currency": "ILS",
+   "study_date": "29.10.2026",
+   "study_files": "research/aluma/{output.txt,sources.md,valuation.py}",
+   "method_library": "lib/rev4_value.py",
+   "study_price": 0.8,
+   "value_base": 1.062263338805392,
+   "buy_line": 0.4780185024624264,
+   "value_low": 0.7966975041040439,
+   "value_high": 1.2995073813864486,
+   "current_price": 0.722,
+   "price_date": "2026-11-27",
+   "price_source": "Bizportal generalview/1181643 ('נכון ל: 27/11/2026'), price in agorot / 100",
+   "price_status": "secondary (Bizportal; TASE/Maya not reachable); single source",
+   "status": "price moved into range (below the bear value, above the buy line)",
+   "status_reason": "Price 0.68x base and below the study's bear value, still 1.51x the buy line. The study is an UNVERIFIED October first look with no gate; any action needs a Rev 4 re-underwriting from the filings (sources.md list)."
+  },
+  {
+   "key": "thor",
+   "name": "Thor Explorations",
+   "identifier": "TSXV/AIM THX; OTC THXPF",
+   "currency": "USD",
+   "study_date": "1.11.2026",
+   "study_files": "research/thor/{output.txt,sources.md,valuation.py}",
+   "method_library": "lib/rev4_value.py",
+   "study_price": 0.6338028169014085,
+   "value_base": 0.9635896782053102,
+   "buy_line": 0.4336153551923896,
+   "value_low": 0.5678115802521613,
+   "value_high": 1.6794558638438775,
+   "current_price": 0.6389103419223479,
+   "price_date": "2026-11-26",
+   "price_source": "WebSearch summary of money.tmx.com/en/quote/THX ('Last Trade: Nov 26, 2026, 1:23 PM ET at $0.91') and Morningstar XTSX quote (CA$0.91 +5.81% as of Nov 26)",
+   "price_status": "UNVERIFIED (search-engine summary of the exchange operator's quote page; direct fetch of the TMX quote API was not permitted in this session)",
+   "status": "unchanged",
+   "status_reason": "Price within 1% of the study price; 0.66x base, 1.47x the buy line. Gold spot is lower (UNVERIFIED) but the base deck is a fixed 3,500; Douta convention still pending."
+  },
+  {
+   "key": "paymeant",
+   "name": "Paymeant Financial Technologies",
+   "identifier": "TASE 1180876",
+   "currency": "ILS",
+   "study_date": "3.11.2026",
+   "study_files": "research/paymeant/{output.txt,work/gate.md,checklist.md,verification.md}",
+   "method_library": "lib/charter_valuation.py (Charter Rev 4)",
+   "study_price": 3.173,
+   "value_base": 2.2232,
+   "buy_line": null,
+   "value_low": 1.7431,
+   "value_high": 4.722,
+   "current_price": 3.583,
+   "price_date": "2026-11-27",
+   "price_source": "Bizportal generalview/1180876 ('נכון ל: 27/11/2026'), price in agorot / 100",
+   "price_status": "secondary (Bizportal; TASE/Maya not reachable); single source",
+   "status": "unchanged (NO_THESIS); Q3 report read only through secondary sources",
+   "status_reason": "Price rose 12.9% to 1.61x base. No kill condition reported in the sources read, but none could be checked on Maya. The Q3 report shows heavier development capitalisation and rising finance costs, which go against F3. Price never reopens the file."
+  },
+  {
+   "key": "gilat_telecom",
+   "name": "Gilat Telecom Global",
+   "identifier": "TASE 1080597",
+   "currency": "ILS",
+   "study_date": "3.11.2026",
+   "study_files": "research/gilat_telecom/{output.txt,work/gate.md,checklist.md,verification.md}",
+   "method_library": "lib/charter_valuation.py (Charter Rev 4)",
+   "study_price": 1.653,
+   "value_base": 0.4737,
+   "buy_line": null,
+   "value_low": 0.0,
+   "value_high": 1.7177,
+   "current_price": 1.821,
+   "price_date": "2026-11-27",
+   "price_source": "Bizportal generalview/1080597 ('נכון ל: 27/11/2026'), price in agorot / 100",
+   "price_status": "secondary (Bizportal; TASE/Maya not reachable); single source",
+   "status": "unchanged (NO_THESIS)",
+   "status_reason": "Price rose 10.2% to 3.84x base and above the optimistic value. Q3 does not answer F1-F3 (all due by 31.1-31.3.2027); monitoring trigger (a) did not fire (net additions about 3,500 against 3,000)."
+  }
+ ]
+}

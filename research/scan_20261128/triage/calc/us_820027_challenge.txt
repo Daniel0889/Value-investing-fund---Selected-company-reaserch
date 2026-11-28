@@ -1,0 +1,32 @@
+AMERIPRISE FINANCIAL INC CIK 820027 price 507.27 (2026-11-27) r=10.00%
+FY   rev_m   pbt_m  margin  tax_rate  capex  D&A
+2016   11839    1591   13.4%    17.5%     92   nan
+2017   12180    2214   18.2%    33.2%    162   nan
+2018   12924    2484   19.2%    15.5%    162   nan
+2019   13103    2232   17.0%    15.2%    143   147
+2020   11958    1831   15.3%    16.2%    147   153
+2021   13389    4185   31.3%    18.4%    120   144
+2022   14334    3931   27.4%    19.9%    182   142
+2023   16096    3234   20.1%    21.0%    184   151
+2024   17926    4267   23.8%    20.3%    176   142
+2025   18911    4504   23.8%    20.9%    162   151
+TTM to 30.09.2026: revenue 20137m pretax 5305m (26.3%) NI 4162m
+d2 median pretax margin FY2016-25 19.66%; stdev 5.57% vs half median 9.83%; cyclical=False
+Normalised pretax (levered; corporate interest already deducted) 3958m
+Alt: median margin FY2021-25 23.82% -> pretax 4796m
+Tax median FY2021-25 20.3%; D&A avg 146m; capex avg 165m; maint capex used 165m
+Shares: dei cover 86.812m at 2026-10-24; Q3 2026 diluted weighted 91.4m
+Base value (levered EPV, pretax after interest, no debt deducted again):
+  median FY2016-25 margin (base): owner earnings 3136m -> EPV equity 31360m -> 361.24/share
+  median FY2021-25 margin: owner earnings 3804m -> EPV equity 38038m -> 438.17/share
+  TTM pretax (peak-market): owner earnings 4210m -> EPV equity 42095m -> 484.90/share
+Debt check: senior notes 3350m (release) = 0.63x TTM pretax; leases 276m (FY2025)
+Equity 30.06.2026 6366m -> 30.09.2026 5110m; AOCI -1276m -> -2642m (change -1366m in one quarter)
+Tier A + derived field: margin 30%; line = base x 0.70
+  line on base: 252.87; price/value 1.40
+  line on FY2021-25 margin: 306.72; price/value 1.16
+  line on TTM: 339.43; price/value 1.05
+First reader line 252.05; mine 252.87; diff +0.3%
+Price / first reader line = 2.01 (>1.25 -> short form)
+Buybacks FY2016-25 19696m vs NI 24404m (0.81x, dividends excluded)
+Diluted shares CAGR FY2016-25 -5.80%

@@ -1,0 +1,155 @@
+
+====================================================================================================
+Airport City Ltd (TASE 1095835, ארפורט סיטי) - triage calculation, scan of 28.11.2026
+====================================================================================================
+Price (ILS), Bizportal last price                                          59.63
+Price date                                                                 2026-11-27
+Hurdle r (ILS)                                                             10.00%
+  ILS r = 10%: 10-year government bond 0537 gross yield 4.19% on 27.11.2026 (Bizportal)
+
+====================================================================================================
+1. Consistency checks: shares, market value, vendor vs filing
+====================================================================================================
+Shares registered for trading, Bizportal (m)                               104.098
+Market value, Bizportal (ILS m)                                            6,202.87
+Price x shares (ILS m)                                                     6,207.34
+  difference vs Bizportal market value                                     0.072%
+Vendor (S&P) shares outstanding at filing date (m)                         104.66
+Buyback 1-9/2026 (filing note 5c): shares (m)                              9.532
+Buyback 1-9/2026: ILS m                                                    519.00
+  average price paid 1-9/2026 (ILS)                                        54.45
+  buyback 1-9/2026 as a share of today's market value                      8.37%
+Buyback after 30.09.2026 to report date: shares (m)                        1.098
+Buyback after 30.09.2026: ILS m                                            59.00
+New buyback programme approved 17.11.2026 (ILS m, to 31.03.2027)           120.00
+Vendor Q3/2026 equity vs filing (ratio)                                    1.0000
+Vendor Q3/2026 minority_eq vs filing (ratio)                               1.0000
+Vendor Q3/2026 bank_credit vs filing (ratio)                               1.0000
+Vendor (S&P) total common equity Q3/2026 vs filing (ratio)                 1.0000
+Financial debt, filing: bank credit (current) + LT loans + bonds (ILS m)   6,652.96
+  vendor (S&P) total debt (ILS m)                                          6,653.00
+Cash + trading securities, vendor (ILS m)                                  2,122.53
+  cash, Bizportal Q3/2026 (ILS m)                                          1,502.42
+Net financial debt (ILS m)                                                 4,530.43
+
+====================================================================================================
+2. The record (ILS m). Vendor annual FY2021-25 + TTM to 30.09.2026; FFO from the filings FY2023-TTM
+====================================================================================================
+                                                     FY 2021   FY 2022   FY 2023   FY 2024   FY 2025       TTM
+Revenue                                                816.2     903.3   1,021.0   1,096.0   1,149.0   1,136.0
+  of which rental                                      771.7     860.4     936.1     968.3   1,002.0   1,028.0
+  of which apartment sales/other                        44.5      42.9      84.9     127.8     146.8     107.6
+Operating income ex revaluations (S&P)                 642.6     631.4     718.2     767.8     815.2     776.0
+Interest expense                                      -178.6    -341.7    -306.0    -305.4    -265.3    -260.4
+EBT ex unusual items                                   442.3     345.4     524.9     515.3     612.7     545.8
+Revaluation gain(+)/loss(-) (S&P asset writedown)    1,314.0     493.1    -148.6     -40.5     293.4     484.3
+Net income to owners (reported)                      1,405.0     616.3     253.4     413.0     757.8     858.5
+Operating cash flow                                    571.4     372.5     637.8     725.5     578.5     722.2
+Acquisition of real estate (capex)                    -647.8    -234.3    -113.5     -64.4    -249.4     -74.1
+Buybacks                                                 nan     -14.3     -25.0    -402.2    -118.9    -638.1
+Depreciation                                             3.3       3.0       2.1       2.8       3.6       2.5
+Stock-based compensation                                 nan       0.1       1.1       2.0       3.6       3.1
+Total debt                                           5,694.0   6,494.0   6,224.0   6,385.0   7,018.0   6,653.0
+Cash                                                   536.9   1,146.0   1,256.0   1,480.0   1,893.0   1,502.0
+Deferred tax liability                               1,694.0   1,792.0   1,802.0   1,810.0   1,930.0   1,995.0
+Equity to owners                                     8,823.0   9,459.0   9,728.0   9,688.0  10,324.0  10,380.0
+Shares outstanding (m)                                 124.5     124.2     123.8     116.6     114.6     104.7
+Years obtained: 5 fiscal years (FY2021-FY2025) from the vendor + TTM; FFO by the ISA method for FY2023-FY2025 and
+1-9/2025, 1-9/2026 from the company's own reports. Shorter than a cycle: cycle_window_short.
+
+                                                      FY2023    FY2024    FY2025       TTM
+FFO, ISA method, to owners (filing)                    398.0     388.1     495.6     509.6
+AFFO, management (real, ex CPI linkage) (filing)       515.3     547.7     605.3     611.3
+Average shares, vendor (m)                             124.0     119.0     116.0     111.0
+FFO per share (ILS)                                     3.21      3.26      4.27      4.59
+FFO per share growth FY2023 -> TTM 09/2026 (2.75 years, per year)          13.90%
+Book value per share FY2021 -> 09/2026 (per year, includes revaluations)   7.33%
+Change in shares outstanding FY2021 -> 09/2026                             -15.93%
+NOI income properties FY2025 / FY2024 (filing, ILS m)                      803 / 808
+NOI income properties 1-9/2026 / 1-9/2025 (filing, ILS m)                  633 / 598
+Occupancy Israel / abroad (filing, %)                                      92 / 36
+Revaluation share of TTM pre-tax income (S&P)                              44.1%
+
+====================================================================================================
+3. Owner earnings (d1), cash conversion, return on tangible capital
+====================================================================================================
+FFO ISA to owners TTM (ILS m)                                              509.63
+  less maintenance capex at the d1 floor (= depreciation) (ILS m)          2.46
+  stock-based compensation, already a cost inside ISA FFO (ILS m)          3.15
+Owner earnings, levered, to owners TTM (ILS m)                             507.17
+Owner earnings yield on market value                                       8.18%
+AFFO (real) yield on market value [CPI linkage added back; not the charter's basis] 9.85%
+Operating cash flow TTM / FFO TTM                                          1.42
+Mean OCF FY2021-25 / mean EBT ex unusual FY2021-25                         1.18
+Pre-tax return on tangible capital, TTM EBIT ex reval / (equity + net debt) 5.12%
+  FY2021-25 median                                                         4.84%
+  FY2021-25 min                                                            4.22%
+FFO to owners / owners' equity (TTM), the ROE without revaluations         4.91%
+Peak/trough test: TTM FFO / mean FFO FY2023-25                             1.19
+
+====================================================================================================
+4. Value range
+====================================================================================================
+Owners' equity 30.09.2026 (filing, ILS m)                                  10,380.26
+Deferred tax liability 30.09.2026 (filing, ILS m)                          1,994.53
+  owners' share of equity (used to apportion DTL; derived)                 0.9766
+  less buybacks after 30.09.2026 (cash out, ILS m)                         59.00
+Book per share, low (DTL kept as a liability)                              99.15
+EPRA-style NTA per share, base (DTL on owners' share added back) [epra_nta] 117.86
+NTA per share, high (all DTL added back)                                   118.31
+Price / book                                                               0.601
+Price / NTA base                                                           0.506
+Operating margins FY2021-25 (ex revaluations)                              78.7%, 69.9%, 70.3%, 70.1%, 70.9%
+Cyclical by d2?                                                            False
+m_norm (median)                                                            70.34%
+EBIT_norm (ILS m)                                                          799.09
+Unlevered owner earnings (ILS m)                                           615.30
+EPV of operations at r = 10% (ILS m)                                       6,153.03
+Non-income real estate at fair value (filing yield table, ILS m)           3,057.00
+Building rights inside income properties (filing yield table, ILS m)       1,642.00
+  land and rights together (ILS m); share of investment property + PP&E    4,699; 30.2%
+Excess cash (cash + securities less two months of operating costs, ILS m)  2,067.54
+EPV equity, land at zero (ILS m) / per share                               1,252 / 12.03
+EPV equity, land and rights at book (ILS m) / per share                    5,951 / 57.17
+EPV equity, land and rights at book less 23% tax (ILS m) / per share       4,870 / 46.78
+  Leases: no separate lease liability line in the balance sheet read; other long-term liabilities of
+  ILS 220m are not treated as debt (content not read). No preferred shares.
+Reinvestment rate: mean FY2021-25 real-estate acquisitions / unlevered OE [derived] 42.56%
+  FFO/share growth is inflated by buybacks (-16% shares) and CPI-linked rents; the cap uses reinvestment x ROIIC
+DCF g1 = min(FFO/share growth, reinvestment x ROIIC, 10%)                  2.99%
+Incremental return = weighted appraisal yield, Israel (filing) [derived]   7.03%
+DCF operations (ILS m); terminal share                                     5,564; 58.7%
+DCF equity, land at book, per share                                        51.51
+DCF at zero growth, land at book, per share                                57.17
+Enterprise value (ILS m)                                                   10,989.99
+EV / EBIT_norm (pre-tax multiple)                                          13.75
+EBIT_norm / EV (pre-tax yield)                                             7.27%
+EV less land and rights at book (ILS m)                                    6,290.99
+Implied ten-year OE growth, land at book (growth free of reinvestment, d8 generous) 0.19%
+Implied ten-year OE growth if the land is worth nothing (same basis)       8.22%
+  With reinvestment charged at ROIIC 7.03% < r, growth lowers value, so no charged growth rate reaches EV;
+  the generous variant is the only well-defined reading here.
+Investment property + PP&E at book (ILS m)                                 15,559.39
+Market-implied value of all property, EV (ILS m) / book                    10,990 / 0.706
+
+====================================================================================================
+5. Low / base / high, tier, margin, line
+====================================================================================================
+Low (EPV at 10% with land at book less tax)                                46.78
+Base (EPRA-style NTA, appraisal values)                                    117.86
+High (book plus all deferred tax)                                          118.31
+Method spread: NTA base vs EPV (land at book) per share                    117.86 vs 57.17 (106.2%)
+Tier C (asset case, private-owner value) required margin                   55%
+  data addition: derived_tier2_field (+5): the DTL add-back is apportioned by code (EPRA-style, flag epra_nta).
+  cycle_window_short is not added: d11 applies a data addition to a Tier C asset case only where the asset
+  figures are derived or unreconciled; equity, DTL and debt are read from the 30.09.2026 filing and reconcile
+  with the vendor to the thousand. The appraisals themselves are NOT verified (see the memo).
+Highest price that leaves the margin on the base (ILS)                     53.04
+Price / base                                                               0.506
+Price / line                                                               1.124
+Covenant check: net financial debt / TTM NOI (covenant <= 15)              5.41
+CPI: +1% CPI adds to finance cost (filing, ILS m)                          56.00
+Bond effective rates, CPI-linked / nominal (filing, %)                     1.96 / 4.77
+Controller JOEL (100% Equital) stake at the 2025 report (%)                52.47
+Chairman (controller) management fee, monthly ILS (2025 report)            104,000
+Services from Israel Oil Co. (controller group), monthly cap ILS           96,000

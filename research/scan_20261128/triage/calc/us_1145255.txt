@@ -1,0 +1,159 @@
+TRIAGE CALCULATION  HENNESSY ADVISORS INC  (HNNA)  CIK 1145255
+run date 2026-11-28; source: SEC XBRL companyfacts (data.sec.gov, saved 28.11.2026), entity 'HENNESSY ADVISORS, INC.'
+price 9.89 USD on 2026-11-27 (Nasdaq last sale (batch file, screen row)); hurdle r = max(10%, 4.94% + 3) = 10% [US Treasury daily par yield curve, 10-year, 2026-11-27]
+units: USD millions unless stated; fiscal year ends 30 September
+
+FISCAL-YEAR RECORD (10-K annual facts; latest filing wins)
+item                              2016    2017    2018    2019    2020    2021    2022    2023    2024    2025
+revenue                           51.4    53.0    54.6    42.7    33.4    32.8    29.7    24.0    29.6    35.5
+gross profit                  not reported (service business; no cost of revenue line)
+operating income (EBIT)           23.8    24.5    24.5    16.0    11.3    10.9     9.8     6.3     8.9    13.1
+interest expense                   1.2     1.3     1.2     1.1     0.4     0.0     2.1     2.3     2.3     2.3
+pre-tax income                    22.6    23.2    23.4    15.3    11.0    10.9     7.9     6.6     9.7    13.6
+income tax                         8.2     8.3     2.8     4.2     3.1     3.0     1.8     1.8     2.6     3.7
+net income                        14.4    14.9    20.6    11.0     7.8     7.9     6.2     4.8     7.1    10.0
+operating cash flow               18.2    19.8    21.5    14.4    10.6    10.4     8.7     7.1     9.3    13.8
+capex (PP&E)                       0.2     0.2     0.4     0.2     0.2     0.2     0.2     0.2     0.3     0.4
+fund-contract purchases           11.7     0.3     3.5     1.8     0.7     n/a     0.0     0.6     1.0     0.2
+depreciation                       0.2     0.2     0.2     0.2     0.2     0.2     0.2     0.2     0.2     0.3
+stock-based compensation           1.4     2.1     2.4     2.2     1.8     1.4     1.3     1.0     1.0     1.1
+dividends paid                     1.5     2.2     2.9     3.5     4.0     4.0     4.0     4.1     4.2     4.2
+buybacks                           n/a     n/a     n/a     4.8     2.7     n/a     n/a     n/a     n/a     n/a
+diluted shares (m)                7.72    7.79    7.89    7.77    7.38    7.41    7.56    7.60    7.72    7.83
+cash + marketable securities       3.5    15.7    25.4    24.7    10.0    15.8    58.5    60.5    63.9    72.4
+debt (largest family)             30.6    26.2    21.9    17.5     0.0     0.0    38.9    39.2    39.5    39.8
+operating lease liability          n/a     n/a     n/a     n/a     0.3     1.0     0.6     0.3     1.0     0.7
+mgmt contracts (intangible)       74.4    74.6    78.2    80.6    80.6    80.6    80.9    81.3    82.3    82.6
+equity                            37.3    51.5    71.0    75.5    78.2    83.3    86.3    87.8    91.3    97.7
+total assets                      84.9    97.3   109.5   110.2    94.8   101.9   143.7   145.7   152.1   160.5
+total liabilities                 47.6    45.7    38.5    34.7    16.6    18.6    57.4    58.0    60.8    62.7
+goodwill: no Goodwill tag in the record; minority interest: none after 2015 (tag absent); preferred: none issued
+
+Debt families by year (no double counting: the largest family is used):
+  2016-09-30     30.6  loans payable
+  2017-09-30     26.2  loans payable
+  2018-09-30     21.9  loans payable
+  2019-09-30     17.5  loans payable
+  2020-09-30      0.0  none tagged
+  2021-09-30      0.0  none tagged
+  2022-09-30     38.9  notes 2021-26
+  2023-09-30     39.2  notes 2021-26
+  2024-09-30     39.5  notes 2021-26
+  2025-09-30     39.8  notes 2021-26
+  2026-06-30      0.0  none tagged
+
+ACCOUNTING IDENTITIES
+  2023-09-30: assets - liabilities - equity = 0.0
+  2024-09-30: assets - liabilities - equity = 0.0
+  2025-09-30: assets - liabilities - equity = 0.0
+  2026-06-30: assets - liabilities - equity = 0.0
+  2023-09-30: NI / diluted shares = 0.627 vs filed diluted EPS 0.63
+  2024-09-30: NI / diluted shares = 0.919 vs filed diluted EPS 0.92
+  2025-09-30: NI / diluted shares = 1.272 vs filed diluted EPS 1.27
+
+TTM to 2026-06-30 (FY2025 + 9M FY2026 - 9M FY2025):
+  revenue               33.3
+  EBIT                  11.1
+  interest expense       2.5
+  pre-tax               11.2
+  net income             8.3
+  OCF                   10.5
+  SBC                    1.2
+  depreciation           0.3
+  capex                  0.3
+  note: TTM interest includes accelerated financing costs on the notes redeemed 30.06.2026 (10-Q); EBIT is before interest
+
+shares: cover page 7,904,410 at 2026-08-03 (10-Q filed 2026-08-05); balance-sheet count ('2026-06-30', 7904334)
+  no split, buyback or issue after the cover date found in the filing list (Form 4s of Sep 2026 = RSU vesting/grants and one Form 144 sale; not read, www.sec.gov refuses this container)
+market cap 78.2
+
+AUM AND FEE BASE (company documents)
+  AUM 30.06.2026 4,390.6; estimated 27.11.2026 3,756.6 (-14.4%)
+  revenue yield on average AUM, Q3 FY2026 annualised: 0.788%
+  run-rate revenue at the 27.11.2026 AUM: 29.6 (vs TTM 33.3, -11.3%)
+  FY2025: redemptions 42.9% of opening AUM; net organic flow -13.7%
+  FY2026 9 months: net organic flow -536.7, annualised -16.9% of opening AUM
+
+OWNER EARNINGS (d1: SBC is a cost; maintenance capex >= depreciation; no acquired-intangible amortisation: the contracts are indefinite-lived)
+  2016: OE (NI basis)   14.4  OE (cash basis OCF-SBC-maint)   16.6  cash/NI 1.27  OE per diluted share 1.86
+  2017: OE (NI basis)   14.9  OE (cash basis OCF-SBC-maint)   17.5  cash/NI 1.33  OE per diluted share 1.92
+  2018: OE (NI basis)   20.5  OE (cash basis OCF-SBC-maint)   18.8  cash/NI 1.04  OE per diluted share 2.60
+  2019: OE (NI basis)   11.0  OE (cash basis OCF-SBC-maint)   12.0  cash/NI 1.30  OE per diluted share 1.42
+  2020: OE (NI basis)    7.8  OE (cash basis OCF-SBC-maint)    8.6  cash/NI 1.35  OE per diluted share 1.06
+  2021: OE (NI basis)    7.9  OE (cash basis OCF-SBC-maint)    8.7  cash/NI 1.31  OE per diluted share 1.06
+  2022: OE (NI basis)    6.2  OE (cash basis OCF-SBC-maint)    7.2  cash/NI 1.40  OE per diluted share 0.82
+  2023: OE (NI basis)    4.8  OE (cash basis OCF-SBC-maint)    5.9  cash/NI 1.50  OE per diluted share 0.63
+  2024: OE (NI basis)    7.0  OE (cash basis OCF-SBC-maint)    8.0  cash/NI 1.31  OE per diluted share 0.91
+  2025: OE (NI basis)    9.8  OE (cash basis OCF-SBC-maint)   12.2  cash/NI 1.38  OE per diluted share 1.25
+  ten-year cash conversion: sum(OE cash) / sum(NI) = 1.10
+  fund-contract purchases over the ten years: 19.8 (the firm's way of replacing outflows; treated as acquisitions, not maintenance)
+
+RETURN ON TANGIBLE CAPITAL (EBIT / (equity + debt - cash - contract intangibles), year-end)
+  2016: tangible operating capital   -9.9  EBIT/TC negative capital   EBIT/(TC + contracts at cost) 36.9%
+  2017: tangible operating capital  -12.6  EBIT/TC negative capital   EBIT/(TC + contracts at cost) 39.5%
+  2018: tangible operating capital  -10.7  EBIT/TC negative capital   EBIT/(TC + contracts at cost) 36.3%
+  2019: tangible operating capital  -12.3  EBIT/TC negative capital   EBIT/(TC + contracts at cost) 23.4%
+  2020: tangible operating capital  -12.4  EBIT/TC negative capital   EBIT/(TC + contracts at cost) 16.6%
+  2021: tangible operating capital  -13.2  EBIT/TC negative capital   EBIT/(TC + contracts at cost) 16.1%
+  2022: tangible operating capital  -14.2  EBIT/TC negative capital   EBIT/(TC + contracts at cost) 14.8%
+  2023: tangible operating capital  -14.8  EBIT/TC negative capital   EBIT/(TC + contracts at cost) 9.5%
+  2024: tangible operating capital  -15.4  EBIT/TC negative capital   EBIT/(TC + contracts at cost) 13.3%
+  2025: tangible operating capital  -17.5  EBIT/TC negative capital   EBIT/(TC + contracts at cost) 20.2%
+  the tangible capital is near zero or negative, so EBIT/TC is not informative; the return on all capital paid (contracts at cost included) is the honest measure of the acquisitions
+
+PER-SHARE GROWTH 2016->2025: revenue/share -4.2% a year; OE/share -4.3% a year
+  diluted shares 7.72m -> 7.83m
+  EBIT margin by year: 16:46%  17:46%  18:45%  19:38%  20:34%  21:33%  22:33%  23:26%  24:30%  25:37%
+  latest-year margin 37.0% vs ten-year median 35.4%; latest revenue 35.5 vs ten-year mean 38.7, max 54.6, min 24.0
+
+d2 NORMALISED EBIT: cyclical test (stdev margin > half median, or a loss) -> False; m_norm 35.4%
+  on TTM revenue 33.3: EBIT_norm 11.8   (TTM reported EBIT 11.1)
+  on run-rate revenue at 27.11.2026 AUM 29.6: EBIT_norm 10.5
+
+tax rate used 27% [assumed]; filed effective rates median 27.5%
+d3 EPV: cash at 2026-06-30 35.4, two months of TTM operating costs 3.7, excess cash 31.7; debt 0.0 (notes redeemed 30.06.2026); leases 0.4; minorities 0; preferred 0
+  deferred tax liability (tax amortisation of fund contracts) 17.4: payable only on a sale of the contracts; not deducted [assumed]
+  OE_unlevered on TTM-revenue EBIT_norm 8.6 -> EPV ops 86.1 -> equity/share 14.85
+  OE_unlevered on run-rate EBIT_norm   7.6 -> EPV ops 76.4 -> equity/share 13.62
+  EPV assumes AUM holds flat in perpetuity; the record shows net outflows every year read, so EPV is the high case
+
+d4 DCF (ten years, r = 10%):
+  base: run-rate OE 7.6, g1 = ten-year revenue/share CAGR -4.2%, gT 2.5% -> ops 57.9 (terminal share 34%) -> equity/share 11.28
+  same on TTM OE 8.6 -> equity/share 12.21
+  low: run-rate OE, g1 = FY2026 annualised net outflow -16.9% for ten years, gT 0% -> ops 26.9 -> equity/share 7.35
+  note: margins would fall faster than revenue in the low case (fixed costs); the low case ignores this [assumed]
+
+d6/d7 at 2026-06-30: NCAV 17.9 (2.26/share, mcap/NCAV 4.4x); tangible book 18.9 (2.39/share, price/TB 4.1x); book 12.80/share
+  the screen's ptbv 0.77 is price / total book: it counted the fund contracts as tangible
+
+EV 43.2; EV / run-rate EBIT_norm 4.1x; EV / TTM-revenue EBIT_norm 3.7x
+dividend yield at price: 6.1%; dividends need 4.7 a year vs run-rate OE after tax 7.6
+
+VALUE RANGE
+== HENNESSY ADVISORS INC (HNNA) (USD) price 9.8900 on 2026-11-27
+  method DCF run-rate, g=10y rev/share CAGR             11.2757   price/value   0.88
+  method EPV on TTM-revenue EBIT_norm                   14.8464   price/value   0.67
+  method spread 32%   ** above 30%: resolve first **
+  worst_case                                            7.3501   price/value   1.35
+  conservative                                          7.3501   price/value   1.35
+  base                                                 11.2757   price/value   0.88
+  optimistic                                           14.8464   price/value   0.67
+  tier B: margin 35% + data 0% + endogenous 0% = 35%
+  buy price (65% of base)                  7.3292   price/buy price 1.35
+  method spread above 30%: trusted method is the DCF with the record's decline, because revenue per share fell 4.2% a year over ten years and organic flows were negative in every period read (FY2025, FY2026 Q1-Q3); EPV assumes no decline
+  tier: B on the record (no pricing power, net outflows, revenue below 2016-2018); Tier A requires a durable moat
+d8 implied growth: ten-year OE growth that makes the DCF of run-rate OE (7.6) at r equal the price of operations (mcap - excess cash + debt + leases = 46.9): -7.4% a year
+
+SENSITIVITY (base DCF, r +/- 1 point, g +/- 2 points, per share)
+  r 9% g -6.2%: 10.99
+  r 9% g -4.2%: 12.01
+  r 9% g -2.2%: 13.19
+  r 10% g -6.2%: 10.39
+  r 10% g -4.2%: 11.28
+  r 10% g -2.2%: 12.31
+  r 11% g -6.2%: 9.89
+  r 11% g -4.2%: 10.67
+  r 11% g -2.2%: 11.59
+  grid min 9.89, max 13.19; price 9.89
+
+RESULT {"low": 7.3501, "base": 11.2757, "high": 14.8464, "buy_price": 7.3292, "tier": "B", "required_margin": 0.35, "implied_growth": -0.0744, "price_to_base": 0.8771}

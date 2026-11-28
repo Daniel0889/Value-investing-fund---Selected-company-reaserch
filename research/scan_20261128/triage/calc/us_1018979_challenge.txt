@@ -1,0 +1,39 @@
+AMERISAFE INC  CIK 1018979  price 18.23 on 2026-11-27; r=10%; tax 21%
+
+Annual record (USD m; XBRL tags: prem=PremiumsEarnedNet, loss=PolicyholderBenefitsAndClaimsIncurredNet, cy=SupplementalInformationForPropertyCasualtyInsuranceUnderwritersCurrentYearClaimsAndClaimsAdjustmentExpense, py=SupplementalInformationForPropertyCasualtyInsuranceUnderwritersPriorYearClaimsAndClaimsAdjustmentExpense, nii=NetInvestmentIncome, rev=Revenues, exp=BenefitsLossesAndExpenses, pbt=IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest, rg=RealizedInvestmentGainsLosses, ni=NetIncomeLoss, pdiv=PolicyholderDividends)
+ year  prem   loss  CY_AY   PYdev  NII   UW_exp  combined AY_comb  PYdev/prem
+ 2016  368.7  199.0  250.3  -51.3  28.1   84.8   77.0%   90.9%  -13.9%
+ 2017  346.2  209.3  244.1  -34.8  29.3   83.6   84.6%   94.7%  -10.0%
+ 2018  350.3  204.9  250.5  -45.6  30.5   85.3   82.8%   95.8%  -13.0%
+ 2019  332.9  176.3  241.3  -65.0  32.5   78.5   76.6%   96.1%  -19.5%
+ 2020  304.4  157.2  220.7  -63.5  29.4   75.3   76.4%   97.2%  -20.9%
+ 2021  276.0  160.8  222.7  -61.9  25.4   75.7   85.7%  108.1%  -22.4%
+ 2022  271.7  152.3  192.9  -40.6  27.2   74.8   83.6%   98.5%  -14.9%
+ 2023  267.1  148.3  189.7  -41.4  31.3   81.2   85.9%  101.4%  -15.5%
+ 2024  270.6  157.3  192.2  -34.9  29.2   82.7   88.7%  101.6%  -12.9%
+ 2025  283.1  169.9  203.8  -33.9  27.0   88.5   91.3%  103.3%  -12.0%
+
+TTM to 30.09.2026: premiums 299.3m, expenses 283.3m, PY development -29.4m, NII 26.8m, realized/unrealized gains -0.2m, PBT 50.1m, NI 40.4m
+TTM combined 94.7%; accident-year combined (ex PY development) 104.5%
+Shares (dei cover 16.10.2026) 18,533,019; equity 30.09.2026 237.3m = 12.80/share; HTM fair-minus-book -23.9m pre-tax
+Debt: no LongTermDebt / ShortTermBorrowings / OperatingLeaseLiability tag in the record at 30.09.2026 (checked below)
+  LongTermDebt: None
+  ShortTermBorrowings: None
+  OperatingLeaseLiability: None
+  FinanceLeaseLiability: None
+  SeniorNotes: None
+  NotesPayable: None
+
+Ten-year median AY combined (initial picks) 97.9%; 2021-25 median calendar combined 85.9%
+
+EPV = (TTM premiums x (1 - normal combined) + TTM NII) x (1 - tax) / r ; no growth (per-share record negative); gains excluded
+  low  (TTM accident-year combined, no future releases)                          combined 104.5%  pre-tax   13.3m  NI  10.5m  value   5.67/share
+  base (TTM AY combined less the TTM release rate halved: releases keep fading)  combined  99.6%  pre-tax   28.0m  NI  22.1m  value  11.94/share
+  mid  (TTM calendar combined: releases at TTM rate persist)                     combined  94.7%  pre-tax   42.7m  NI  33.8m  value  18.21/share
+  high (ten-year median calendar combined)                                       combined  84.1%  pre-tax   74.4m  NI  58.8m  value  31.70/share
+
+Tier B margin: 35% + data 5% = 40%  (derived normal ratio)
+Base 11.94; line = base x 0.60 = 7.16; price/base 1.53
+First reader's line 9.05: my line / theirs = 0.79  (within 15%: False)
+Tangible book cross-check 12.80/share; price/book 1.42
+Market cap 337.9m

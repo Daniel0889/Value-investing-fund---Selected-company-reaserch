@@ -1,0 +1,94 @@
+== Primotec Group (פרימוטק), TASE 1175496, price 12.11 ILS on 2026-11-27 (Bizportal); r = 10% (max(10%, 4.19% + 3 pts))
+Sources: [SP] S&P Global Market Intelligence annual data shown on stockanalysis.com, saved 28.11.2026 (vendor, not a filing);
+         [BP] Bizportal five-quarter table and security page, saved 27-28.11.2026 (vendor, not a filing).
+The company's periodic reports (Maya/MAGNA) could not be read from this container: every figure below is a vendor figure.
+
+[check] price x registered shares = 176,229k ILS; Bizportal market value 176,229k (diff -0.000%)
+[check] vendor shares outstanding at last period [SP] 14.55m vs registered [BP] 14.552m
+[check] TTM from [BP] quarters Q3/2026+Q2/2026+Q1/2026+Q4/2025: revenue 268.58m, operating profit 36.81m, net profit 26.36m, CFO 36.15m
+[check] TTM [SP]: revenue 268.58m, operating income 36.82m, net income 26.36m, CFO 47.44m
+[check] FY2025 [SP] revenue 273.32m, net income 22.80m; [BP] security page Y/2025: revenue 273,315k, net profit 22,796k (generalview page)
+
+[record] ILS millions [SP]       2021      2022      2023      2024      2025       TTM
+  Revenue                         234.88    275.70    311.96    302.31    273.32    268.58
+  Gross Profit                     88.81     92.31    107.40    119.79    105.61    109.01
+  Operating Income                 32.69     19.09     34.90     51.56     36.64     36.82
+  Interest Expense                 -2.52     -3.13     -4.31     -2.68     -2.73     -0.77
+  Currency Exchange Gain (Loss)     0.33      0.72     -0.47      0.71      0.06      0.06
+  Other Non Operating Income (Ex    3.94      6.53      1.65    -13.38     -3.32     -2.53
+  Pretax Income                    35.80     23.51     32.71     34.74     30.92     34.07
+  Net Income                       27.46     18.00     25.15     26.43     22.80     26.36
+  EPS (Diluted)                     2.04      1.24      1.73      1.82      1.57      1.81
+  Depreciation & Amortization       9.67      9.80      8.87      9.22      9.58      9.64
+  Stock-Based Compensation           nan       nan       nan       nan       nan       nan
+  Operating Cash Flow              10.71     11.29     45.45     53.22     42.03     47.44
+  Capital Expenditures            -14.00    -36.01    -39.31     -9.34    -10.46     -9.01
+  Common Dividends Paid           -10.00    -10.00       nan    -20.00    -25.00    -20.00
+  Cash & Short-Term Investments    67.85     55.20     17.27      8.53      3.00      3.82
+  Receivables                      71.35     85.64     90.44     81.95     73.02     75.14
+  Inventory                        46.53     48.09     43.43     40.28     38.33     38.18
+  Total Debt                       79.17    103.52     73.79     50.53     35.73     33.07
+  Shareholders' Equity            135.79    144.23    169.93    176.73    175.13    175.06
+  Total Common Shares Outstandin   14.55     14.55     14.55     14.55     14.55     14.55
+
+[d2] EBIT_adj = min(operating income, pretax before unusual items + net interest)
+  FY 2021  revenue   234.88  EBIT_adj   32.69  (alt   36.96)  margin 13.92%
+  FY 2022  revenue   275.70  EBIT_adj   19.09  (alt   26.34)  margin  6.92%
+  FY 2023  revenue   311.96  EBIT_adj   34.90  (alt   36.08)  margin 11.19%
+  FY 2024  revenue   302.31  EBIT_adj   38.88  (alt   38.88)  margin 12.86%
+  FY 2025  revenue   273.32  EBIT_adj   33.38  (alt   33.38)  margin 12.21%
+  TTM      revenue   268.58  EBIT_adj   34.34  (alt   34.34)  margin 12.79%
+  window FY 2021..FY 2025 (5 years: cycle_window_short); median margin 12.21%; stdev 2.70% vs half median 6.11% -> cyclical=False
+  EBIT_norm (stable rule, Rev_ttm x m_norm) = 32.80m
+  cyclical-rule figure for the low case = 31.79m  {'mean_ebit_adj': 31.79, 'median_ebit_adj': 33.38, 'mean_rev_x_m_norm': 34.15}
+  latest year vs norm: TTM margin 12.79% vs median 12.21%; max year margin 13.92% (FY 2021)
+
+[d1] owner earnings (SBC is a cost; maintenance capex >= depreciation incl. right-of-use)
+  FY 2021  NI  27.46  dep  9.67  capex  14.00  maint 14.00  OE(NI basis, dWC_maint=0)  23.13  OE cash (OCF-SBC-maint-lease principal)   -8.39
+  FY 2022  NI  18.00  dep  9.80  capex  36.01  maint 22.75  OE(NI basis, dWC_maint=0)   5.05  OE cash (OCF-SBC-maint-lease principal)  -15.72
+  FY 2023  NI  25.15  dep  8.87  capex  39.31  maint 27.53  OE(NI basis, dWC_maint=0)   6.49  OE cash (OCF-SBC-maint-lease principal)   13.95
+  FY 2024  NI  26.43  dep  9.22  capex   9.34  maint  9.34  OE(NI basis, dWC_maint=0)  26.31  OE cash (OCF-SBC-maint-lease principal)   41.69
+  FY 2025  NI  22.80  dep  9.58  capex  10.46  maint 10.46  OE(NI basis, dWC_maint=0)  21.92  OE cash (OCF-SBC-maint-lease principal)   29.48
+  TTM      NI  26.36  dep  9.64  capex   9.01  maint  9.64  OE(NI basis, dWC_maint=0)  26.36  OE cash (OCF-SBC-maint-lease principal)   35.64
+  five-year cash conversion: sum CFO 162.70 / sum NI 119.84 = 136%; sum OE cash 61.01; dividends paid 65.00
+  net debt FY 2021 11.32 -> TTM 29.25; receivables/revenue 30% (FY 2021) -> 27% (FY 2025)
+  operating working capital (receivables + inventory - payables - accrued) [SP]: 2021 91.37, 2022 104.12, 2023 92.33, 2024 86.11, 2025 78.31, TTM 88.25; change 2021->2025 -13.06 on revenue change +38.44
+  (TTM accrued expenses are blank in the vendor table and count as zero there)
+  pre-tax return on tangible capital (EBIT_adj / (equity - goodwill - intangibles + net debt incl. leases)): 2021 23%, 2022 11%, 2023 16%, 2024 19%, 2025 17%; median 17%, min 11%
+  per-share growth: EPS 3-yr avg 2021-2023 1.67 -> 2023-2025 1.71 = +1.1%/yr (two-year step of overlapping averages; not a ten-year rate, which does not exist here)
+  revenue 2021 234.88 -> TTM 268.58: +3.0%/yr (4.5 yrs)
+
+[d3] bridge (ILS m): debt incl. leases 33.07 + other leases 0.00 + pension 0.83; cash 3.82, excess cash 0.00; non-operating assets taken at 0.00; NCI 0, preferred 0; tax 23%
+  base: OE_unlevered = (32.80) x (1-t) + dep 9.64 - maint 9.64 = 25.26; EPV ops 252.57; EPV equity 218.67 = 15.03 ILS/share
+  low: cyclical-rule EBIT (min of mean, median, mean revenue x median margin): EBIT 31.79 -> OE 24.48 -> equity 210.87 = 14.49 ILS/share
+  cash check: five-year mean OE cash 12.20 capitalised at r -> equity 88.12 = 6.06 ILS/share
+  high: reported TTM operating income 36.82 -> OE 28.35 -> equity 249.61 = 17.15 ILS/share
+
+[d4] DCF: g1 = min(per-share record +1.1%, 10%) = +1.1%; ROIIC (after tax) 13%; gT 2.5%, ROIIC_T >= r
+  operations 257.00; terminal share 43%; equity 223.10 = 15.33 ILS/share
+
+[d6/d7] NCAV 44.85 (3.08/sh); Dempster (PP&E at 0) 18.32 (1.26/sh); tangible book 165.55 (11.38/sh); price/tangible book 1.06
+
+[d5] EV 206.31m; EV / EBIT_norm 6.29x; pre-tax yield 15.9%
+  net debt incl. leases / EBIT_norm = 0.89x
+
+[value range]
+== Primotec Group (ILS) price 12.1100 on 2026-11-27
+  method EPV base (d3)                                  15.0264   price/value   0.81
+  method DCF (d4)                                       15.3308   price/value   0.79
+  method five-year OE cash capitalised                   6.0552   price/value   2.00
+  method spread 153%   ** above 30%: resolve first **
+  worst_case                                            6.0552   price/value   2.00
+  conservative                                         14.4903   price/value   0.84
+  base                                                 15.0264   price/value   0.81
+  optimistic                                           17.1528   price/value   0.71
+  tier B: margin 35% + data 10% + endogenous 0% = 45%
+  buy price (55% of base)                  8.2645   price/buy price 1.47
+
+[d8] growth implied by today's price (OE_0 = base OE 25.26, ROIIC 13%): -3.03% a year for ten years
+[d9] Graham yardstick on government yield ([I], looser than Graham's): earnings yield 15.0% vs 8.4%; P/E 6.7 vs cap 10.0; passes=True
+
+[result] price/base 0.81; buy line 8.26 ILS (55% of base 15.03); price/buy line 1.47
+[note] Bizportal quarterly CFO sums to less than the S&P TTM CFO; the difference could not be reconciled without the filing.
+[note] S&P shows 'Land' equal to additional paid-in capital at FY2025 (87.26m): treated as a vendor artefact, not used.
+[note] 2024 operating income of 51.56m sits above a -13.38m 'other non-operating' line; EBIT_adj takes the lower figure.

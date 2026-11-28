@@ -1,0 +1,21 @@
+== CI CIK 1739940 Cigna Group; price 272.07 USD on 2026-11-27 (Nasdaq) ==
+shares 263,502,561 at 2026-10-30 [XBRL dei]
+  DebtCurrent: 2,293m at 2026-09-30 [XBRL]
+  CommercialPaper: 500m at 2026-09-30 [XBRL]
+TTM revenue 286,317m; TTM operating income 9775.0m; TTM amortisation 1831.0m [XBRL]
+market cap 71,691m
+== LKQ CIK 1065696 LKQ CORP; price 19.86 USD on 2026-11-27 (Nasdaq) ==
+shares 252,398,077 at 2026-10-22 [XBRL dei]
+  DebtAndCapitalLeaseObligations: 3,743m at 2026-09-30 [XBRL]
+TTM revenue 13,508m; TTM operating income 648.0m; TTM amortisation Nonem [XBRL]
+market cap 5,013m
+CI EPV on first reader normalised 10,649: 207.88 per share; price/value 1.309
+CI EPV on TTM EBITA (peak in window) 11,606: 237.29 per share; price/value 1.147
+CI EPV on best year x1.10 = 12,767: 272.97 per share; price/value 0.997
+LKQ EPV on first reader normalised 1,297: 23.19 per share; price/value 0.856
+LKQ EPV on FY2022 peak EBITA 1,676: 34.19 per share; price/value 0.581
+LKQ EPV on FY2021 EBITA 1,578: 31.34 per share; price/value 0.634
+CI: EBITA for EPV = price: 12,737m; EBITA for price to leave 45% margin: 19,979m
+LKQ: EBITA for EPV = price: 1,182m; EBITA for price to leave 50% margin: 1,867m
+CI EPV on 10,649 with all 6,186m cash added (upper bound): 231.35 per share
+CI EPV on TTM 11,606 with all cash added: 260.77 per share

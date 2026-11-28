@@ -1,0 +1,75 @@
+AMERIPRISE FINANCIAL INC (AMP) CIK 820027  price 507.27 USD on 2026-11-27; r = 10% (y10 4.94% on 2026-11-27)
+Annual figures: SEC companyfacts [XBRL], latest-filed 10-K value per fiscal year; USD m.
+
+item              2016    2017    2018    2019    2020    2021    2022    2023    2024    2025
+revenue          11839   12180   12924   13103   11958   13389   14334   16096   17926   18911
+pretax            1591    2214    2484    2232    1831    4185    3931    3234    4267    4504
+tax                278     734     386     339     297     768     782     678     866     941
+ni                1313    1480    2098    1893    1534    3417    3149    2556    3401    3563
+int_borrow         241     207     245     214     162     191     198     324     329     326
+ocf               2331    1523    2597    2341    4623    3325    4407    4685    6595    8323
+capex               92     162     162     143     147     120     182     184     176     162
+dep                149     141     146     147     153     144     142     151     142     151
+sbc                134     121     144     135     146     152     170     187     193     206
+buyback           1707    1485    1630    1943    1441    2030    1978    2127    2448    2907
+dividends          479     491     506     504     497     511     534     550     574     596
+equity            6289    5995    5588    5911    6131    4837    3803    4729    5228    6549
+aoci               200     229    -291     262     629    -642   -2546   -1766   -1908    -892
+goodwill          1104    1175    1158    1167    1176    1458    1389    1410    1401    1440
+intang_fin         108     138     116     113     108     193     192     298     262     356
+intang_indef       712     714     715     710     709     917     904     915     909     804
+assets          139821  147480  137216  151828  165883  177735  158852  175191  181403  190904
+liabilities     133529  141485  131628  146099  160016  172898  155049  170462  176175  184355
+dil_sh (m)       168.2   156.7   147.7   136.0   125.7   120.0   113.7   107.8   102.9    98.2
+eps_dil           7.81    9.44   14.20   13.92   12.20   28.48   27.70   23.71   33.05   36.28
+
+Identity assets - liabilities - equity (USD m; any residual = noncontrolling/CIE equity): {2016: 3, 2017: 0, 2018: 0, 2019: -182, 2020: -264, 2021: 0, 2022: 0, 2023: 0, 2024: 0, 2025: 0}
+Identity pretax - tax - NI (USD m): {2016: 0, 2017: 0, 2018: 0, 2019: 0, 2020: 0, 2021: 0, 2022: 0, 2023: 0, 2024: 0, 2025: 0}
+
+FY    pretax margin  ROTCE ex-AOCI*  OCF/NI  capex/dep  returned/NI
+2016         13.4%            32%    1.78       0.62         1.66
+2017         18.2%            40%    1.03       1.15         1.34
+2018         19.2%            54%    1.24       1.11         1.02
+2019         17.0%            52%    1.24       0.97         1.29
+2020         15.3%            44%    3.01       0.96         1.26
+2021         31.3%           117%    0.97       0.83         0.74
+2022         27.4%            81%    1.40       1.28         0.80
+2023         20.1%            66%    1.83       1.22         1.05
+2024         23.8%            75%    1.94       1.24         0.89
+2025         23.8%            74%    2.34       1.07         0.98
+  *NI / year-end tangible equity excluding AOCI (equity - AOCI - goodwill - intangibles).
+  OCF of an insurer/bank holding company mixes policyholder and deposit flows; it is not owner cash.
+
+Growth FY2016-2025 a year: revenue 5.3%; net income 11.7%; diluted EPS 18.6%; diluted shares -5.8%
+Capital returned / net income FY2016-2025: 1.02
+
+TTM to 30.09.2026 [XBRL] (USD m): {'revenue': 20137, 'pretax': 5305, 'ni': 4162, 'sbc': 204, 'buyback': 3463, 'capex': 152}
+Balance sheet 30.09.2026 [XBRL]: equity 5110, AOCI -2642, equity ex-AOCI 7752; goodwill+intangibles (FY2025) 2600; senior notes [REL3Q] 3350
+  cover shares 86,812,469 as of 2026-10-24 (10-Q filed 2026-10-30); [REL3Q] 87.0m common at 30.09.2026
+  market cap 44037m; P/E on TTM GAAP NI 10.6; on TTM adjusted operating 10.6
+  price / tangible equity ex-AOCI 8.5x; senior notes / TTM pretax 0.63x
+
+d2: pretax margins FY2016-2025 median 19.7%; cyclical=False; normalised pretax = TTM revenue 20137 x median = 3958m
+  (pretax is after interest on the 3.35bn senior notes: for this holding company the debt is serviced inside the
+   earnings that are capitalised, so it is not deducted again in the bridge; no excess capital is added because
+   the parent's excess capital was not read.)
+  owner earnings normalised: 3958 x (1-21%) + dep 151 - maint capex 152 = 3126m (36.01/share); TTM adjusted operating 4164m
+  stress: normalised pretax 3958 with equities -20% (-758) and rates -100bp (-92) -> pretax 3108, OE 2454m
+
+d4 growth cap: min(EPS record 18.6%, reinvestment 0.0% x ROIIC 60% = 0.0%, 10%) = 0.0%
+  The business grows client assets with almost no retained capital, so the charter's reinvestment route gives
+  little growth; market-driven growth of fee assets is not capital-funded and is not credited in the base.
+EPV (no growth) per share: normalised 360.08; stressed 282.73
+DCF high g1 10.0% (business NI record) at ROIIC 60%: 660.11 (terminal share 56%)
+Sensitivity: DCF g1 5.0% (about half the NI record) at ROIIC 60%: 482.85
+Cross-check: TTM adjusted operating earnings ex-unlocking / r = 488.18 per share
+
+Value per share: low 282.73 | base 360.08 | high 660.11
+Method spread high/base - 1 = 83%: the base (charter growth cap) is trusted; the high case
+  rests on a ten-year bull market in the assets on which fees are charged.
+Tier A: required margin 30% -> highest price 252.05
+Tier B: required margin 40% -> highest price 216.05
+Price / base 1.41; chosen tier A (see memo), buy line 252.05
+Base value needed for the price to leave the Tier A margin: 724.67 (above the high case 660.11: True)
+Implied ten-year growth of normalised owner earnings at 507.27: 5.8% a year (ROIIC 60%); EPS record 18.6%, NI record 11.7%
+Implied growth on TTM adjusted operating earnings ex-unlocking: 0.7% a year

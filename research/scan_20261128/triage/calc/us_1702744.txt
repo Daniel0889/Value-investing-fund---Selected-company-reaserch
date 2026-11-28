@@ -1,0 +1,104 @@
+Triage calculation: Simply Good Foods Co (SMPL), CIK 1702744. Price 12.58 USD on 2026-11-27 (Nasdaq last sale, batch file).
+Hurdle r = 10.00% (US 10y 4.94% on 27.11.2026 + 3 pts, floor 10%). Run date 28.11.2026.
+Sources: [XBRL] SEC companyfacts; [SUB] SEC submissions; [REL4Q] FY2026 release (8-K 27.10.2026, via finviz reprint); [PX] Nasdaq.
+[check] release figures found in the saved release text: 14 of 14; not found: []
+
+RECORD, 9 fiscal years with revenue (USD m) [XBRL]. FY ends late August. Company formed July 2017 (Atkins + SPAC); Quest acquired Nov 2019; OWYN acquired June 2024.
+FY | Rev | GP | EBIT | Pretax | NI | OCF | CapEx | D&A | Dep | Amort | SBC | Impair | Restr | DilSh m | Buyback | Acq | Cash | Equity | GW | Intang | Debt | LOC tag | EBIT%
+2018 | 437.9 | 182.9 | 67.4 | 21.3 | 37.4 | 61.0 | 1.8 | 7.7 | 1.2 | 6.5 | 4.0 | 0.0 | n/a | 72.8 | 0.0 | n/a | 112.0 | 620.8 | 471.4 | 312.6 | 191.6 | n/a | 15.4%
+2019 | 523.8 | 217.7 | 72.7 | -8.5 | -25.2 | 73.0 | 1.0 | 7.6 | 1.1 | 6.5 | 5.5 | 0.0 | n/a | 80.7 | 2.1 | n/a | 266.3 | 712.9 | 471.4 | 306.1 | 190.9 | 196.5 | 13.9%
+2020 | 816.6 | 324.3 | 78.2 | 79.0 | 65.6 | 58.9 | 1.7 | 16.0 | 1.8 | 14.0 | 7.6 | 3.0 | 5.5 | 98.3 | 0.0 | n/a | 95.8 | 1,139.3 | 544.8 | 1,158.8 | 597.1 | 606.5 | 9.6%
+2021 | 1,005.6 | 409.8 | 173.7 | 80.9 | 40.9 | 132.1 | 5.9 | 18.2 | 2.3 | 15.6 | 8.3 | 0.0 | 3.8 | 97.4 | 0.0 | n/a | 75.3 | 1,188.8 | 543.1 | 1,139.0 | 451.6 | 456.5 | 17.3%
+2022 | 1,168.7 | 445.6 | 202.8 | 150.6 | 108.6 | 110.6 | 5.2 | 19.3 | 3.2 | 15.8 | 11.7 | 0.0 | 0.1 | 100.6 | 59.9 | 0.0 | 67.5 | 1,438.7 | 543.1 | 1,123.3 | 403.3 | 406.5 | 17.3%
+2023 | 1,242.7 | 453.4 | 204.9 | 175.7 | 133.6 | 171.1 | 11.6 | 20.3 | 4.4 | 15.7 | 14.5 | 0.0 | n/a | 100.9 | 16.4 | 0.0 | 87.7 | 1,571.1 | 543.1 | 1,108.1 | 281.8 | 285.0 | 16.5%
+2024 | 1,331.3 | 511.6 | 206.5 | 186.1 | 139.3 | 215.7 | 5.7 | 21.0 | 5.8 | 15.2 | 18.4 | 0.0 | n/a | 101.3 | 0.0 | -280.4 | 132.5 | 1,727.5 | 591.7 | 1,336.5 | 397.5 | 400.0 | 15.5%
+2025 | 1,450.9 | 525.7 | 156.9 | 135.9 | 103.6 | 178.5 | 20.5 | 21.4 | 6.1 | 15.1 | 15.3 | 60.9 | n/a | 101.5 | 50.9 | 1.7 | 98.5 | 1,806.8 | 590.0 | 1,261.6 | 249.1 | 250.0 | 10.8%
+2026 | 1,356.5 | 442.4 | -179.7 | -198.1 | -155.9 | 181.0 | 24.1 | 24.3 | 8.4 | 15.6 | 17.3 | 331.0 | 19.5 | 92.4 | 213.3 | 0.0 | 138.4 | 1,452.4 | 552.0 | 953.0 | 347.2 | 350.0 | -13.2%
+Debt tags present: LineOfCredit, LongTermDebt, LongTermDebtCurrent, LongTermDebtNoncurrent  (LineOfCredit = term-loan principal, not added again)
+ACCOUNTING CHECKS
+  2018: A-L-E = 51.8; GP/Rev 41.8%; Pretax-tax-NI = 0.0
+  2019: A-L-E = 0.0; GP/Rev 41.6%; Pretax-tax-NI = 0.0
+  2020: A-L-E = 0.0; GP/Rev 39.7%; Pretax-tax-NI = 0.0
+  2021: A-L-E = 0.0; GP/Rev 40.7%; Pretax-tax-NI = 0.0
+  2022: A-L-E = 0.0; GP/Rev 38.1%; Pretax-tax-NI = 0.0
+  2023: A-L-E = 0.0; GP/Rev 36.5%; Pretax-tax-NI = 0.0
+  2024: A-L-E = 0.0; GP/Rev 38.4%; Pretax-tax-NI = 0.0
+  2025: A-L-E = 0.0; GP/Rev 36.2%; Pretax-tax-NI = 0.0
+  2026: A-L-E = 0.0; GP/Rev 32.6%; Pretax-tax-NI = 0.0
+  FY2018 A-L-E 51.8 is not explained by any equity tag read (first year after the July 2017 formation): counted, not resolved.
+  FY2026 is the latest fiscal year and ends 29.08.2026: TTM = FY2026 (no later 10-Q).
+  shares 86,861,967 <- dei:EntityCommonStockSharesOutstanding 10-K filed 2026-10-27 @2026-10-22; FY2026 diluted average 92.4m (buybacks of 213.3m in FY2026 [XBRL])
+
+OWNER EARNINGS (d1): OCF - SBC - maintenance capex (capex, never below depreciation); USD m
+  2018: OCF 61.0 - SBC 4.0 - 1.8 = OE 55.2; per diluted share 0.76; OE/NI 1.48
+  2019: OCF 73.0 - SBC 5.5 - 1.1 = OE 66.4; per diluted share 0.82; OE/NI -2.63
+  2020: OCF 58.9 - SBC 7.6 - 1.8 = OE 49.5; per diluted share 0.50; OE/NI 0.75
+  2021: OCF 132.1 - SBC 8.3 - 5.9 = OE 117.9; per diluted share 1.21; OE/NI 2.88
+  2022: OCF 110.6 - SBC 11.7 - 5.2 = OE 93.7; per diluted share 0.93; OE/NI 0.86
+  2023: OCF 171.1 - SBC 14.5 - 11.6 = OE 145.1; per diluted share 1.44; OE/NI 1.09
+  2024: OCF 215.7 - SBC 18.4 - 5.8 = OE 191.5; per diluted share 1.89; OE/NI 1.37
+  2025: OCF 178.5 - SBC 15.3 - 20.5 = OE 142.6; per diluted share 1.41; OE/NI 1.38
+  2026: OCF 181.0 - SBC 17.3 - 24.1 = OE 139.7; per diluted share 1.51; OE/NI -0.90
+  median OE / NI (years with positive NI): 1.37
+RETURN ON TANGIBLE CAPITAL (EBITA before impairment / (equity - goodwill - intangibles + debt - cash))
+  2018: EBITA 73.9; tangible capital -83.7; tangible capital negative: return not meaningful (asset-light, brand-based)
+  2019: EBITA 79.2; tangible capital -140.1; tangible capital negative: return not meaningful (asset-light, brand-based)
+  2020: EBITA 95.2; tangible capital -62.9; tangible capital negative: return not meaningful (asset-light, brand-based)
+  2021: EBITA 189.3; tangible capital -117.2; tangible capital negative: return not meaningful (asset-light, brand-based)
+  2022: EBITA 218.6; tangible capital 108.1; pre-tax return 202%
+  2023: EBITA 220.6; tangible capital 113.9; pre-tax return 194%
+  2024: EBITA 221.7; tangible capital 64.3; pre-tax return 345%
+  2025: EBITA 232.9; tangible capital 105.9; pre-tax return 220%
+  2026: EBITA 166.9; tangible capital 156.2; pre-tax return 107%
+  CAGR FY2021-FY2026 revenue: 6.17%
+  CAGR FY2021-FY2026 revenue per diluted share: 7.29%
+  CAGR FY2021-FY2026 OE per diluted share: 4.54%
+  CAGR FY2021-FY2026 diluted shares: -1.05%
+
+BRANDS (net sales USD m) [REL4Q]
+  atkins: FY2025 420.8 -> FY2026 332.7 (-20.9%); Q4 retail takeaway approx -23%
+  quest: FY2025 863.6 -> FY2026 869.7 (+0.7%); Q4 retail takeaway approx -2%
+  owyn: FY2025 137.0 -> FY2026 123.8 (-9.7%); Q4 retail takeaway approx -7%
+  quest share of FY2026 net sales 64.1%
+  atkins share of FY2026 net sales 24.5%
+  owyn share of FY2026 net sales 9.1%
+  FY2026 vs FY2025: net sales -6.5%; Adjusted EBITDA -18.8%; gross margin 32.6% vs 36.2%
+
+NORMALISED EBITA (d2). One-offs removed first: impairments (FY2025 60.9, FY2026 331.0) are added back (endogenous add-back,
+  burden of proof per d2). Restructuring and integration are NOT added back (they recur: restructuring tagged in FY2020, 2021, 2022, 2026).
+  EBITA_adj: 2018 73.9, 2019 79.2, 2020 95.2, 2021 189.3, 2022 218.6, 2023 220.6, 2024 221.7, 2025 232.9, 2026 166.9
+  margin:    2018 16.9%, 2019 15.1%, 2020 11.7%, 2021 18.8%, 2022 18.7%, 2023 17.8%, 2024 16.7%, 2025 16.1%, 2026 12.3%
+  charter test: cyclical = False; m_norm 16.65%; stable rule Rev_FY2026 x m_norm = 225.9 (POST-CURE: FY2026 revenue at the median margin)
+  FY2026 EBITA_adj 166.9 = 0.74 x normalised: a trough relative to the median margin
+  FY2027 guide low: Adj EBITDA 194.2 (-14.0%) - SBC 17.3 - dep 8.4 = EBITA 168.6
+  FY2027 guide mid: Adj EBITDA 199.9 (-11.5%) - SBC 17.3 - dep 8.4 = EBITA 174.2
+  FY2027 guide high: Adj EBITDA 205.5 (-9.0%) - SBC 17.3 - dep 8.4 = EBITA 179.9
+  FY2027 sales guide 1,125.9 to 1,180.2; implied EBITA margin at mid 15.1%
+  The guide excludes restructuring (adjusted figure): it is the forward figure most favourable to the company.
+
+EPV (d3): tax 25% (company's assumed statutory rate [REL4Q]); dep 8.4; maint capex 17.5 (FY2027 capex guide midpoint, above dep)
+  excess cash: cash 138.4 vs two months of costs 198.3 -> 0.0
+  debt: term loan principal 350.0 (carrying 347.2); operating leases 50.3 not deducted (US GAAP: cost inside EBIT); no NCI, no preferred
+  post_cure_median_margin: EBITA 225.9 -> OE_u 160.3 -> EPV ops 1,603.2 -> equity/share 14.43
+  fy27_guide_high: EBITA 179.9 -> OE_u 125.8 -> EPV ops 1,258.0 -> equity/share 10.45
+  fy27_guide_mid: EBITA 174.2 -> OE_u 121.6 -> EPV ops 1,215.6 -> equity/share 9.97
+  fy27_guide_low: EBITA 168.6 -> OE_u 117.3 -> EPV ops 1,173.3 -> equity/share 9.48
+  fy26_actual: EBITA 166.9 -> OE_u 116.1 -> EPV ops 1,160.6 -> equity/share 9.33
+  decline case (guide low, then -10%): EBITA 151.7 -> equity/share 8.02
+
+DCF (d4): tangible capital 159.0 (small: returns on it are not a constraint); ROIIC proxy on total capital incl. acquired goodwill = 10.2%
+  growth record: revenue per share CAGR FY2021-26 7.29%; but FY2027 sales guided -17% to -13%; g1 used 3.00% (high case only)
+  post-cure OE, g1 3.0%: 14.50/share (terminal share 53%)
+  FY2027-guide OE, g1 0%: 9.97/share
+
+VALUE RANGE per share: low 9.48 (EPV, FY2027 guide low) | base 14.43 (EPV, post-cure: FY2026 sales at the 9-year median margin) | high 14.50 (DCF post-cure, g1 3%)
+  post-cure EPV vs FY2027-guide EPV: 45% apart (> 30%): the base is the generous one; the guide EPV 9.97 is what the company itself forecasts for next year
+  Tier D on underlying B (pre-tax return on tangible capital above 100% since FY2022, but net debt / post-cure EBITA 0.9x and pricing power in question: price rise with elasticity guided above one [EW]): base 45% + data 5% (9 years) + endogenous add-back 10% = 60%; notes []
+  (if underlying A were granted: margin 50%, max price 7.21)
+  highest price that leaves the margin: 5.77 USD (on base 14.43), dated 2026-11-27; price / base 0.87; price / max 2.18
+  market cap 1,092.7; EV 1,442.7; EV / post-cure EBITA 6.4x; EV / FY2027-guide EBITA 8.3x; EV / FY2026 Adj EBITDA 6.4x
+  P/E on FY2026 adjusted EPS 7.4x (company's adjusted EPS adds back D&A and SBC)
+  implied ten-year growth (d8) at 12.58: from FY2027-guide OE 11.74%/yr; from post-cure OE -1.57%/yr
+  leverage: term loan / FY2027-guide EBITA 2.0x; EBITA / guided interest 9.2x
+  [PX] 2513 closes 20161128-20261125; 3-year high 42.69, low 9.43; price / 3y high 0.29
+RESULT {"value_low": 9.48, "value_base": 14.43, "value_high": 14.5, "max_price": 5.77, "price_to_base": 0.872, "margin": 0.6, "implied_growth_from_guide": 0.1174, "implied_growth_post_cure": -0.0157, "years": 9, "epv_guide_mid": 9.97}

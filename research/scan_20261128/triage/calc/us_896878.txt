@@ -1,0 +1,206 @@
+TRIAGE CALCULATION  INTUIT INC.  (INTU)  CIK 896878
+run date 2026-11-28; source: SEC XBRL companyfacts (data.sec.gov, saved 28.11.2026), entity 'INTUIT INC.'
+price 271.94 USD on 2026-11-27 (Nasdaq last sale (batch file, screen row)); hurdle r = max(10%, 4.94% + 3) = 10%  [US Treasury daily par yield curve, 10-year, 2026-11-27]
+units: USD millions unless stated
+
+FISCAL-YEAR RECORD (10-K annual facts; latest filing wins)
+item                          2016-07  2017-07  2018-07  2019-07  2020-07  2021-07  2022-07  2023-07  2024-07  2025-07  2026-07
+revenue                         4,694    5,196    6,025    6,784    7,679    9,633   12,726   14,368   16,285   18,831   21,448
+gross profit                      n/a      n/a      n/a      n/a      n/a      n/a      n/a      n/a      n/a      n/a      n/a
+operating income (EBIT)         1,242    1,418    1,560    1,854    2,176    2,500    2,571    3,141    3,630    4,923    5,884
+  endog.: RestructuringCharge      n/a      n/a      n/a      n/a      n/a      n/a        0        0      223       15      293
+  endog.: GoodwillImpairmentL        0        0        0        0        0        0        0        0        0        0        0
+pre-tax income                  1,203    1,390    1,566    1,881    2,198    2,556    2,542    2,989    3,550    4,834    6,017
+income tax                        397      405      237      324      372      494      476      605      587      965    1,451
+net income                        979      985    1,329    1,557    1,826    2,062    2,066    2,384    2,963    3,869    4,566
+operating cash flow             1,460    1,599    2,112    2,324    2,414    3,250    3,889    5,046    4,884    6,207    8,838
+capex (PP&E + software)           522      230      124      155      137      125      229      260      250      124      221
+D&A total (cash-flow tag)         195      214      228      199      189      166      187      160      159      172      187
+  amort. acquired intang.          34       14       21       26       28      196      556      646      629      637      659
+  depreciation (derived)          195      214      228      199      189      166      187      160      159      172      187
+stock-based compensation          281      326      382      401      435      753    1,308    1,712    1,940    1,968    2,056
+acquisitions (cash)                 0        0      363       64        0    3,064    5,682       33       83      184        0
+buybacks (cash)                 2,264      839      272      556      323    1,005    1,861    1,967    1,988    2,772    5,412
+dividends (cash)                  318      353      407      501      561      646      774      889    1,034    1,189    1,347
+diluted shares (m)              265.0    261.0    261.0    264.0    264.0    273.0    284.0    283.0    284.0    283.0    277.0
+cash + short-term inv.          1,080      777    1,716    2,740    7,050    3,870    3,281    3,662    4,074    4,552    7,200
+debt (LongTermDebt+LineOfCredit)      488      438      388      386    2,031    2,034    6,914    6,120    6,038    6,987    8,639
+operating+finance leases          n/a      n/a      n/a      n/a      267      446      626      569      529      666      752
+goodwill                        1,282    1,295    1,611    1,655    1,654    5,613   13,736   13,780   13,844   13,980   13,981
+intangibles                        44       22       61       54       28    3,252    7,061    6,419    5,820    5,302    4,642
+net PP&E                        1,031    1,030      812      780      734      780      888      969    1,009      961    1,023
+equity (parent)                 1,492    1,699    2,816    3,749    5,106    9,869   16,441   17,269   18,436   19,710   18,992
+minority interest                 n/a      n/a      n/a      n/a      n/a      n/a      n/a      n/a      n/a      n/a      n/a
+total assets                    4,250    4,068    5,134    6,283   10,931   15,516   27,734   27,780   32,132   36,958   36,786
+total liabilities               3,089    2,714    2,318    2,534    5,825    5,647   11,293   10,511   13,696   17,248   17,794
+
+Other debt tags present at the latest dates (for double-count check):
+  LongTermDebtCurrent                          2026-04-30:750  2026-07-31:1,249  2026-10-31:500
+  LongTermDebtNoncurrent                       2026-04-30:5,412  2026-07-31:6,420  2026-10-31:6,422
+  ShortTermBorrowings                          2015-07-31:0  2016-01-31:245
+  SeniorNotes                                  2016-07-31:500  2016-10-31:500  2017-01-31:500
+  DebtInstrumentCarryingAmount                 2026-04-30:6,200  2026-07-31:7,720  2026-10-31:6,970
+  LongTermDebt                                 2026-04-30:6,162  2026-07-31:7,669  2026-10-31:6,922
+  LineOfCredit                                 2025-07-31:1,014  2026-07-31:970  2026-10-31:970
+
+ACCOUNTING IDENTITIES (difference, USD m)
+  2016-07-31: A-L-E-NCI=-331  Rev-COGS-GP=n/a  PBT-tax-NI=-173
+  2017-07-31: A-L-E-NCI=-345  Rev-COGS-GP=n/a  PBT-tax-NI=0
+  2018-07-31: A-L-E-NCI=0  Rev-COGS-GP=n/a  PBT-tax-NI=0
+  2019-07-31: A-L-E-NCI=0  Rev-COGS-GP=n/a  PBT-tax-NI=0
+  2020-07-31: A-L-E-NCI=0  Rev-COGS-GP=n/a  PBT-tax-NI=0
+  2021-07-31: A-L-E-NCI=0  Rev-COGS-GP=n/a  PBT-tax-NI=0
+  2022-07-31: A-L-E-NCI=0  Rev-COGS-GP=n/a  PBT-tax-NI=0
+  2023-07-31: A-L-E-NCI=0  Rev-COGS-GP=n/a  PBT-tax-NI=0
+  2024-07-31: A-L-E-NCI=0  Rev-COGS-GP=n/a  PBT-tax-NI=0
+  2025-07-31: A-L-E-NCI=0  Rev-COGS-GP=n/a  PBT-tax-NI=0
+  2026-07-31: A-L-E-NCI=0  Rev-COGS-GP=n/a  PBT-tax-NI=0
+
+LATEST TWELVE MONTHS (FY + YTD - prior YTD)
+  rev                                  21,917   Revenues: FY2026-07-31 0000896878-26-000037 + YTD to 2026-10-31 0000896878-26-000045 - YTD to 2025-10-31 0000896878-26-000045
+  gp                                      n/a   GrossProfit: absent
+  ebit                                  6,218   OperatingIncomeLoss: FY2026-07-31 0000896878-26-000037 + YTD to 2026-10-31 0000896878-26-000045 - YTD to 2025-10-31 0000896878-26-000045
+  pretax                                  n/a   IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest: no year-to-date fact under this tag
+  tax                                   1,607   IncomeTaxExpenseBenefit: FY2026-07-31 0000896878-26-000037 + YTD to 2026-10-31 0000896878-26-000045 - YTD to 2025-10-31 0000896878-26-000045
+  ni                                    4,815   NetIncomeLoss: FY2026-07-31 0000896878-26-000037 + YTD to 2026-10-31 0000896878-26-000045 - YTD to 2025-10-31 0000896878-26-000045
+  ocf                                   9,263   NetCashProvidedByUsedInOperatingActivities: FY2026-07-31 0000896878-26-000037 + YTD to 2026-10-31 0000896878-26-000045 - YTD to 2025-10-31 0000896878-26-000045
+  sbc                                   2,008   ShareBasedCompensation: FY2026-07-31 0000896878-26-000037 + YTD to 2026-10-31 0000896878-26-000045 - YTD to 2025-10-31 0000896878-26-000045
+  acq                                     126   PaymentsToAcquireBusinessesNetOfCashAcquired: FY2026-07-31 0000896878-26-000037 + YTD to 2026-10-31 0000896878-26-000045 - YTD to 2025-10-31 0000896878-26-000045
+  buyb                                  6,030   PaymentsForRepurchaseOfCommonStock: FY2026-07-31 0000896878-26-000037 + YTD to 2026-10-31 0000896878-26-000045 - YTD to 2025-10-31 0000896878-26-000045
+  capex_PaymentsToAcquirePropertyPlantAndEquipment      212   PaymentsToAcquirePropertyPlantAndEquipment: FY2026-07-31 0000896878-26-000037 + YTD to 2026-10-31 0000896878-26-000045 - YTD to 2025-10-31 0000896878-26-000045
+  capex_PaymentsToDevelopSoftware          46   PaymentsToDevelopSoftware: FY 2026-07-31 (0000896878-26-000037)
+  amort_AmortizationOfIntangibleAssets      485   AmortizationOfIntangibleAssets: FY2026-07-31 0000896878-26-000037 + YTD to 2026-10-31 0000896878-26-000045 - YTD to 2025-10-31 0000896878-26-000045
+  amort_CostOfGoodsAndServicesSoldAmortization      174   CostOfGoodsAndServicesSoldAmortization: FY2026-07-31 0000896878-26-000037 + YTD to 2026-10-31 0000896878-26-000045 - YTD to 2025-10-31 0000896878-26-000045
+  endo_RestructuringCharges               304   RestructuringCharges: FY2026-07-31 0000896878-26-000037 + YTD to 2026-10-31 0000896878-26-000045 - YTD to 2025-10-31 0000896878-26-000045
+  endo_GoodwillImpairmentLoss               0   GoodwillImpairmentLoss: FY 2026-07-31 (0000896878-26-000037)
+  depr                                    190   Depreciation: FY2026-07-31 0000896878-26-000037 + YTD to 2026-10-31 0000896878-26-000045 - YTD to 2025-10-31 0000896878-26-000045
+  pretax TTM derived as NI + tax = 6,422
+  capex TTM 258; depreciation TTM (derived) 190; one-offs TTM 0; endogenous TTM 304
+  balance sheet 2026-10-31: cash+STI 5,321 (Cash + DebtSecuritiesAvailableForSaleExcludingAccruedInterestCurrent); debt 7,892 (LongTermDebt+LineOfCredit); leases 789; NCI 0; preferred 0; goodwill 14,077; intangibles 4,517; equity 18,235
+
+SHARES: cover page 264.0m as of 2026-11-12 (10-Q 0000896878-26-000045, filed 2026-11-19)
+  previous cover counts: 2025-08-26 278.8m; 2025-11-13 278.4m; 2026-02-20 276.6m; 2026-05-14 273.5m; 2026-08-31 267.2m
+  latest quarter diluted weighted shares 268.0m (quarter to 2026-10-31)
+  buybacks TTM 6,030 USD m: no split or issue found in the cover-count path (falls each quarter)
+
+LEADING INDICATORS (contracted revenue) AND PRICE PATH
+  RevenueRemainingPerformanceObligation: absent
+  ContractWithCustomerLiabilityCurrent: 2025-10-31:1,045  2026-01-31:1,141  2026-04-30:1,055  2026-07-31:1,072  2026-10-31:1,099   year-on-year 5.2%
+  RestructuringCharges year-to-date to 2026-10-31 (91 days): 11  (0000896878-26-000045) - left in EBIT (not added back)
+  Nasdaq daily closes on disk: 2513 rows, 2016-11-28 to 2026-11-25 (last close 271.72)
+  52-week high 676.55 low 255.07; 3-year high 807.39; ten-year low 113.26
+  price 271.94 = 40% of the 52-week high, 34% of the 3-year high
+
+OWNER EARNINGS (d1; SBC is a cost; MaintCapEx = max(CapEx - GrowthCapEx, Dep))
+  FY end           NI    Dep  Amort  CapEx  Maint      OE  OCF-SBC-M   OE/sh FCF-SBC/NI
+  2017-07-31      985    214     14    230    214     999      1,059    3.83       1.06
+  2018-07-31    1,329    228     21    124    228   1,350      1,502    5.17       1.21
+  2019-07-31    1,557    199     26    155    199   1,583      1,724    6.00       1.14
+  2020-07-31    1,826    189     28    137    189   1,854      1,790    7.02       1.01
+  2021-07-31    2,062    166    196    125    166   2,258      2,331    8.27       1.15
+  2022-07-31    2,066    187    556    229    187   2,622      2,394    9.23       1.14
+  2023-07-31    2,384    160    646    260    160   3,030      3,174   10.71       1.29
+  2024-07-31    2,963    159    629    250    159   3,592      2,785   12.65       0.91
+  2025-07-31    3,869    172    637    124    172   4,506      4,067   15.92       1.06
+  2026-07-31    4,566    187    659    221    187   5,225      6,595   18.86       1.44
+
+RETURN ON TANGIBLE CAPITAL (pre-tax EBIT_adj / tangible capital employed)
+  tangible capital = (current assets - cash&STI) - (current liabilities - current debt) + net PP&E
+  2016-07-31: EBIT_adj   1,242  tangible capital     -686  capital negative: the business runs on customers' prepayments
+  2017-07-31: EBIT_adj   1,418  tangible capital     -276  capital negative: the business runs on customers' prepayments
+  2018-07-31: EBIT_adj   1,560  tangible capital     -225  capital negative: the business runs on customers' prepayments
+  2019-07-31: EBIT_adj   1,854  tangible capital     -332  capital negative: the business runs on customers' prepayments
+  2020-07-31: EBIT_adj   2,176  tangible capital   -1,865  capital negative: the business runs on customers' prepayments
+  2021-07-31: EBIT_adj   2,500  tangible capital     -588  capital negative: the business runs on customers' prepayments
+  2022-07-31: EBIT_adj   2,571  tangible capital     -477  capital negative: the business runs on customers' prepayments
+  2023-07-31: EBIT_adj   3,141  tangible capital     -926  capital negative: the business runs on customers' prepayments
+  2024-07-31: EBIT_adj   3,630  tangible capital     -379  capital negative: the business runs on customers' prepayments
+  2025-07-31: EBIT_adj   4,923  tangible capital      146  return 3372%
+  2026-07-31: EBIT_adj   5,884  tangible capital      220  return 2675%
+  years with negative tangible capital: 9 of 11; positive-capital years' returns: 3372%, 2675%
+  alternative: tangible invested capital = equity + debt + leases - cash&STI - goodwill - intangibles
+    2022-07-31: -97
+    2023-07-31: 97 -> pre-tax 3238%
+    2024-07-31: 1,265 -> pre-tax 287%
+    2025-07-31: 3,529 -> pre-tax 140%
+    2026-07-31: 2,560 -> pre-tax 230%
+
+PER-SHARE GROWTH
+  owner earnings per share, 3-yr averages 2017-2019 -> 2024-2026 (7 yrs): 5.00 -> 15.81, CAGR 17.9%
+  EPS diluted (NI/diluted shares), 3-yr averages: CAGR 15.8%
+  revenue CAGR 2016-2026 16.4%; revenue per share 15.9%; diluted shares 0.4% a year
+  revenue growth latest FY 13.9%; TTM vs latest FY 2.2%
+  latest quarter revenue 4,354 (to 2026-10-31) vs 3,885 a year earlier: 12.1%
+
+NORMALISED EBIT (d2)
+  window 2017:27.3%, 2018:25.9%, 2019:27.3%, 2020:28.3%, 2021:26.0%, 2022:20.2%, 2023:21.9%, 2024:22.3%, 2025:26.1%, 2026:27.4%
+  median margin 26.05%; stdev 2.79%; cyclical (stdev > median/2 or a loss): False
+  EBIT_norm = TTM revenue 21,917 x 26.05% = 5,709
+  TTM EBIT_adj margin 28.37% (EBIT_adj TTM 6,218); last-3-FY mean margin 25.29%
+  latest year vs norm: TTM margin / median = 1.09  (margin expanded with scale; d2 'margin expansion')
+  effective tax rates last 5 FY: 18.7%, 20.2%, 16.5%, 20.0%, 24.1%; t used = max(21% federal statutory, median) = 21.0%  [state tax not added: stated departure]
+
+EARNINGS-POWER VALUE (d3)
+  MaintCapEx TTM = max(CapEx 258 - growth capex, Dep 190) = 230
+  OE_unlevered_norm = (EBIT_norm 5,709 + Amort_acq 659) x (1-21.0%) + Dep - Maint = 4,991
+  EPV operations at r=10%: 49,906
+  bridge: + excess cash 2,704 (cash 5,321 - 2 months of costs 2,616) - debt 7,892 - leases 789 - NCI 0 - preferred 0
+  EPV equity 43,929  per share 166.39  (price/EPV 1.63)
+  EPV per share on last-3-FY margin: 161.41;  on TTM EBIT_adj: 181.62
+  cross-check: OCF - SBC - Maint TTM = 9,263 - 2,008 - 230 = 7,025 (vs OE_unlevered_norm 4,991); market cap 71,796 -> owner-earnings yield 9.8%
+
+TEN-YEAR DCF (d4)
+  reinvestment 2022-2026 (capex - dep + acquisitions) 6,201; sum NOPAT 15,918; reinvestment rate 39.0%
+  increase in NOPAT 2,673 -> incremental return 43%
+  g1 = min(per-share record 15.8% [lower of OE/sh and EPS], reinvestment x return 16.8%, 10%) = 10.0%
+  ROIIC used in the reinvestment charge: min(measured, 50% [assumed cap]) = 43%
+  base: OE0 4,991, g1 10.0%, gT 2.5%: operations 88,236, terminal share 58%
+  DCF equity per share 311.57  (price/DCF 0.87)
+  half growth (5.0%) on OE_norm: 225.80;  full growth on last-3-FY margin: 302.77
+  SCENARIO on management guidance (not a record figure): EBIT 7,449 [FY2027 (to 31.07.2027); GAAP operating income guidance, Q1 FY2027 earnings release, 8-K 0000896878-26-000043, 19.11.2026; excludes the pending Mailchimp sale]
+    -> EPV 218.46/sh; DCF at g1 10% 403.63/sh; lane A line on it 302.72
+  sensitivity r +/-1pt, g +/-2pt: r9% g8%:315; r9% g10%:361; r9% g12%:361; r10% g8%:273; r10% g10%:312; r10% g12%:312; r11% g8%:240; r11% g10%:272; r11% g12%:272
+
+PRE-TAX RULE (d5): EV 75,156 = mcap 71,796 + debt + leases - cash; EV/EBIT_norm 13.2x (pre-tax yield 7.6%); EV/TTM EBIT_adj 12.1x
+ASSET VALUES (d6/d7): NCAV -3,376 (-12.79/sh); tangible book -359 (-1.36/sh): not an asset case
+REVERSE DCF (d8): growth implied by EV at r=10% on OE_norm 4,991: 7.3% a year for ten years (reinvestment at 43%); free growth: 5.8%
+  vs record: OE/share 17.9%, EPS 15.8%, revenue/share 15.9%
+  on TTM EBIT_adj earnings power instead: 6.0%
+
+TIER AND MARGIN (d11)
+  net debt with leases 3,360 = 0.59x EBIT_norm (Tier A test: <= 1x)
+  history: 11 fiscal years in XBRL (2016-07-31 to 2026-07-31)
+  tangible capital negative in 9/11 years; positive-year pre-tax returns min 2675%
+  lane A: tier A margin 25% -> max price on base
+  lane D: tier D/A margin 35% -> max price on base
+
+VALUE RANGE (per share)
+  EPV 166.39; DCF 311.57; spread 87%  ** above 30% **
+  DCF on TTM EBIT_adj earnings power: 338.50
+  choice: base = DCF. The EPV is a no-growth floor; the record shows the incremental return far above r
+  (growth with little capital) and per-share growth above 10%, so d3 says growth adds value; the DCF caps it at
+  10% (or the record) and charges the reinvestment. Low = EPV; high = the higher of the DCF on
+  the last-3-FY margin and the DCF on TTM EBIT_adj.
+== INTUIT INC. lane A (USD) price 271.9400 on 2026-11-27
+  method EPV (no growth, median margin)                166.3892   price/value   1.63
+  method DCF base (d4)                                 311.5698   price/value   0.87
+  method spread 87%   ** above 30%: resolve first **
+  worst_case                                          166.3892   price/value   1.63
+  conservative                                        166.3892   price/value   1.63
+  base                                                311.5698   price/value   0.87
+  optimistic                                          338.5041   price/value   0.80
+  tier A: margin 25% + data 0% + endogenous 0% = 25%
+  buy price (75% of base)                233.6773   price/buy price 1.16
+== INTUIT INC. lane D (USD) price 271.9400 on 2026-11-27
+  method EPV (no growth, median margin)                166.3892   price/value   1.63
+  method DCF base (d4)                                 311.5698   price/value   0.87
+  method spread 87%   ** above 30%: resolve first **
+  worst_case                                          166.3892   price/value   1.63
+  conservative                                        166.3892   price/value   1.63
+  base                                                311.5698   price/value   0.87
+  optimistic                                          338.5041   price/value   0.80
+  tier D: margin 35% + data 0% + endogenous 0% = 35%
+  buy price (65% of base)                202.5203   price/buy price 1.34
+
+SUMMARY  low 166.39  base 311.57  high 338.50  price 271.94 (2026-11-27)  price/base 0.87
+SUMMARY  lane A max price 233.68; implied growth 7.3%

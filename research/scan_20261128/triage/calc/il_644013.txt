@@ -1,0 +1,75 @@
+== פלרם (TASE 644013), price ILS 36.00 on 2026-11-27; r = 10% (ILS)
+
+-- 1. Consistency checks
+  market value from price x shares (ILS m)                           926.12
+  market value on Bizportal (ILS m)                                  926.12
+  difference                                                         -0.000%
+  EBIT FY 2023: filing vs vendor (ILS m)                             212 vs 203.19  (-4.2%)
+  EBIT FY 2024: filing vs vendor (ILS m)                             305 vs 304.04  (-0.3%)
+  EBIT FY 2025: filing vs vendor (ILS m)                             227 vs 226.68  (-0.1%)
+  TTM revenue: Bizportal quarters vs stockanalysis TTM               1,582.9 vs 1,583.0
+  TTM operating profit: Bizportal quarters vs stockanalysis          168.0 vs 167.6
+  equity to owners 30.09.2026: Bizportal vs vendor (ILS m)           1,256.3 vs 1,256.0
+
+-- 2. The record, FY2021-FY2025 (EBIT: filing for 2023-25, vendor for 2021-22) and TTM to 30.09.2026
+  year          rev    EBIT  margin      NI     OCF  capex  lease    D&A   OE d1 OCF/NI   ROTC   EPS
+  FY 2021     1,817   304.8   16.8%   188.4   168.9   53.0   21.5   52.2   166.1   0.90  32.2%  7.32
+  FY 2022     1,812   154.8    8.5%   154.4    31.9   41.7   24.4   60.6   148.9   0.21  14.1%  6.00
+  FY 2023     1,718   212.0   12.3%   164.3   313.4   26.5   26.1   59.8   164.3   1.91  21.9%  6.39
+  FY 2024     1,868   305.0   16.3%   231.7   220.1   31.8   26.2   64.7   231.7   0.95  26.2%  9.01
+  FY 2025     1,726   227.0   13.2%   176.3   273.2   45.5   26.4   74.3   176.3   1.55  20.5%  6.85
+  TTM revenue / EBIT reported / EBIT less one-off income             1,583 / 167.6 / 153.4
+  TTM margin after removing the one-off                              9.7%
+  cash conversion FY21-25: sum OCF / sum NI                          1.10
+  cash conversion FY21-25: sum (OCF - capex - lease principal) / sum NI 0.75
+  acquisitions paid FY21-25 (ILS m)                                  200.99
+  dividends paid FY21-25 (ILS m) / sum NI                            360 / 915
+  EPS growth a year FY2021-25 (shares unchanged)                     -1.6%
+  revenue growth a year FY2021-25                                    -1.3%
+  median ROTC (pre-tax EBIT / NWC + PP&E incl. right-of-use)         21.9%
+  lowest ROTC in window                                              14.1%
+  tangible book to owners 30.09.2026 (ILS m) / per share             1,047.6 / 40.72
+
+-- 3. Normalised EBIT (d2), window FY2021-FY2025 (five years: cycle_window_short)
+  margins                                                            16.8%, 8.5%, 12.3%, 16.3%, 13.2%
+  m_norm (median)                                                    13.15%
+  cyclical by the d2 test                                            False
+  EBIT_norm (ILS m)                                                  208.19
+  latest year vs norm: TTM adj. EBIT / EBIT_norm                     0.74
+  effective tax FY21-25 (vendor)                                     17.8%
+
+-- 4. Equity bridge at 30.09.2026 (d3; filing balance sheet, ILS m)
+  cash + short-term investments                                      370.86
+  excess cash (above two months of operating costs)                  134.95
+  bank credit                                                        0.20
+  lease liabilities (ILS 108m of them to the controlling kibbutz at 31.12.2025) 233.99
+  liabilities to buy subsidiary shares + contingent consideration    28.23
+  employee benefit liabilities                                       4.36
+  minorities share of group net profit FY21-25 (Covestro 20% of Palram-Platov etc.) 6.6%
+  NCI at book (vendor)                                               134.27
+
+-- 5. Values (ILS per share; shares from Bizportal)
+  EPV base: EBIT_norm, effective tax                                 56.18   price/value 0.64
+  EPV low: TTM EBIT less one-off, 23% tax                            35.56   price/value 1.01
+  EPV high: mean EBIT FY21-25, effective tax                         66.58   price/value 0.54
+  DCF (d4): g1 = -1.6% (EPS record), gT 2.5%                         49.22   price/value 0.73
+  unlevered owner earnings at EBIT_norm (ILS m)                      171.14
+  EPV operations (ILS m) / NCI deducted                              1,711.4 / 134.3
+  spread between highest and lowest case                             87%
+  EPV base vs DCF                                                    +14%
+  NCAV 30.09.2026 (ILS m) / per share (before NCI)                   666.7 / 25.91
+
+-- 6. Tier, margin, the line (d11) and implied growth (d8)
+  median ROTC / lowest / net debt incl. leases to EBIT_norm          21.9% / 14.1% / -0.52x
+  tier B: margin 35% + data 5% = 40%; buy fraction                   60%
+  highest price that leaves the margin on base (ILS)                 33.71
+  price / that line                                                  1.07
+  if Tier D (B franchise, cure of Canopia/4U): margin / line         50% / 28.09
+  EV of operations at the price (ILS m)                              1,192.22
+  implied ten-year growth of owner earnings at EBIT_norm (d8)        -5.5%
+  implied growth from TTM-adjusted owner earnings                    +0.3%
+  EV / EBIT_norm (d5)                                                5.7x
+  P/E on TTM NI to owners / on mean FY21-25 NI                       8.1 / 5.1
+
+-- 7. Summary
+{"low": 35.56, "base": 56.18, "high": 66.58, "tier": "B", "required_margin": 0.39999999999999997, "line": 33.71, "price_to_base": 0.641, "implied_growth": -0.0547}
