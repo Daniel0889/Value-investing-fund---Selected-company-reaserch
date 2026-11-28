@@ -223,6 +223,18 @@ def build_markets(wb: Workbook, inp: dict) -> tuple[Sheet, dict]:
     return S, refs
 
 
+def studied_status_he(status: str) -> str:
+    if status.startswith("unchanged (NO_THESIS)"):
+        return "ללא שינוי (המחקר לא מצא תזה)"
+    if status.startswith("unchanged"):
+        return "ללא שינוי"
+    if "below base" in status:
+        return "המחיר ירד אל מתחת לשווי הבסיס, עדיין מעל קו הקנייה"
+    if "below the bear value" in status:
+        return "המחיר מתחת לתרחיש הפסימי, עדיין מעל קו הקנייה"
+    return status
+
+
 def build_studied(wb: Workbook, inp: dict) -> Sheet:
     S = Sheet(wb, "חברות שנחקרו", [34, 9, 12, 13, 13, 12, 13, 13, 12, 12, 12, 14, 52])
     S.title_rows("שש החברות שכבר נחקרו, במחיר העדכני",
@@ -250,7 +262,7 @@ def build_studied(wb: Workbook, inp: dict) -> Sheet:
             S.put(f"H{r}", "אין (NO_THESIS)")
             S.put(f"K{r}", "אין קו")
             S.put(f"L{r}", "אין קו")
-        S.put(f"M{r}", n["status"], comment=n["status_reason"])
+        S.put(f"M{r}", studied_status_he(n["status"]), comment=n["status_reason"])
         S.row += 1
     S.blank()
     S.text("תא כתום: מחיר ממקור משני או מהעיתונות, לא מאומת מול הבורסה.", italic=True)
@@ -395,6 +407,48 @@ def build_candidates(wb: Workbook, title: str, head: str, rows: list[dict], cols
     return S
 
 
+STATUS_HE = {
+    "lens": "עבר מבחן סינון: סיבה לקרוא על החברה",
+    "route": "עבר מסלול ייעודי (בנק, ביטוח, נדל\"ן מניב, אשראי): סיבה לקרוא",
+    "watchlist": "רשימת מעקב",
+    "no_lens": "נבחן ולא עבר אף מבחן",
+    "no_facts": "אין נתוני XBRL זמינים",
+    "below_floor": "מתחת לרצפת הסחירות",
+    "liquidity_unmeasured": "הסחירות לא נמדדה",
+    "excluded": "הוחרג לפי כללי הסינון",
+    "dropped_by_design": "לא נסרק במכוון",
+    "quarantined": "בהסגר: נתון חסר או חשוד, לא נפסל ולא עבר",
+    "routed_no_mechanical_list": "מסלול בלי רשימה מכנית",
+    "route_no_pass": "נבחן במסלול ייעודי ולא עבר",
+    "no_identifier": "שורה חסויה בקובץ המקור, ללא מזהה",
+    "bizportal_page_missing": "דף הנייר לא נמצא",
+}
+DETAIL_HE = {
+    "chronic_dilution": "דילול כרוני", "history_gate": "היסטוריה קצרה מדי", "out_of_mandate": "מחוץ למנדט",
+    "fund": "קרן", "spac": "SPAC", "neg_equity_debt": "הון שלילי עם חוב", "stale": "דוחות ישנים", "trust": "נאמנות",
+    "preferred": "מניית בכורה", "debt": "נייר חוב", "unit": "יחידה", "shell": "שלד בורסאי", "security_type": "סוג נייר",
+    "price_undated": "מחיר בלי תאריך מסחר", "nonpositive_equity": "הון לא חיובי", "persistent_losses": "הפסדים מתמשכים",
+    "pre_profit_biotech": "ביוטק לפני רווח", "operating_loss_ttm": "הפסד תפעולי בשנה האחרונה",
+    "ifrs_not_loaded": "מדווחת IFRS, הנתונים לא נטענו", "holdco_nav_not_built": "חברת אחזקות, NAV לא נבנה",
+    "routing_undetermined": "מסלול לא נקבע", "late_filer": "מאחרת בדיווח", "identity_fail": "זהות חשבונאית לא מתקיימת",
+    "developer": "יזמות נדל\"ן", "exploration": "חיפושי נפט וגז", "biotech": "ביוטק", "income_property": "נדל\"ן מניב",
+    "holdco": "חברת אחזקות", "bank": "בנק", "insurer": "ביטוח", "nonbank_credit": "אשראי חוץ-בנקאי",
+    "temporary_problem": "ירידה חדה עם רווח תפעולי", "price": "איכות טובה, המחיר גבוה מדי", "ttm_incomplete": "שנה נגררת חלקית",
+    "ptp_withholding_nonUS": "שותפות עם ניכוי מס במקור",
+    "dual_listed_screen_on_us_filing": "דואלית, יש לסרוק לפי הדיווח האמריקאי", "debt_missing": "חוב חסר",
+}
+
+
+def status_he(s: str) -> str:
+    head, _, detail = s.partition(":")
+    head = head.strip()
+    base = STATUS_HE.get(head, "")
+    d = DETAIL_HE.get(detail.strip().split(" ")[0], "") if detail and head not in ("lens", "route") else ""
+    if head == "watchlist" and not d:
+        d = DETAIL_HE["price"]
+    return f"{base} ({d})" if base and d else base
+
+
 def group_status(s: str) -> str:
     if s.startswith("lens:"):
         return "lens: עבר מבחן סינון"
@@ -404,23 +458,25 @@ def group_status(s: str) -> str:
 
 
 def build_funnel(wb: Workbook, us: list[dict], il: list[dict]) -> tuple[Sheet, dict]:
-    S = Sheet(wb, "משפך", [62, 12, 4, 62, 12])
-    S.title_rows("המשפך: סטטוס אחד לכל נייר", "ספירה מתוך us_funnel.csv ו-il_funnel.csv; הסכומים הם נוסחאות", span=5)
+    S = Sheet(wb, "משפך", [44, 10, 58, 3, 44, 10, 58])
+    S.title_rows("המשפך: סטטוס אחד לכל נייר", "ספירה מתוך us_funnel.csv ו-il_funnel.csv; הסכומים הם נוסחאות", span=7)
     refs = {}
     r0 = S.row
     for off, (name, rows, key) in enumerate((('ארה"ב', us, "status"), ("ישראל", il, "final_status"))):
-        c1, c2 = col(1 + 3 * off), col(2 + 3 * off)
+        c1, c2, c3 = col(1 + 4 * off), col(2 + 4 * off), col(3 + 4 * off)
         k = key if rows and key in rows[0] else "status"
         cnt = Counter(group_status(d.get(k, "")) for d in rows)
         r = r0
         S.put(f"{c1}{r}", name, bold=True, fill=FILL_HEAD)
         S.put(f"{c2}{r}", "ניירות", bold=True, fill=FILL_HEAD)
+        S.put(f"{c3}{r}", "פירוש", bold=True, fill=FILL_HEAD)
         r += 1
         first = r
         pass_rows = []
         for st, n in sorted(cnt.items(), key=lambda t: -t[1]):
             S.put(f"{c1}{r}", st)
             S.put(f"{c2}{r}", n, nf=NF_INT)
+            S.put(f"{c3}{r}", status_he(st))
             if st.startswith(("lens:", "route:")):
                 pass_rows.append(r)
             r += 1
