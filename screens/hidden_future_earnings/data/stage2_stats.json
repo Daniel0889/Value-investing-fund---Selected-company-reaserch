@@ -1,0 +1,31 @@
+{
+ "quant_track_companies": 386,
+ "event_track_rows": 105,
+ "event_track_distinct_tickers": 105,
+ "event_tickers_matched_to_panel": 84,
+ "event_tickers_not_in_panel": [
+  "AAUC",
+  "ARIS",
+  "ASTL",
+  "BVN",
+  "CCEC",
+  "CGAU",
+  "CIFR",
+  "CORZ",
+  "DRD",
+  "EGO",
+  "ENLT",
+  "HUT",
+  "KEN",
+  "PAM",
+  "SKE",
+  "STVN",
+  "SVM",
+  "TGB",
+  "TGS",
+  "TSAT",
+  "TX"
+ ],
+ "union_after_dedup": 433,
+ "in_both_tracks": 37
+}

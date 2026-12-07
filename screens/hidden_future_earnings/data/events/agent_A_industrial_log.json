@@ -1,0 +1,227 @@
+{
+  "agent": "A_industrial",
+  "run_date": "2026-12-07",
+  "web_search_queries_run": 77,
+  "queries": [
+    "\"capital expenditures\" \"expected to decline\" 2027 new plant ramp-up third quarter 2026 results manufacturer",
+    "\"start-up costs\" new facility \"third quarter 2026\" results \"ramp\" capacity expansion specialty chemicals",
+    "\"doubling capacity\" OR \"double capacity\" new manufacturing facility commissioning 2026 Nasdaq NYSE small-cap industrial",
+    "\"peak capex\" OR \"capex peak\" 2026 \"free cash flow inflection\" 2027 new mill OR plant steel aluminum small cap",
+    "Stepan Pasadena alkoxylation utilization 2026 third quarter results capex decline free cash flow",
+    "Core Molding Technologies Mexico expansion Q3 2026 new business wins launch 2027 revenue capex",
+    "packaging company new mill OR plant \"start-up\" completed 2026 \"capital spending\" decline 2027 free cash flow Q3 2026 results",
+    "CDMO new facility \"commercial production\" 2027 capacity expansion completed Q3 2026 results Nasdaq contract manufacturer sterile fill-finish",
+    "Vishay Intertechnology Q3 2026 results capex peak Newport fab 12-inch Itzehoe ramp gross margin under-absorption 2027 capex decline",
+    "Trex Arkansas plant Q3 2026 results capital expenditures decline 2027 start-up costs free cash flow",
+    "Vital Farms Seymour Indiana facility Q3 2026 results capex capacity $2 billion revenue target construction complete",
+    "Kaiser Aluminum Q3 2026 results Warrick coating line Trentwood ramp capital expenditures 2027 free cash flow",
+    "Freshpet Q3 2026 results capital expenditures reduced free cash flow positive capacity utilization new technology line 2027",
+    "Westrock Coffee Conway facility ramp Q3 2026 results adjusted EBITDA capex complete volume commitments 2027",
+    "Orion S.A. La Porte acetylene conductive additives plant start-up 2026 capex decline free cash flow Q3 2026",
+    "Blue Bird new Fort Valley plant construction $160 million 2026 fiscal Q4 results capacity 2028 start production",
+    "Commercial Metals West Virginia micro mill commissioning fiscal 2026 fourth quarter results capex fiscal 2027 decline EBITDA contribution",
+    "Ternium Pesqueria slab mill start-up 2026 third quarter results capex decline 2027 ramp-up",
+    "Algoma Steel EAF ramp third quarter 2026 results second furnace capex complete liquidity plate mill",
+    "Stevanato Group Fishers Latina ramp Q3 2026 results capex peak free cash flow high-value solutions 2027",
+    "Park Aerospace new manufacturing plant expansion $50 million construction 2026 fiscal second quarter results GE Aerospace LTA capacity",
+    "Materion precision clad strip new facility customer prepayment ramp 2026 Q3 results semiconductor expansion capex",
+    "Metallus bloom reheat furnace Army funded commissioning 2026 Q3 results munitions ramp capex government funding",
+    "Graham Corporation Navy funded facility expansion Batavia complete 2026 fiscal results backlog capacity new cryogenic test facility",
+    "\"long-term supply agreement\" \"customer prepayment\" OR \"customer-funded\" capacity expansion new fab OR line 2026 Nasdaq semiconductor ramp 2027 small-cap",
+    "\"take-or-pay\" new plant \"commercial production\" 2027 chemical OR materials company NYSE 2026 announcement construction complete",
+    "\"under-absorbed\" OR \"underabsorption\" new facility ramp 2026 Q3 earnings \"gross margin\" \"as volumes ramp\" 2027 manufacturer Nasdaq",
+    "food manufacturer \"new production facility\" OR \"new plant\" \"capital expenditures\" \"expected to decrease\" OR \"step down\" 2027 fiscal 2026 results snack OR bakery OR protein",
+    "Mayville Engineering Q3 2026 results data center critical power ramp Accu-Fab capacity investment 2027 outlook capex",
+    "Kimball Electronics new Indianapolis medical manufacturing facility ramp fiscal 2027 guidance CMO capex investment",
+    "Shoals Technologies new Portland Tennessee facility transition complete 2026 Q3 results margin trough 2027 backlog",
+    "AXT Inc indium phosphide capacity expansion doubling 2026 Q3 results prepayment Coherent export permits capacity 2027",
+    "Utz Brands Q3 2026 results capital expenditures decline supply chain transformation complete free cash flow 2027 productivity",
+    "John B. Sanfilippo capital expenditures expansion bar production new lines fiscal 2027 first quarter results Huntley capacity",
+    "Amphastar Rancho Cucamonga expansion quadruple capacity construction progress 2026 Q3 results capex pipeline launch 2027",
+    "Lifecore Biomedical 2026 results capacity utilization high-speed filler revenue capacity $300 million commercial programs 2027 2028 capex low",
+    "Arq Red River granular activated carbon ramp nameplate Q3 2026 results contracted volumes capex complete GAC line",
+    "Constellium Q3 2026 results free cash flow capex Muscle Shoals investments complete Vision 2028 EBITDA target recycling",
+    "Photronics capex peak fiscal 2026 Allen Texas expansion Korea new facility ramp fiscal 2027 capex decline fourth quarter results",
+    "FormFactor Farmers Branch Texas facility ramp 2026 Q3 results capex gross margin target 47% start production",
+    "AAON Memphis facility ramp Q3 2026 results capex 2027 decline BASX data center backlog capacity utilization",
+    "Eagle Materials Mountain Cement Laramie modernization Duke Oklahoma wallboard plant start-up fiscal 2027 second quarter results capex completion",
+    "Century Aluminum Mt. Holly restart complete 2026 Q3 results incremental EBITDA Hawesville new smelter capex",
+    "TTM Technologies Syracuse ultra-HDI facility Penang ramp Q3 2026 results capex data center capacity Eau Claire Wisconsin new plant",
+    "aerospace components supplier \"new facility\" OR \"capacity expansion\" completed 2026 \"long-term agreement\" forgings OR castings OR composites small-cap NYSE Nasdaq ramp 2027",
+    "medical device manufacturer \"new manufacturing facility\" \"validation\" OR \"qualification\" complete 2026 capacity double Nasdaq \"gross margin\" ramp 2027 capex decline",
+    "auto parts supplier new plant Mexico OR US \"launch costs\" 2026 \"new program launches\" 2027 revenue backlog small-cap Q3 2026 results capex peak",
+    "Calumet Montana Renewables MaxSAF expansion DOE loan 2026 Q3 results completion SAF capacity 2027 offtake",
+    "Standex Grid business capacity expansion Croatia Mexico Houston complete fiscal 2027 first quarter results Amran Narayan revenue target",
+    "Sensient natural colors capital expenditures capacity investment 2026 Q3 results conversion synthetic dye 2027 2028 revenue opportunity",
+    "Worthington Steel electrical steel expansion Mexico Canada transformer cores start-up 2026 Kloeckner acquisition closed synergies fiscal 2027",
+    "Sylvamo Eastover investment $145 million paper machine speed-up 2026 Q3 results capex 2027 decline incremental EBITDA",
+    "Columbus McKinnon Kito Crosby acquisition closed synergies $70 million deleveraging fiscal 2027 second quarter results",
+    "Power Solutions International capacity expansion doubling data center 2026 Q3 results new facility ramp gross margin 2027",
+    "Tecnoglass capacity expansion new facility 2026 Q3 results capex vertical integration aluminum plant US manufacturing Florida revenue capacity",
+    "Vicor ChiP fab Andover utilization 2026 Q3 results capacity $1 billion revenue gross margin operating leverage second-generation VPD ramp",
+    "Gibraltar Industries OmniMax acquisition closed 2026 synergies Q3 2026 results leverage building products EBITDA accretion",
+    "Titan America capital investment program capacity expansion Florida Virginia 2026 Q3 results new grinding mill aggregates capex growth",
+    "LSB Industries El Dorado carbon capture Lapis start injection 2026 Q3 results 45Q EBITDA capex decline reliability investments complete",
+    "Lamb Weston capital expenditures fiscal 2027 decline capacity utilization curtailed lines restart cost savings program first quarter fiscal 2027 results",
+    "\"greenfield\" plant \"first production\" OR \"first shipments\" 2026 press release NYSE OR Nasdaq company \"ramp\" 2027 specialty materials OR chemicals OR building products",
+    "\"capex\" \"normalize\" OR \"normalization\" 2027 \"after completion\" new plant expansion earnings call 2026 mid-cap manufacturer \"free cash flow conversion\" improves",
+    "Ashland Calvert City start-up issues resolved fiscal 2026 fourth quarter results manufacturing optimization savings capex fiscal 2027 outlook",
+    "Simpson Manufacturing Gallatin Tennessee facility Columbus expansion complete capex 2026 decline Q3 2026 results cost savings facility",
+    "O-I Glass Fit to Win savings target 2027 capex reduction free cash flow Q3 2026 results network optimization EBITDA target",
+    "National Presto Industries defense backlog capacity expansion new facilities 2026 third quarter results capital investments 155mm ramp",
+    "Rayonier Advanced Materials biomaterials projects bioethanol crude tall oil plant start-up 2026 Q3 results EBITDA contribution 2027 capex",
+    "Applied Optoelectronics Q3 2026 results capex Texas Sugar Land facility capacity 800G transceivers production ramp 2027 net income",
+    "market cap December 2026 Stepan SCL, Core Molding CMT, Kaiser Aluminum KALU, Trex TREX, Vishay VSH, Freshpet FRPT, Westrock Coffee WEST, Orion OEC",
+    "Vital Farms \"Vital Crossroads\" Seymour Indiana paused 2026 construction status egg washing packing facility",
+    "Trex Arkansas Little Rock facility total investment $550 million decking production start 2027 capacity utilization SG&A leverage",
+    "Graphic Packaging Waco mill total cost $1.67 billion incremental EBITDA $160 million 2027 2028 ramp free cash flow",
+    "Stepan Pasadena Texas alkoxylation plant total investment 75,000 metric tons expected savings volume contribution 2026 2027 utilization",
+    "Kaiser Aluminum Warrick fourth coating line total investment Trentwood Phase VII $25 million capacity increase EBITDA margin target mid-20s",
+    "Algoma Steel EAF project total cost C$987 million cumulative investment spent September 30 2026 remaining",
+    "Ternium Pesqueria expansion total investment $4 billion slab mill 2.6 million tons cold rolling galvanizing started 2026 spent to date",
+    "Orion La Porte Texas acetylene carbon black plant total investment 12 kilotons start-up 2027 conductive additives EBITDA expected"
+  ],
+  "other_lookups": {
+    "market_cap_page_fetches": 37,
+    "market_cap_source": "stockanalysis.com/stocks/<ticker>/market-cap/ (values as of 2026-12-04)",
+    "primary_page_confirmations": [
+      "https://finviz.com/news/417682/westrock-coffee-company-reports-third-quarter-2026-results",
+      "https://finviz.com/news/409801/stepan-reports-third-quarter-2026-results",
+      "https://finviz.com/news/405970/kaiser-aluminum-corporation-reports-third-quarter-2026-financial-results",
+      "https://www.webull.com/news/15861860397325312"
+    ]
+  },
+  "distinct_companies_looked_at": 74,
+  "companies_included": 35,
+  "included_tickers": [
+    "GPK",
+    "WEST",
+    "SCL",
+    "KALU",
+    "CMT",
+    "TREX",
+    "MTUS",
+    "STVN",
+    "OEC",
+    "CMC",
+    "TX",
+    "ASTL",
+    "VSH",
+    "FRPT",
+    "SLVM",
+    "CSTM",
+    "MEC",
+    "KE",
+    "JBSS",
+    "SXT",
+    "SXI",
+    "PLAB",
+    "FORM",
+    "EXP",
+    "WS",
+    "CMCO",
+    "ROCK",
+    "OI",
+    "NPK",
+    "LFCR",
+    "AMPH",
+    "AXTI",
+    "AAOI",
+    "PKE",
+    "LXU"
+  ],
+  "excluded_examples": [
+    {
+      "ticker": "VITL",
+      "reason": "Seymour, Indiana ('Vital Crossroads') facility paused/halted in 2026; guidance cut, FY2030 targets withdrawn."
+    },
+    {
+      "ticker": "UTZ",
+      "reason": "Capex normalising after supply-chain transformation, but being acquired by Intersnack ($14.25/share cash, close expected Q4 2026)."
+    },
+    {
+      "ticker": "ARQ",
+      "reason": "Red River granular activated carbon line paused; 2027 targets explicitly not dependent on it."
+    },
+    {
+      "ticker": "BLBD",
+      "reason": "New ~$300M Fort Valley plant ($80M DOE funding) - construction only starts Q1 2027, production Q4 2028; cost still ahead."
+    },
+    {
+      "ticker": "SHLS",
+      "reason": "Portland, TN facility transition complete and margins recovering, but pending stock-for-stock merger with ARRAY Technologies."
+    },
+    {
+      "ticker": "GHM",
+      "reason": "Batavia Navy facility complete but small ($17.6M, mostly customer-funded) relative to ~$957M market cap."
+    },
+    {
+      "ticker": "MTRN",
+      "reason": "No clear completed project; clad-strip facilities were temporarily idled; Korea facility in qualification."
+    },
+    {
+      "ticker": "AAON",
+      "reason": "Memphis facility at ~1/3 utilisation with capex stepping down in 2027 - strong fit, but market cap judged well above range (not verified)."
+    },
+    {
+      "ticker": "CENX",
+      "reason": "Mt. Holly back at full capacity; quarterly adj. EBITDA ~$330M - too large; new Oklahoma smelter pre-FID."
+    },
+    {
+      "ticker": "TTMI",
+      "reason": "Capacity programme >$1.3B but 2027 sales guide $6.5-6.75B - too large."
+    },
+    {
+      "ticker": "VICR",
+      "reason": "Fab-1 near full utilisation, stock re-rated; Fab-2 investment still ahead; likely above size range."
+    },
+    {
+      "ticker": "CLMT",
+      "reason": "Renewable-fuels (energy) - left to energy searcher; MaxSAF rescoped to $137M remaining."
+    },
+    {
+      "ticker": "PSIX",
+      "reason": "No new facility; management says current footprint sufficient."
+    },
+    {
+      "ticker": "TGLS",
+      "reason": "US facility still at land-purchase stage; margins halved in Q3 2026."
+    },
+    {
+      "ticker": "TTAM",
+      "reason": "No discrete material project identified."
+    },
+    {
+      "ticker": "LW",
+      "reason": "Capex flat, not declining; no discrete upcoming benefit; market cap above range."
+    },
+    {
+      "ticker": "ASH",
+      "reason": "Calvert City/Hopewell start-up issues ongoing; benefit not quantified."
+    },
+    {
+      "ticker": "SSD",
+      "reason": "Gallatin, TN facility no longer a drag but benefit modest; market cap above range."
+    },
+    {
+      "ticker": "RYAM",
+      "reason": "$221M impairment in Q3 2026; biomaterials projects not quantified."
+    },
+    {
+      "ticker": "others surfaced and dismissed",
+      "reason": "JHX, PLXS, BALL, CBT, MTX, STLD, NUE, TOYO, ENVX, NXT, ROG, KTCC, SOLS, TSEM, CRS, SHC, MOG, ADNT, IP, AMCR - too large, not profitable, outside domain, or no qualifying project."
+    }
+  ],
+  "method_caveats": [
+    "Most facts come from search-result summaries of press releases, earnings releases and transcripts; only four primary pages were opened to confirm figures.",
+    "sec.gov documents appeared in results but were not opened.",
+    "Rows marked with derived figures (see note field) use simple arithmetic on reported numbers; nothing else is estimated.",
+    "Market caps are single readings from one site as of 2026-12-04; OEC reading looks low and should be re-checked.",
+    "Several rows exceed the $5B core range (TREX, SXT, EXP, FORM, CMC, TX) and are flagged as exceptions in the note field."
+  ],
+  "access_problems": [
+    "Direct command-line requests to quote/market-data endpoints were blocked (bot challenge / unauthorised / permission denied); market caps were obtained through page fetches instead.",
+    "morningstar.com press-release page returned HTTP 403.",
+    "Generic keyword-only searches mostly surfaced large caps or private companies; company-specific searches were needed for small caps."
+  ]
+}
